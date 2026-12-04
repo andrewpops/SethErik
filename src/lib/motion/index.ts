@@ -54,4 +54,11 @@ export function startMotion() {
     mm?.revert();
     mm = null;
   });
+  // The router has just put the new page at its scroll position (top, or the saved one on back).
+  // ScrollTrigger still caches the old page's scroll, and its next refresh would "restore" that,
+  // landing links like "Start an inquiry" partway down. Setting the position through its own
+  // scroll function updates the cache to the real value (and doesn't move the page).
+  document.addEventListener('astro:after-swap', () => {
+    ScrollTrigger.getScrollFunc(window)(window.scrollY);
+  });
 }
