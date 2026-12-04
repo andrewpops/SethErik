@@ -78,7 +78,7 @@
   --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
   --section: clamp(64px, 6vw + 40px, 128px);
   --gutter: clamp(20px, 4vw, 48px);
-  --page-max: 1440px;
+  --page-max: clamp(1440px, 88vw, 2080px); /* 1440 up to a ~1640px window, then grows with it to 2080 (from a ~2360px window) */
   --measure: 28em;
   --form-max: 36rem;
 
