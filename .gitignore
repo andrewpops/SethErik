@@ -23,6 +23,7 @@ dist/
 /_archive/
 /proposals/
 /refs/
+/output/
 
 # Agent and design-tool files
 /.agents/
