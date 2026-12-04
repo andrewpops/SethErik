@@ -15,6 +15,9 @@ export default defineConfig({
       INQUIRY_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       // Where inquiries go. Defaults to hello@setherik.com.
       INQUIRY_TO: envField.string({ context: 'server', access: 'secret', optional: true }),
+      // Optional GA4 measurement ID override. Unset: production builds use the Production
+      // property and Vercel previews the Development one (src/components/GoogleAnalytics.astro).
+      PUBLIC_GA_MEASUREMENT_ID: envField.string({ context: 'client', access: 'public', optional: true }),
     },
   },
 });

@@ -2,6 +2,7 @@
 // The site layout: header, page, final CTA band and footer on the floor band (docs/DESIGN.md § Components 7).
 import { ClientRouter } from 'astro:transitions';
 import Analytics from '@vercel/analytics/astro';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import '../../tokens.css';
 import '../styles/site.css';
 import Interlude from '../components/Interlude.astro';
@@ -62,6 +63,7 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
     </script>
     <ClientRouter />
     <Analytics />
+    <GoogleAnalytics />
   </head>
   <body>
     <!-- Page transitions: Codrops' Interlude (MIT), src/lib/interlude. Must stay a direct child of body. -->
