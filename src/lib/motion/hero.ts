@@ -10,7 +10,7 @@ const SKIP_EVENTS = ['pointerdown', 'wheel', 'touchstart', 'keydown'] as const;
 const MODIFIER_KEYS = ['Shift', 'Control', 'Alt', 'Meta'];
 
 /**
- * The opening, first page of a visit only (the head script in Site.astro adds html.intro-on):
+ * The opening, first-ever visit only (the head script in Site.astro adds html.intro-on):
  * a full-screen green card, the name pulls into focus and goes; line one rises where the box
  * will be; at the beat the green shrinks into the box, the punchline lands, the cream band
  * drops out from under it and the photo sharpens last. Any click, scroll or key jumps to the end.

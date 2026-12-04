@@ -48,11 +48,11 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
         }
         apply();
         document.addEventListener('astro:after-swap', apply);
-        // The opening name card (home, see hero.ts): only on the first page of a visit; ?intro forces it.
+        // The opening name card (home, see hero.ts): only on a visitor's first-ever visit; ?intro forces it.
         try {
           var forced = /[?&]intro\b/.test(location.search);
-          var first = !sessionStorage.getItem('se-intro');
-          sessionStorage.setItem('se-intro', '1');
+          var first = !localStorage.getItem('se-intro');
+          localStorage.setItem('se-intro', '1');
           if ((first || forced) && location.pathname === '/' && root.classList.contains('motion-ok')) root.classList.add('intro-on');
         } catch (e) { /* no storage: no intro */ }
         // Failsafe: if the runtime never starts, show everything.

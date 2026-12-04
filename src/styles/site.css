@@ -120,7 +120,7 @@ a { color: inherit; }
 /* Before the runtime starts: the opening hides the lines it will play; every later visit shows them and only starts the photo blurred (hero.ts). */
 html.intro-on:not(.motion-ready) .hero-full:not([data-interlude] *) :is([data-beat="one"], [data-beat="two"], [data-quote]) { visibility: hidden; }
 html.motion-ok:not(.intro-on):not(.motion-ready) .hero-full:not([data-interlude] *) [data-hf-photo] { filter: blur(18px); transform: scale(1.05); }
-/* The opening name card: shown only when the head script adds .intro-on (first page of a visit, motion welcome). */
+/* The opening name card: shown only when the head script adds .intro-on (first-ever visit, motion welcome). */
 .intro { position: fixed; inset: 0; z-index: 900; display: none; place-items: center; background: var(--hero-ground); }
 html.intro-on .intro:not([data-interlude] *) { display: grid; }
 .intro svg { width: clamp(260px, 42vw, 720px); height: auto; color: var(--brand-python-cream); }
