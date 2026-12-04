@@ -114,7 +114,7 @@ a { color: inherit; }
 .word-mask { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
 .word { display: inline-block; }
 .hf-box-cream { background: var(--surface); padding: var(--s-6) var(--s-7); display: grid; gap: var(--s-5); justify-items: start; }
-.hf-box-cream p { font-size: var(--fs-lead); line-height: 1.45; max-width: 30em; }
+.hf-box-cream p { font-size: var(--fs-lead); line-height: 1.45; max-width: var(--measure); }
 /* Pre-hide only what the beat reveals, and only once scripts are known to run. Never inside
    Interlude's still copy of the old page, and never the cream band: nav and button stay clickable. */
 html.motion-ok:not(.motion-ready) .hero-full:not([data-interlude] *) :is([data-beat="one"], [data-beat="two"], [data-quote]) { visibility: hidden; }
@@ -190,7 +190,7 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 
 /* ---------- The wall (one green plane per screen; one large line, no body copy) ---------- */
 .plane-clip { overflow: clip; }
-.wall-line { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
+.wall-line { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
 /* The duo (home, speaking): one portrait down the left edge, crossing from the green wall onto the cream. Both sentences share the right column's left edge; the colour change is the turn between them. */
 .duo { display: grid; grid-template-columns: min(42vw, 820px) minmax(0, 1fr); }
 .duo-photo { grid-column: 1; grid-row: 1 / 3; position: relative; overflow: hidden; }
@@ -207,14 +207,15 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .wall-pattern.is-live { background: none; }
 .wall-pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.16; }
-.duo-turn { font: 400 var(--fs-talk)/1.35 var(--serif); max-width: var(--measure); text-wrap: pretty; }
+/* The turn is a lead: the same pairing as a page H1 and its intro. */
+.duo-turn { font-size: var(--fs-lead); line-height: 1.45; max-width: var(--measure); }
 
 /* ---------- Programme rows (talks) ---------- */
 .rows { border-top: 2px solid var(--rule-strong); }
 .row { display: grid; grid-template-columns: 3.5rem 1fr auto; gap: var(--s-5); align-items: baseline; padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); text-decoration: none; background: var(--surface); transition: background-color 200ms var(--ease-out), padding 200ms var(--ease-out); }
 a.row:hover, a.row:focus-visible { background: var(--surface-sunk); padding-left: var(--s-3); padding-right: var(--s-3); }
 a.row:hover .arrow { transform: translateX(3px); }
-.row-num { font: 800 0.9375rem/1.4 var(--display); letter-spacing: 0.04em; color: var(--text-2); }
+.row-num { font: 700 0.9375rem/1.25 var(--display); letter-spacing: 0.04em; color: var(--text-2); }
 .row-title { font: italic 500 var(--fs-talk)/1.2 var(--serif); }
 .row-body { margin-top: var(--s-2); max-width: var(--measure); color: var(--text); }
 a.row .row-title, a.row .row-body { display: block; }
@@ -231,13 +232,13 @@ a.row .row-title, a.row .row-body { display: block; }
 
 /* ---------- Credit list (component 5, move 9) ---------- */
 .credit-list { border-top: 2px solid var(--rule-strong); }
-.credit-list li { position: relative; display: grid; grid-template-columns: 1.2fr 1.4fr 0.4fr; gap: var(--s-5); padding: var(--s-5) 0; }
+.credit-list li { position: relative; display: grid; grid-template-columns: 1.2fr 1.4fr 0.4fr; gap: var(--s-5); align-items: baseline; padding: var(--s-5) 0; }
 .row-rule { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); }
 .row-mask { overflow: clip; display: block; }
 .row-mask > * { display: block; }
-.credit-list em { font: italic 400 var(--fs-talk)/1.3 var(--serif); }
-.credit-list .client { font: 600 1rem/1.5 var(--display); padding-top: 4px; }
-.credit-list .year { font: 600 1rem/1.5 var(--display); color: var(--text-2); text-align: right; padding-top: 4px; }
+.credit-list em { font: italic 500 var(--fs-talk)/1.2 var(--serif); }
+.credit-list .client { font: 600 1rem/1.5 var(--display); }
+.credit-list .year { font: 600 1rem/1.5 var(--display); color: var(--text-2); text-align: right; }
 
 /* ---------- Floor band, plan steps (move 8) ---------- */
 .floor-band { background: var(--brand-stage-floor); color: var(--on-floor); }
@@ -251,7 +252,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-steps .ball { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--brand-owl-eye-orange); background: var(--brand-stage-floor); margin-bottom: var(--s-5); position: relative; }
 .plan-steps [data-fill] { width: 20px; height: 20px; border-radius: 50%; background: var(--brand-owl-eye-orange); }
 .step-num { display: block; font: 700 1.0625rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-floor-2); margin-bottom: var(--s-3); }
-.plan-steps p { font: 700 clamp(1.1875rem, 1rem + .7vw, 1.5rem)/1.3 var(--display); max-width: 18em; }
+.plan-steps p { font: 700 var(--fs-h3)/1.2 var(--display); letter-spacing: -0.005em; max-width: 18em; }
 .plan-foot { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
 .plan-foot p { color: var(--on-floor-2); max-width: var(--measure); }
 /* On cream (inner pages): same steps, Stage Floor balls, no orange on cream */
@@ -268,12 +269,12 @@ a.row .row-title, a.row .row-body { display: block; }
 .appeared-group { display: grid; grid-template-columns: 1fr 3fr; column-gap: var(--gutter); row-gap: var(--s-3); align-items: baseline; padding-block: var(--s-5); border-bottom: 1px solid var(--rule); }
 .appeared-label { font: 700 0.9375rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
 .appeared ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-7); }
-.appeared li { overflow: clip; font: 700 var(--fs-h3)/1.3 var(--display); letter-spacing: -0.005em; }
+.appeared li { overflow: clip; font: 700 var(--fs-h3)/1.2 var(--display); letter-spacing: -0.005em; }
 .appeared li span { display: block; }
 
 /* ---------- Route line (component 8) ---------- */
 .route { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); padding: var(--s-5) 0; border-block: 1px solid var(--rule); }
-.route a { display: inline-flex; align-items: center; gap: var(--s-2); font: 800 1rem/1.4 var(--display); min-height: var(--tap-min); text-decoration: underline; text-underline-offset: 0.25em; }
+.route a { display: inline-flex; align-items: center; gap: var(--s-2); font: 700 1rem/1.25 var(--display); min-height: var(--tap-min); text-decoration: underline; text-underline-offset: 0.25em; }
 .route-wrap { margin-top: var(--s-8); }
 
 /* ---------- Split feature (component 2) ---------- */
@@ -361,7 +362,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .final { padding-block: var(--section); }
 .final .h1 { margin-bottom: var(--s-7); max-width: 12ch; }
 /* Home's close: the want in the stakes' serif, then the plan and the one closing call */
-.final-want { font: italic 400 var(--fs-talk)/1.3 var(--serif); color: var(--on-floor-2); max-width: 24ch; margin-bottom: var(--s-4); }
+.final-want { font: italic 500 var(--fs-talk)/1.2 var(--serif); color: var(--on-floor-2); max-width: 14.5em; margin-bottom: var(--s-4); }
 .final-plan .h1 { max-width: none; margin-bottom: var(--s-7); }
 .doors-title { max-width: 18ch; }
 /* The doors' head: the heading, with the one-line way in beside it on the split's columns */
@@ -370,7 +371,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .foot { border-top: 1px solid var(--brand-stage-floor-700); padding-block: var(--s-8) var(--s-7); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-7) var(--gutter); }
 .foot-mark { width: 56px; height: auto; color: var(--brand-owl-eye-orange); margin-bottom: var(--s-5); }
-.foot-signoff { font: 800 var(--fs-h2)/1.05 var(--display); letter-spacing: -0.025em; }
+.foot-signoff { font: 800 var(--fs-h2)/1.02 var(--display); letter-spacing: -0.025em; }
 .foot-tagline { font: italic 400 1rem/1.4 var(--serif); color: var(--on-floor-2); margin-top: var(--s-3); }
 .foot h2 { font: 700 0.9375rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-floor-2); margin-bottom: var(--s-3); }
 .foot li a { display: inline-flex; align-items: center; min-height: var(--tap-min); font: 600 1rem/1.25 var(--display); text-decoration: none; }
@@ -421,7 +422,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .simple .h1 { max-width: 14ch; }
 .next-steps { counter-reset: step; border-top: 2px solid var(--rule-strong); max-width: 40rem; }
 .next-steps li { counter-increment: step; display: grid; grid-template-columns: 3.5rem 1fr; padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); }
-.next-steps li::before { content: "0" counter(step); font: 800 0.9375rem/1.8 var(--display); letter-spacing: 0.04em; color: var(--text-2); }
+.next-steps li::before { content: "0" counter(step); font: 700 0.9375rem/1.8 var(--display); letter-spacing: 0.04em; color: var(--text-2); }
 
 /* ---------- Page transition layer ---------- */
 .interlude__panel { background: var(--interlude-color); }
