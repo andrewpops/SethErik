@@ -16,7 +16,11 @@ import { tagline } from '../../data/site';
         <li>We agree the quote before the day.</li>
       </ol>
     </div>
-    <p class="measure">A copy of what you sent is on its way to your inbox.</p>
+    <!-- Only promised when the acknowledgement email was sent: the endpoint adds ?copy=no when it wasn't. -->
+    <p class="measure" data-copy-line>A copy of what you sent is on its way to your inbox.</p>
+    <script is:inline>
+      if (new URLSearchParams(location.search).get('copy') === 'no') document.querySelectorAll('[data-copy-line]').forEach((el) => el.remove());
+    </script>
     <p><em>{tagline}</em></p>
     <div class="actions">
       <a class="btn btn-secondary" href="/speaking/">See the talks <Arrow /></a>

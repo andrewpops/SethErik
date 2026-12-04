@@ -37,7 +37,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const reply = (status: number, body: Record<string, unknown>) =>
     wantsJson
       ? new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
-      : redirect(body.ok ? '/inquire/thanks/' : '/inquire/#not-sent', 303);
+      : redirect(body.ok ? (body.copy ? '/inquire/thanks/' : '/inquire/thanks/?copy=no') : status === 400 ? '/inquire/#check' : '/inquire/#not-sent', 303);
 
   if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY) return reply(413, { ok: false });
 
@@ -54,7 +54,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   }
 
   // Honeypot: a filled "website" field is a bot. Answer as if it worked, send nothing.
-  if (v.website) return reply(200, { ok: true });
+  if (v.website) return reply(200, { ok: true, copy: true });
 
   const type = isType(v.type) ? v.type : 'speaking';
   const found = validate(v);
@@ -69,7 +69,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     // Local development without keys: show the inquiry in the terminal and let the form succeed.
     if (import.meta.env.DEV) {
       console.info('[inquire] (dev, not sent)\n' + lines(rows));
-      return reply(200, { ok: true });
+      return reply(200, { ok: true, copy: false });
     }
     console.error('[inquire] RESEND_API_KEY or INQUIRY_FROM is not set');
     return reply(503, { ok: false });
@@ -89,7 +89,9 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return reply(502, { ok: false });
   }
 
-  // The acknowledgement is a courtesy: the inquiry has already reached Seth, so a failure here is logged, not shown.
+  // The acknowledgement is a courtesy: the inquiry has already reached Seth, so a failure here is logged.
+  // The thanks page only promises a copy when one was sent.
+  let copy = true;
   try {
     await send({
       from: INQUIRY_FROM,
@@ -101,7 +103,8 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     });
   } catch (error) {
     console.error('[inquire] acknowledgement failed', error);
+    copy = false;
   }
 
-  return reply(200, { ok: true });
+  return reply(200, { ok: true, copy });
 };

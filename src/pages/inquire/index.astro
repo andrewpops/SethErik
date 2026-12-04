@@ -20,15 +20,17 @@ import { talkOptions } from '../../lib/inquiry';
 
   <div class="inquire-grid wrap">
     <div>
-      <div style="margin-bottom: var(--s-7)"><RouteLine /></div>
-
       <form class="form" method="post" action="/api/inquire" novalidate data-inquiry data-astro-reload>
         <div class="form-alert" data-form-summary tabindex="-1" hidden>
           <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span data-summary-title></span></p>
           <ul data-summary-list></ul>
         </div>
+        <!-- Without scripts the endpoint redirects here: #check for answers that need fixing, #not-sent for a fault on my side. -->
+        <div class="form-alert" id="check" hidden>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send. Check your name, email, organisation and date, then try again.</span></p>
+        </div>
         <div class="form-alert" id="not-sent" hidden>
-          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send. Check your name, email, organisation and date, then try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</span></p>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send, and the problem is on my side. Try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</span></p>
         </div>
         <div class="form-alert" role="alert" data-form-failed hidden>
           <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send. Your answers are still here. Try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</span></p>
@@ -181,6 +183,8 @@ import { talkOptions } from '../../lib/inquiry';
         </div>
       </form>
       <noscript><style>[data-type-panel][hidden] { display: grid !important; }</style></noscript>
+      <!-- Below the form (Phase 10 review): an exit never sits ahead of the page's one action. -->
+      <div style="margin-top: var(--s-8)"><RouteLine /></div>
     </div>
 
     <aside class="inquire-aside" aria-label="Who reads this">
@@ -224,7 +228,7 @@ import { talkOptions } from '../../lib/inquiry';
         if (el.name === 'date_unset' && touched.has('date')) show('date');
       });
 
-      // A failed send without scripts redirects to #not-sent, which CSS shows with :target.
+      // A failed send without scripts redirects to #check or #not-sent, which CSS shows with :target.
 
       function show(name: RequiredField): string {
         const input = field(name);
@@ -284,7 +288,7 @@ import { talkOptions } from '../../lib/inquiry';
           const data = await res.json().catch(() => ({ ok: false }));
           if (!res.ok || !data.ok) throw new Error('send failed');
           status.textContent = '';
-          await navigate('/inquire/thanks/');
+          await navigate(data.copy === false ? '/inquire/thanks/?copy=no' : '/inquire/thanks/');
         } catch {
           status.textContent = '';
           submit.removeAttribute('aria-disabled');

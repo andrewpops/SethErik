@@ -434,7 +434,7 @@ a.row .row-title, a.row .row-body { display: block; }
   .tiles { grid-template-columns: 1fr 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-grid > :first-child { grid-column: 1 / -1; }
-  .inquire-aside { position: static; order: -1; grid-template-columns: 96px 1fr; align-items: center; }
+  .inquire-aside { position: static; grid-template-columns: 96px 1fr; align-items: center; }
   .type-grid { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 2.5rem 1fr auto; gap: var(--s-4); }
   .rows.detail .row { grid-template-columns: 2.5rem 1fr; }
