@@ -31,3 +31,10 @@ dist/
 /.codex/
 /.impeccable/
 /skills-lock.json
+
+# Client strategy and design docs: local only (the GitHub repo is public)
+/BRAND.md
+/PRODUCT.md
+/DESIGN.md
+/docs/*
+!/docs/IMAGES.md
