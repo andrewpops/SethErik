@@ -112,6 +112,27 @@ function rewriteRefs(pairs) {
   return touched;
 }
 
+// Same rewrite, applied to the staged copy of each file under src/ so a commit picks up only the
+// reference change, never the unstaged edits sitting in the working tree.
+function rewriteIndexRefs(pairs) {
+  const git = (args, input) => execFileSync('git', args, { cwd: ROOT, input });
+  const touched = [];
+  const entries = git(['ls-files', '--stage', '-z', '--', relative(ROOT, SRC)]).toString().split('\0').filter(Boolean);
+  for (const entry of entries) {
+    const [meta, path] = entry.split('\t');
+    const [mode, sha] = meta.split(' ');
+    if (!REF_EXTS.has(extname(path))) continue;
+    const text = git(['cat-file', 'blob', sha]).toString('utf8');
+    let next = text;
+    for (const [from, to] of pairs) next = next.split(from).join(to);
+    if (next === text) continue;
+    const blob = git(['hash-object', '-w', '--stdin'], next).toString().trim();
+    git(['update-index', '--cacheinfo', `${mode},${blob},${path}`]);
+    touched.push(path);
+  }
+  return touched;
+}
+
 function optimize(staged) {
   let files;
   if (staged) {
@@ -141,7 +162,7 @@ function optimize(staged) {
       git('rm', '--cached', '--quiet', '--', relative(ROOT, from));
       git('add', '--', relative(ROOT, to));
     }
-    if (touched.length) git('add', '--', ...touched.map((f) => relative(ROOT, f)));
+    rewriteIndexRefs(pairs).forEach((p) => console.log(`staged reference update in ${p}`));
   }
 }
 
