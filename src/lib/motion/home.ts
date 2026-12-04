@@ -92,10 +92,10 @@ export function drift(el: HTMLElement): Cleanup {
 
 // The open quote, as drawn in the lockup (same path as --quote-pattern in site.css). Never rotated or mirrored.
 const MARK = 'M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z';
-// The half-drop tile, matching the static CSS tile (198 x 306, two marks at 0.75).
-const TILE_W = 198, TILE_H = 306, MARK_SCALE = 0.75;
-// Offset 40px down to match the CSS tile's background-position, so the first row clears the wall's top edge.
-const SPOTS = [[12, 64], [111, 217]];
+// The half-drop tile, matching the static CSS tile (132 x 204, two marks at 0.5).
+const TILE_W = 132, TILE_H = 204, MARK_SCALE = 0.5;
+// Offset 24px down to match the CSS tile's background-position, so the first row clears the wall's top edge.
+const SPOTS = [[8, 40], [74, 142]];
 const REACH = 240; // px around the pointer that answers it
 const REST = 0.3, LIT = 0.62, LIFT = 7;
 
@@ -150,8 +150,8 @@ export function pattern(el: HTMLElement): Cleanup {
   });
   ro.observe(el);
 
-  const driftTween = gsap.fromTo(svg, { y: -20 }, {
-    y: 20, ease: 'none',
+  const driftTween = gsap.fromTo(svg, { y: -12 }, {
+    y: 12, ease: 'none',
     scrollTrigger: { trigger: wall, start: 'top bottom', end: 'bottom top', scrub: true },
   });
 

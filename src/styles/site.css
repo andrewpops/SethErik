@@ -190,26 +190,26 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 
 /* ---------- The wall (one green plane per screen; one large line, no body copy) ---------- */
 .plane-clip { overflow: clip; }
-.wall-line { font-size: clamp(2.25rem, 1.2rem + 4.6vw, 5.5rem); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
+.wall-line { font-size: var(--fs-h1); line-height: 1.02; letter-spacing: -0.03em; max-width: 14ch; }
 /* The duo (home, speaking): one portrait down the left edge, crossing from the green wall onto the cream. Both sentences share the right column's left edge; the colour change is the turn between them. */
 .duo { display: grid; grid-template-columns: min(42vw, 820px) minmax(0, 1fr); }
 .duo-photo { grid-column: 1; grid-row: 1 / 3; position: relative; overflow: hidden; }
 .duo-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 0%; }
 .duo-wall, .duo-foot { grid-column: 2; padding-inline: clamp(var(--s-6), 5vw, var(--s-9)) var(--gutter); }
 .duo-wall { background: var(--brand-bottle-glass); color: var(--brand-python-cream); min-height: 56svh; display: flex; align-items: flex-end; padding-block: var(--section) var(--s-7); }
-.duo-foot { display: grid; gap: var(--s-5); justify-items: start; align-content: start; padding-block: var(--s-7) var(--section); }
+.duo-foot { display: grid; gap: var(--s-5); justify-items: start; align-content: start; padding-block: var(--s-6) var(--s-8); }
 /* The quote pattern (home wall): the open quote upright on a half-drop grid, Stage Floor at 30% on the green.
-   It fills the empty green above his line and fades out before the type. The tile is the static rest state;
+   Two rows along the wall's top edge, inside the wall's own top padding, so it never sits behind his line. The tile is the static rest state;
    pattern.ts swaps it for the same marks drawn one by one so each can answer the pointer. */
 .duo-wall { position: relative; overflow: hidden; }
 .duo-wall > :not(.wall-pattern) { position: relative; z-index: 1; }
-.wall-pattern { position: absolute; inset: -32px 0; pointer-events: none; background: var(--quote-pattern-floor) 0 40px / 198px 306px; -webkit-mask-image: linear-gradient(to top, transparent 19rem, #000 27rem); mask-image: linear-gradient(to top, transparent 19rem, #000 27rem); }
-/* A wall that carries the pattern stands taller, so there is open green for it above the line. */
-.duo-wall:has(.wall-pattern) { min-height: 72svh; }
+.wall-pattern { --band: calc(var(--s-10) + var(--s-8)); position: absolute; inset: calc(-1 * var(--s-4)) 0 auto; height: calc(var(--band) + var(--s-4)); pointer-events: none; background: var(--quote-pattern-floor) 0 var(--s-5) / 132px 204px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--s-5)), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--s-5)), transparent); }
+/* A wall that carries the pattern keeps the band's height clear above the line. */
+.duo-wall:has(.wall-pattern) { padding-top: calc(var(--s-10) + var(--s-8)); }
 .wall-pattern.is-live { background: none; }
 .wall-pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.3; }
-.duo-turn { font: 400 var(--fs-quote)/1.22 var(--serif); letter-spacing: -0.01em; max-width: 21em; text-wrap: pretty; }
+.duo-turn { font: 400 var(--fs-talk)/1.35 var(--serif); max-width: var(--measure); text-wrap: pretty; }
 
 /* ---------- Programme rows (talks) ---------- */
 .rows { border-top: 2px solid var(--rule-strong); }
@@ -254,7 +254,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-steps [data-fill] { width: 20px; height: 20px; border-radius: 50%; background: var(--brand-owl-eye-orange); }
 .step-num { display: block; font: 700 1.0625rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-floor-2); margin-bottom: var(--s-3); }
 .plan-steps p { font: 700 clamp(1.1875rem, 1rem + .7vw, 1.5rem)/1.3 var(--display); max-width: 18em; }
-.plan-foot { margin-top: var(--s-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
+.plan-foot { margin-top: var(--s-7); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
 .plan-foot p { color: var(--on-floor-2); max-width: var(--measure); }
 /* On cream (inner pages): same steps, Stage Floor balls, no orange on cream */
 .plan-light .plan-rule-base { background: var(--rule); }
@@ -264,12 +264,13 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-light .step-num { color: var(--text-2); }
 
 /* ---------- Where he has appeared (component 11): the credits that are not talks, in two labelled groups, ruled, on cream under his story ---------- */
-.appeared { position: relative; margin-top: var(--s-9); display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gutter); padding-top: 2px; }
+.appeared { position: relative; margin-top: var(--s-8); padding-top: 2px; }
 .appeared::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
-.appeared-label { padding-top: var(--s-5); font: 700 1.0625rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
-.appeared ul { display: grid; column-gap: var(--gutter); }
-.appeared-group:last-child ul { grid-template-columns: repeat(2, 1fr); }
-.appeared li { display: flex; align-items: center; min-height: 4.5rem; padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); overflow: clip; font: 800 clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+/* One ruled row per group: the label in the first column, its names in a line beside it */
+.appeared-group { display: grid; grid-template-columns: 1fr 3fr; column-gap: var(--gutter); row-gap: var(--s-3); align-items: baseline; padding-block: var(--s-5); border-bottom: 1px solid var(--rule); }
+.appeared-label { font: 700 0.9375rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+.appeared ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-7); }
+.appeared li { overflow: clip; font: 700 var(--fs-h3)/1.3 var(--display); letter-spacing: -0.005em; }
 .appeared li span { display: block; }
 
 /* ---------- Route line (component 8) ---------- */
@@ -362,9 +363,12 @@ a.row .row-title, a.row .row-body { display: block; }
 .final { padding-block: var(--section); }
 .final .h1 { margin-bottom: var(--s-7); max-width: 12ch; }
 /* Home's close: the want in the stakes' serif, then the plan and the one closing call */
-.final-want { font: italic 400 var(--fs-talk)/1.3 var(--serif); color: var(--on-floor-2); max-width: 24ch; margin-bottom: var(--s-6); }
-.final-plan .h1 { max-width: none; margin-bottom: var(--s-8); }
+.final-want { font: italic 400 var(--fs-talk)/1.3 var(--serif); color: var(--on-floor-2); max-width: 24ch; margin-bottom: var(--s-4); }
+.final-plan .h1 { max-width: none; margin-bottom: var(--s-7); }
 .doors-title { max-width: 18ch; }
+/* The doors' head: the heading, with the one-line way in beside it on the split's columns */
+.doors-head { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-5) var(--gutter); align-items: end; }
+.doors-head .lead { margin-top: 0; }
 .foot { border-top: 1px solid var(--brand-stage-floor-700); padding-block: var(--s-8) var(--s-7); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-7) var(--gutter); }
 .foot-mark { width: 56px; height: auto; color: var(--brand-owl-eye-orange); margin-bottom: var(--s-5); }
@@ -445,7 +449,7 @@ a.row .row-title, a.row .row-body { display: block; }
   .hf-box-green { padding: var(--s-6) var(--s-5) var(--s-7); }
   .hero-title { font-size: clamp(1.75rem, calc((100cqi - 48px) / 8), 3rem); }
   .hf-box-cream { padding: var(--s-5); border: 1px solid var(--rule); border-top: 0; }
-  .page-hero, .split, .split.flip, .guide-grid, .committee, .inquire-grid, .cols, .cols.three, .quotes.two, .values, .talks-grid { grid-template-columns: 1fr; }
+  .page-hero, .split, .split.flip, .guide-grid, .committee, .inquire-grid, .cols, .cols.three, .quotes.two, .values, .talks-grid, .doors-head { grid-template-columns: 1fr; }
   .page-hero { padding-top: var(--s-7); align-items: start; }
   .page-hero-media { order: -1; }
   .page-hero-media.tall { max-height: 70svh; }
@@ -480,11 +484,13 @@ a.row .row-title, a.row .row-body { display: block; }
   .guide-media { max-height: none; }
   .talks-side { position: static; gap: var(--s-5); }
   .talks-side .h2 { max-width: none; }
-  .appeared { grid-template-columns: 1fr; margin-top: var(--s-8); }
+  .appeared { margin-top: var(--s-7); }
+  .appeared-group { grid-template-columns: 1fr; }
+  .appeared ul { gap: var(--s-2) var(--s-5); }
   .doors-foot { grid-template-columns: 1fr; border-top: 0; margin-top: var(--s-4); }
   .doors-foot .route { grid-column: 1; }
   .wall-pattern { display: none; }
-  .duo-wall:has(.wall-pattern) { min-height: 0; }
+  .duo-wall:has(.wall-pattern) { padding-top: var(--s-8); }
   .story { --rail-x: 28px; }
   .beat { min-height: 0; }
   .beat-label { position: relative; top: auto; text-align: left; grid-column: 1 / -1; grid-row: 1; margin-top: var(--s-8); padding: 0 0 0 calc(var(--rail-x) + var(--s-4)); }
