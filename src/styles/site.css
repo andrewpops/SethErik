@@ -117,8 +117,9 @@ a { color: inherit; }
 .hf-box-cream p { font-size: var(--fs-lead); line-height: 1.45; max-width: var(--measure); }
 /* Pre-hide only what the beat reveals, and only once scripts are known to run. Never inside
    Interlude's still copy of the old page, and never the cream band: nav and button stay clickable. */
-html.motion-ok:not(.motion-ready) .hero-full:not([data-interlude] *) :is([data-beat="one"], [data-beat="two"], [data-quote]) { visibility: hidden; }
-html.motion-ok:not(.motion-ready) .hf-wall:not([data-interlude] *) { visibility: visible; }
+/* Before the runtime starts: the opening hides the lines it will play; every later visit shows them and only starts the photo blurred (hero.ts). */
+html.intro-on:not(.motion-ready) .hero-full:not([data-interlude] *) :is([data-beat="one"], [data-beat="two"], [data-quote]) { visibility: hidden; }
+html.motion-ok:not(.intro-on):not(.motion-ready) .hero-full:not([data-interlude] *) [data-hf-photo] { filter: blur(18px); transform: scale(1.05); }
 /* The opening name card: shown only when the head script adds .intro-on (first page of a visit, motion welcome). */
 .intro { position: fixed; inset: 0; z-index: 900; display: none; place-items: center; background: var(--hero-ground); }
 html.intro-on .intro:not([data-interlude] *) { display: grid; }

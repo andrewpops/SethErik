@@ -86,23 +86,12 @@ export function hero(root: HTMLElement): () => void {
   if (playOpening && intro && box) {
     gsap.set(wall, { autoAlpha: 0 });
     endOpening = opening(tl, parts, { intro, box, photo, cream });
-  } else if (wall && box) {
-    // The short version: shrink the hero's own green wall to the box's rectangle.
-    const r = wall.getBoundingClientRect();
-    const b = box.getBoundingClientRect();
-    const inset = `inset(${b.top - r.top}px ${r.right - b.right}px ${r.bottom - b.bottom}px ${b.left - r.left}px)`;
-    // The pause is the point: nothing moves for PAUSE seconds after line one. Then the wall
-    // shrinks into the box, and the punchline lands as the box settles.
-    const PAUSE = 0.7;
-    const WALL = 0.8;
-    const lineOne = beat(parts, { punchlineAt: PAUSE + WALL - 0.55 });
-    tl.set(wall, { autoAlpha: 1, clipPath: 'inset(0px 0px 0px 0px)' }, 0)
-      .add(lineOne, 0)
-      .to(wall, { clipPath: inset, duration: WALL, ease: 'expoInOut' }, lineOne.labels.beat + PAUSE)
-      .fromTo(photo, { filter: 'blur(14px)', scale: 1.06 }, { filter: 'blur(0px)', scale: 1, duration: 1.1, ease: 'expoOut', clearProps: 'filter' }, '<')
-      .set(wall, { autoAlpha: 0 });
   } else {
-    tl.add(beat(parts), 0);
+    // Every later visit to home: the box and its lines are already in place; only the photo
+    // pulls into focus behind them. The pre-paint CSS starts it blurred, so nothing jumps.
+    gsap.set(wall, { autoAlpha: 0 });
+    tl.fromTo(photo, { filter: 'blur(18px)', scale: 1.05 },
+      { filter: 'blur(0px)', scale: 1, duration: 1.4, ease: 'power2.out', clearProps: 'filter,transform' }, 0);
   }
 
   // Content was pre-hidden by CSS (html.motion-ok); GSAP now owns the start state.
