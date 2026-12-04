@@ -19,8 +19,8 @@
   --interlude-color: var(--brand-stage-floor);
   /* The open quote on a half-drop grid, one tone-on-tone ink (Bottle Glass on cream, 12%) */
   --quote-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23158561'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
-  /* The same tile in Stage Floor at 30%, for green panels */
-  --quote-pattern-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23102A23' fill-opacity='.3'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* The same tile in Stage Floor at 16%, for green panels */
+  --quote-pattern-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23102A23' fill-opacity='.16'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
@@ -198,17 +198,15 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .duo-wall, .duo-foot { grid-column: 2; padding-inline: clamp(var(--s-6), 5vw, var(--s-9)) var(--gutter); }
 .duo-wall { background: var(--brand-bottle-glass); color: var(--brand-python-cream); min-height: 56svh; display: flex; align-items: flex-end; padding-block: var(--section) var(--s-7); }
 .duo-foot { display: grid; gap: var(--s-5); justify-items: start; align-content: start; padding-block: var(--s-6) var(--s-8); }
-/* The quote pattern (home wall): the open quote upright on a half-drop grid, Stage Floor at 30% on the green.
-   Two rows along the wall's top edge, inside the wall's own top padding, so it never sits behind his line. The tile is the static rest state;
+/* The quote pattern (home wall): the open quote upright on a half-drop grid, Stage Floor at 16% on the green.
+   Small and faint across the whole wall, a texture behind his line, never a second voice. The tile is the static rest state;
    pattern.ts swaps it for the same marks drawn one by one so each can answer the pointer. */
 .duo-wall { position: relative; overflow: hidden; }
 .duo-wall > :not(.wall-pattern) { position: relative; z-index: 1; }
-.wall-pattern { --band: calc(var(--s-10) + var(--s-8)); position: absolute; inset: calc(-1 * var(--s-4)) 0 auto; height: calc(var(--band) + var(--s-4)); pointer-events: none; background: var(--quote-pattern-floor) 0 var(--s-5) / 132px 204px; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--s-5)), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--s-5)), transparent); }
-/* A wall that carries the pattern keeps the band's height clear above the line. */
-.duo-wall:has(.wall-pattern) { padding-top: calc(var(--s-10) + var(--s-8)); }
+.wall-pattern { position: absolute; inset: calc(-1 * var(--s-4)) 0; pointer-events: none; background: var(--quote-pattern-floor) 0 var(--s-5) / 99px 153px; }
 .wall-pattern.is-live { background: none; }
 .wall-pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.3; }
+.wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.16; }
 .duo-turn { font: 400 var(--fs-talk)/1.35 var(--serif); max-width: var(--measure); text-wrap: pretty; }
 
 /* ---------- Programme rows (talks) ---------- */
@@ -490,7 +488,6 @@ a.row .row-title, a.row .row-body { display: block; }
   .doors-foot { grid-template-columns: 1fr; border-top: 0; margin-top: var(--s-4); }
   .doors-foot .route { grid-column: 1; }
   .wall-pattern { display: none; }
-  .duo-wall:has(.wall-pattern) { padding-top: var(--s-8); }
   .story { --rail-x: 28px; }
   .beat { min-height: 0; }
   .beat-label { position: relative; top: auto; text-align: left; grid-column: 1 / -1; grid-row: 1; margin-top: var(--s-8); padding: 0 0 0 calc(var(--rail-x) + var(--s-4)); }
