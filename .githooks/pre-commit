@@ -1,0 +1,3 @@
+#!/bin/sh
+# Convert newly added photos in public/ to optimized WebP before they are committed.
+exec node scripts/images.mjs --staged

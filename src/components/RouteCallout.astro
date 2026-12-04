@@ -1,0 +1,20 @@
+---
+// Hands On Exotics route as a callout [C-005] [C-008]: the louder form of RouteLine, for the foot of home.
+// On the floor-band callout ground (DESIGN.md › Callout panel: Stage Floor), cream type, never orange (user, 2026-12-03).
+// This overrides BRAND.md's "Stage Floor on cream" placement for Hands On Exotics on home only.
+// The button is secondary on purpose: it is an exit, and the page's one primary ("Start an inquiry") follows on the floor band.
+import Arrow from './Arrow.astro';
+import { handsOnExotics, hoeRoute } from '../data/site';
+interface Props {
+  /** id for the heading, used by aria-labelledby. */
+  titleId: string;
+}
+const { titleId } = Astro.props;
+---
+<aside class="callout floor route-callout" aria-labelledby={titleId}>
+  <div class="route-callout-text">
+    <h2 id={titleId} class="route-callout-title">{hoeRoute}</h2>
+    <p>That’s Hands On Exotics, my animal business, started in 2011.</p>
+  </div>
+  <a class="btn btn-secondary-on-dark" href={handsOnExotics} rel="noopener" data-astro-reload>Go to Hands On Exotics <Arrow /></a>
+</aside>

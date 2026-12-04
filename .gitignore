@@ -1,0 +1,40 @@
+.firecrawl/
+.superpowers/
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Motion review captures (regenerated on demand)
+.impeccable/review/
+
+# Local machine and tool files
+.DS_Store
+.claude/settings.local.json
+.playwright-mcp/
+
+# Brand, research and working files: kept on this machine, not in git or Vercel deploys.
+# The site needs only src/, public/, scripts/, tokens.css and the config files.
+/_BrandFuse/
+/_AssetsToConsider/
+/_archive/
+/proposals/
+/refs/
+
+# Agent and design-tool files
+/.agents/
+/.claude/skills/
+/.claude/agents/
+/.codex/
+/.impeccable/
+/skills-lock.json
+
+# Client strategy and design docs: local only (the GitHub repo is public)
+/BRAND.md
+/PRODUCT.md
+/DESIGN.md
+/docs/*
+!/docs/IMAGES.md

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Block a push (and so a Vercel deploy) if any image in public/ breaks the image rule.
+exec node scripts/images.mjs check

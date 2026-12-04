@@ -1,0 +1,25 @@
+---
+// Google Analytics 4 (account "Seth Erik" under the CruiseCNTRL login).
+// Production builds report to "Production - setherik.com", Vercel preview builds
+// (the dev branch) to "Development - dev.setherik.com", and local dev sends nothing.
+// PUBLIC_GA_MEASUREMENT_ID overrides the choice, e.g. to test the tag locally.
+// Page changes made by Astro's ClientRouter are counted by GA's enhanced
+// measurement (browser history events), so no manual page_view is needed.
+import { PUBLIC_GA_MEASUREMENT_ID } from 'astro:env/client';
+
+const ids = { production: 'G-KSRQ39M5T7', preview: 'G-DYL3RBJ0L5' } as const;
+const vercelEnv = process.env.VERCEL_ENV as keyof typeof ids | undefined;
+const id = PUBLIC_GA_MEASUREMENT_ID || (vercelEnv ? ids[vercelEnv] : undefined);
+---
+{id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', id);
+    </script>
+  </>
+)}

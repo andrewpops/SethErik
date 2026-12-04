@@ -1,0 +1,113 @@
+---
+// /about. Copy: docs/WEBSITE.md § /about; values from BRAND.md Strategy › Values, in the first person.
+import Site from '../layouts/Site.astro';
+import OpenQuote from '../components/OpenQuote.astro';
+import Pic from '../components/Pic.astro';
+import RouteLine from '../components/RouteLine.astro';
+
+// Origin in five beats [C-098] [C-012] [C-011] [C-005] [C-039] [C-015]
+const beats = [
+  { label: 'Growing up', title: 'I grew up different.', body: 'I tell it as my life, not a lesson.', img: null },
+  { label: 'Childhood', title: 'I spent all my time learning about animals.', body: '', img: null },
+  { label: 'At 19', title: 'I adopted my first parrot, Zoe the Macaw.', body: '', img: null },
+  { label: '2011', title: 'I started Hands On Exotics.', body: 'Today the zoo is home to over 200 animals.',
+    img: { id: '083', widths: [800, 1600], w: 1600, h: 1066, wide: true, pos: '50% 30%', alt: 'Seth in a blue Hands On Exotics polo, smiling and holding a spotted cat in his arms' } },
+  { label: 'The past decade', title: 'Animals on film, TV and fashion sets.', body: 'For the past decade I’ve brought animals safely onto film, TV and fashion sets. Now I bring the story to the stage.',
+    img: { id: '105', widths: [800, 1600], w: 1600, h: 2200, wide: false, pos: '45% 55%', alt: 'Seth seated on a studio stool, a wallaby standing at his feet' } },
+];
+
+const values = [
+  { title: 'Different is the point', body: 'My talks start from growing up different and following my own path, told as my story.' },
+  { title: 'Animals by invitation', body: 'Animals come to a talk only when the event asks. On set they get the care they need, trained through positive reinforcement.' },
+  { title: 'Everyone at ease', body: 'People who are nervous around animals are put at ease on my sets.' },
+  { title: 'Show up fully', body: 'I bring the full personality, styled and switched on, to every room, from a conference talk to a CP24 Breakfast segment.' },
+];
+---
+<Site
+  title="About"
+  description="Seth Erik grew up different, adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. The story behind the talks."
+>
+  <!-- Hero -->
+  <section class="page-hero wrap" aria-labelledby="page-title">
+    <div class="page-hero-text">
+      <p class="kicker">About</p>
+      <h1 id="page-title" class="h1" data-motion="lines">Grew up different. Built a zoo. Here’s the rest.</h1>
+    </div>
+    <div class="page-hero-media tall">
+      <Pic id="189" widths={[700, 1200]} w={1200} h={1499} eager pos="45% 20%"
+        alt="Seth Erik seated in a green knit sweater, looking off camera" />
+    </div>
+  </section>
+
+  <!-- The story timeline (move 7). The ordered list reads in full without any script. -->
+  <section class="story wrap" data-motion="timeline" aria-label="The story so far">
+    <div class="story-rail" aria-hidden="true">
+      <span class="story-rule-base"></span>
+      <span class="story-rule" data-progress></span>
+    </div>
+    <ol class="story-beats">
+      {beats.map((b) => (
+        <li class="beat" data-beat-item>
+          <div class="beat-label">
+            <span class="beat-marker" data-marker></span>
+            <span class="beat-when">{b.label}</span>
+          </div>
+          <div class="beat-content">
+            <h2 class="beat-title" data-beat-text>{b.title}</h2>
+            {b.body && <p data-beat-text>{b.body}</p>}
+            {b.img && (
+              <figure class:list={['beat-media', { wide: b.img.wide }]} data-beat-media>
+                <Pic id={b.img.id} widths={b.img.widths} w={b.img.w} h={b.img.h} alt={b.img.alt} pos={b.img.pos} sizes="(max-width: 899px) 90vw, 620px" />
+              </figure>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="story-finale" data-finale>
+      <OpenQuote class="finale-quote" />
+      <p class="finale-line" data-finale-line>I grew up different. Then I built a zoo.</p>
+    </div>
+  </section>
+
+  <!-- What I stand for (BRAND.md Values) [C-098] [C-099] [C-096] [C-016] [C-067] [C-116] [C-034] -->
+  <section class="section flush wrap" aria-labelledby="values-title">
+    <div class="section-head">
+      <h2 id="values-title" class="h2" data-motion="lines">What I stand for.</h2>
+    </div>
+    <div class="values">
+      {values.map((v) => (
+        <div class="col">
+          <h3 class="h3">{v.title}</h3>
+          <p>{v.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Life outside the booking [C-013] [C-024] [C-027]: his life, not a cause -->
+  <section class="section flush wrap" aria-labelledby="life-title">
+    <div class="split">
+      <div class="split-media" style="aspect-ratio: 4 / 5; max-height: 80svh">
+        <Pic id="197" widths={[600, 1200]} w={1200} h={1800} pos="50% 20%"
+          alt="Seth smiling in a white tank top and jeans, one hand behind his head" />
+      </div>
+      <div class="split-text">
+        <h2 id="life-title" class="h2" data-motion="lines">Life outside the booking.</h2>
+        <p class="measure">I volunteered regularly at my local long-term care home.</p>
+        <p class="measure">I’m a member of The Royal House of LaBeija, and I was a pit crew member on Canada’s Drag Race.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hands On Exotics [C-005] [C-008]: Stage Floor on cream, no green, no orange -->
+  <section class="section flush wrap" aria-labelledby="hoe-title">
+    <div class="callout outline">
+      <h2 id="hoe-title" class="h3">Hands On Exotics</h2>
+      <p>My animal business, started in 2011. For animal visits at parties, schools and corporate events, that’s where to go.</p>
+    </div>
+    <div style="margin-top: var(--s-6)">
+      <RouteLine />
+    </div>
+  </section>
+</Site>

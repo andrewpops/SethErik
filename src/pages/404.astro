@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import { inquire } from '../data/site';
+---
+<Site title="Page not found" description="This page isn’t here. The talks are." cta={false} noindex>
+  <section class="simple wrap" aria-labelledby="page-title">
+    <h1 id="page-title" class="h1">Wrong room.</h1>
+    <p class="lead">This page isn’t here. The talks are.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+      <a class="btn btn-secondary" href="/speaking/">Speaking</a>
+    </div>
+  </section>
+</Site>

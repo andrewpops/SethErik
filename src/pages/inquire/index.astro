@@ -1,0 +1,303 @@
+---
+// /inquire. Copy: docs/WEBSITE.md § /inquire and docs/DESIGN.md § Form copy [C-006] [C-010] [C-008].
+import Site from '../../layouts/Site.astro';
+import Pic from '../../components/Pic.astro';
+import RouteLine from '../../components/RouteLine.astro';
+import { email, inquiryTypes } from '../../data/site';
+import { talkOptions } from '../../lib/inquiry';
+---
+<Site
+  title="Start an inquiry"
+  description="Tell Seth Erik about your event, segment or shoot. He reads every inquiry and comes back with a quote."
+  cta={false}
+>
+  <section class="page-hero text-only wrap" aria-labelledby="page-title">
+    <div>
+      <h1 id="page-title" class="h1">Tell me about your event.</h1>
+      <p class="lead">I read every inquiry and come back with a quote. There are no published rates, because no two events are the same.</p>
+    </div>
+  </section>
+
+  <div class="inquire-grid wrap">
+    <div>
+      <form class="form" method="post" action="/api/inquire" novalidate data-inquiry data-astro-reload>
+        <div class="form-alert" data-form-summary tabindex="-1" hidden>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span data-summary-title></span></p>
+          <ul data-summary-list></ul>
+        </div>
+        <!-- Without scripts the endpoint redirects here: #check for answers that need fixing, #not-sent for a fault on my side. -->
+        <div class="form-alert" id="check" hidden>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send. Check your name, email, organisation and date, then try again.</span></p>
+        </div>
+        <div class="form-alert" id="not-sent" hidden>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send, and the problem is on my side. Try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</span></p>
+        </div>
+        <div class="form-alert" role="alert" data-form-failed hidden>
+          <p><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z" /></svg><span>Your inquiry didn’t send. Your answers are still here. Try again, or email me at <a href={`mailto:${email}`}>{email}</a>.</span></p>
+        </div>
+
+        <fieldset>
+          <legend>What’s the inquiry?</legend>
+          <div class="type-grid">
+            {inquiryTypes.map((t, i) => (
+              <label><input type="radio" name="type" value={t.value} checked={i === 0} />{t.label}</label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <p class="group-label">About you</p>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" data-required aria-describedby="e-name" />
+            <p class="field-error" id="e-name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" data-required aria-describedby="e-email" />
+            <p class="field-error" id="e-email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-organisation">Organisation or event</label>
+            <input id="f-organisation" name="organisation" type="text" autocomplete="organization" data-required aria-describedby="e-organisation" />
+            <p class="field-error" id="e-organisation" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-date">Date</label>
+            <p class="hint" id="h-date">A rough month is fine. Still planning? Send it anyway.</p>
+            <input id="f-date" name="date" type="text" data-required aria-describedby="h-date e-date" />
+            <label class="check"><input type="checkbox" name="date_unset" value="yes" data-date-unset />Not set yet</label>
+            <p class="field-error" id="e-date" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f-city">City</label>
+            <p class="hint" id="h-city">Or online</p>
+            <input id="f-city" name="city" type="text" autocomplete="address-level2" aria-describedby="h-city" />
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+        </div>
+
+        <!-- Speaking -->
+        <div class="form-group" data-type-panel="speaking">
+          <p class="group-label">About the talk</p>
+          <div class="field">
+            <label for="f-audience">Who’s in the audience?</label>
+            <p class="hint" id="h-audience">e.g. 300 high-school students</p>
+            <input id="f-audience" name="audience" type="text" aria-describedby="h-audience" />
+          </div>
+          <div class="field">
+            <label for="f-slot">How long is the slot?</label>
+            <p class="hint" id="h-slot">A rough length is fine. Not sure yet? Leave it blank.</p>
+            <input id="f-slot" name="slot" type="text" aria-describedby="h-slot" />
+          </div>
+          <div class="field">
+            <label for="f-talk">Which talk interests you?</label>
+            <select id="f-talk" name="talk">
+              {talkOptions.map((t) => <option selected={t === 'Not sure yet'}>{t}</option>)}
+            </select>
+          </div>
+          <fieldset class="field">
+            <legend class="q" style="text-transform: none; letter-spacing: 0; font: 600 var(--fs-ui)/1.3 var(--display); margin-bottom: 0">Should the animals come?</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="animals" value="No" />No</label>
+              <label class="radio"><input type="radio" name="animals" value="Yes" />Yes</label>
+              <label class="radio"><input type="radio" name="animals" value="Not sure" checked />Not sure</label>
+            </div>
+            <p class="hint">Not sure? We’ll work out together whether animals suit your venue.</p>
+          </fieldset>
+        </div>
+
+        <!-- TV segment -->
+        <div class="form-group" data-type-panel="tv" hidden>
+          <p class="group-label">About the segment</p>
+          <div class="field"><label for="f-show">Show</label><input id="f-show" name="show" type="text" /></div>
+          <div class="field"><label for="f-segment-date">Segment date</label><input id="f-segment-date" name="segment_date" type="text" /></div>
+          <div class="field"><label for="f-topic">Topic</label><input id="f-topic" name="topic" type="text" /></div>
+          <fieldset class="field">
+            <legend class="q" style="text-transform: none; letter-spacing: 0; font: 600 var(--fs-ui)/1.3 var(--display); margin-bottom: 0">Should the animals come?</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="tv_animals" value="No" />No</label>
+              <label class="radio"><input type="radio" name="tv_animals" value="Yes" />Yes</label>
+              <label class="radio"><input type="radio" name="tv_animals" value="Not sure" checked />Not sure</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- On set -->
+        <div class="form-group" data-type-panel="on-set" hidden>
+          <p class="group-label">About the shoot</p>
+          <div class="field"><label for="f-production">Production</label><input id="f-production" name="production" type="text" /></div>
+          <div class="field">
+            <label for="f-script">What does the script need?</label>
+            <p class="hint" id="h-script">A species, or what the animal has to do</p>
+            <input id="f-script" name="script_need" type="text" aria-describedby="h-script" />
+          </div>
+          <fieldset class="field">
+            <legend class="q" style="text-transform: none; letter-spacing: 0; font: 600 var(--fs-ui)/1.3 var(--display); margin-bottom: 0">Book me as</legend>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="book_as" value="Wrangler" />Wrangler</label>
+              <label class="radio"><input type="radio" name="book_as" value="Talent" />Talent</label>
+              <label class="radio"><input type="radio" name="book_as" value="Both" />Both</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <!-- Modeling -->
+        <div class="form-group" data-type-panel="modeling" hidden>
+          <p class="group-label">About the campaign</p>
+          <div class="field"><label for="f-brand">Brand</label><input id="f-brand" name="brand" type="text" /></div>
+          <div class="field">
+            <label for="f-usage">Usage</label>
+            <p class="hint" id="h-usage">e.g. print and social, 12 months</p>
+            <input id="f-usage" name="usage" type="text" aria-describedby="h-usage" />
+          </div>
+          <div class="field"><label for="f-shoot-dates">Shoot dates</label><input id="f-shoot-dates" name="shoot_dates" type="text" /></div>
+        </div>
+
+        <div class="form-group">
+          <div class="field">
+            <label for="f-budget">Budget (optional)</label>
+            <p class="hint" id="h-budget">A range is fine. It helps me quote.</p>
+            <input id="f-budget" name="budget" type="text" aria-describedby="h-budget" />
+          </div>
+          <div class="field">
+            <label for="f-message">Anything else? (optional)</label>
+            <textarea id="f-message" name="message" rows="5"></textarea>
+          </div>
+        </div>
+
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Leave this field empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <div class="submit-row">
+            <button type="submit" class="btn btn-primary" data-submit>Send inquiry</button>
+            <span class="send-status" role="status" data-send-status></span>
+          </div>
+          <p class="hint" style="margin-top: var(--s-4)">I only use this to reply to your inquiry.</p>
+        </div>
+      </form>
+      <noscript><style>[data-type-panel][hidden] { display: grid !important; }</style></noscript>
+      <!-- Below the form (Phase 10 review): an exit never sits ahead of the page's one action. -->
+      <div style="margin-top: var(--s-8)"><RouteLine /></div>
+    </div>
+
+    <aside class="inquire-aside" aria-label="Who reads this">
+      <Pic id="190" widths={[600, 1200]} w={1200} h={1499} sizes="(max-width: 899px) 96px, 30vw"
+        alt="Seth Erik smiling broadly in a green knit sweater" />
+      <p><strong style="font: 800 var(--fs-h3)/1.2 var(--display)">I read every inquiry myself.</strong><br />Then I reply with questions and a quote.</p>
+    </aside>
+  </div>
+
+  <script>
+    import { navigate } from 'astro:transitions/client';
+    import { check, requiredFields, isType, type RequiredField, type Values } from '../../lib/inquiry';
+
+    const ICON = '<svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 1 20 19H0zm-1 6v6h2V7zm0 8v2h2v-2z"/></svg>';
+
+    function init() {
+      const form = document.querySelector<HTMLFormElement>('main:not([data-interlude] *) [data-inquiry]');
+      if (!form || form.dataset.bound) return;
+      form.dataset.bound = 'true';
+
+      const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | null;
+      const values = (): Values => Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, String(v)]));
+      const panels = [...form.querySelectorAll<HTMLElement>('[data-type-panel]')];
+      const summaryBox = form.querySelector<HTMLElement>('[data-form-summary]')!;
+      const failed = form.querySelector<HTMLElement>('[data-form-failed]')!;
+      const status = form.querySelector<HTMLElement>('[data-send-status]')!;
+      const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+      const touched = new Set<RequiredField>();
+
+      // Type: preselect from ?type=, then show that type's questions. Answers in hidden panels stay put.
+      const showType = (type: string) => panels.forEach((p) => { p.hidden = p.dataset.typePanel !== type; });
+      const wanted = new URLSearchParams(location.search).get('type');
+      if (isType(wanted)) {
+        const radio = form.querySelector<HTMLInputElement>(`input[name="type"][value="${wanted}"]`);
+        if (radio) radio.checked = true;
+      }
+      showType(values().type ?? 'speaking');
+      form.addEventListener('change', (event) => {
+        const el = event.target as HTMLInputElement;
+        if (el.name === 'type') showType(el.value);
+        if (el.name === 'date_unset' && touched.has('date')) show('date');
+      });
+
+      // A failed send without scripts redirects to #check or #not-sent, which CSS shows with :target.
+
+      function show(name: RequiredField): string {
+        const input = field(name);
+        const slot = form.querySelector<HTMLElement>(`#e-${name}`);
+        const message = check(name, values());
+        if (input) input.setAttribute('aria-invalid', String(Boolean(message)));
+        if (slot) {
+          slot.hidden = !message;
+          slot.innerHTML = message ? `${ICON}<span></span>` : '';
+          if (message) slot.querySelector('span')!.textContent = message;
+        }
+        return message;
+      }
+
+      // Validate on blur, then live once a field has been shown an error.
+      form.addEventListener('focusout', (event) => {
+        const name = (event.target as HTMLInputElement).name as RequiredField;
+        if (!requiredFields.includes(name)) return;
+        // Leaving the date for its own "Not set yet" box isn't a mistake yet.
+        if (name === 'date' && (event as FocusEvent).relatedTarget === field('date_unset')) return;
+        touched.add(name);
+        show(name);
+      });
+      form.addEventListener('input', (event) => {
+        const name = (event.target as HTMLInputElement).name as RequiredField;
+        if (touched.has(name)) show(name);
+      });
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submit.getAttribute('aria-disabled') === 'true') return;
+        failed.hidden = true;
+
+        const found = requiredFields.map((name) => { touched.add(name); return [name, show(name)] as const; }).filter(([, m]) => m);
+        if (found.length) {
+          summaryBox.querySelector('[data-summary-title]')!.textContent =
+            found.length === 1 ? '1 thing needs fixing before this can send.' : `${found.length} things need fixing before this can send.`;
+          const list = summaryBox.querySelector('[data-summary-list]')!;
+          list.replaceChildren(...found.map(([name, message]) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = `#f-${name}`;
+            a.textContent = message;
+            li.append(a);
+            return li;
+          }));
+          summaryBox.hidden = false;
+          summaryBox.focus();
+          return;
+        }
+        summaryBox.hidden = true;
+
+        submit.setAttribute('aria-disabled', 'true');
+        status.textContent = 'Sending…';
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+          const data = await res.json().catch(() => ({ ok: false }));
+          if (!res.ok || !data.ok) throw new Error('send failed');
+          status.textContent = '';
+          await navigate(data.copy === false ? '/inquire/thanks/?copy=no' : '/inquire/thanks/');
+        } catch {
+          status.textContent = '';
+          submit.removeAttribute('aria-disabled');
+          failed.hidden = false;
+          failed.scrollIntoView({ block: 'center' });
+        }
+      });
+    }
+
+    document.addEventListener('astro:page-load', init);
+  </script>
+</Site>

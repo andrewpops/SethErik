@@ -1,0 +1,20 @@
+---
+// A photo from public/media/site, exported at fixed widths (see docs/DESIGN.md § Components 1).
+interface Props { id: string; widths: number[]; w: number; h: number; alt: string; sizes?: string; eager?: boolean; pos?: string; class?: string }
+const { id, widths, w, h, alt, sizes = '(max-width: 899px) 100vw, 50vw', eager = false, pos, class: className } = Astro.props;
+const sorted = [...widths].sort((a, b) => a - b);
+const largest = sorted.at(-1)!;
+---
+<img
+  class={className}
+  src={`/media/site/${id}-${largest}.webp`}
+  srcset={sorted.map((x) => `/media/site/${id}-${x}.webp ${x}w`).join(', ')}
+  sizes={sizes}
+  width={w}
+  height={h}
+  alt={alt}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'auto' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={pos ? `object-position:${pos}` : undefined}
+/>
