@@ -92,7 +92,7 @@ a { color: inherit; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); }
 
 /* ---------- Header ---------- */
-.mast { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--s-5); min-height: var(--header-h); padding: var(--s-3) var(--gutter); background: var(--surface); border-bottom: 1px solid var(--rule); }
+.mast { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--s-5); min-height: var(--header-h); padding: var(--s-3) max(var(--gutter), (100% - var(--page-max)) / 2); background: var(--surface); border-bottom: 1px solid var(--rule); }
 .mast-brand { display: flex; align-items: baseline; gap: var(--s-4); text-decoration: none; margin-right: auto; }
 .mast-brand img { width: 150px; height: auto; align-self: center; }
 .mast-tagline { font: italic 400 var(--fs-ui)/1.4 var(--serif); color: var(--text-2); }
