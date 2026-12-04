@@ -4,36 +4,79 @@ import Site from '../layouts/Site.astro';
 import OpenQuote from '../components/OpenQuote.astro';
 import Pic from '../components/Pic.astro';
 import RouteLine from '../components/RouteLine.astro';
+import Odometer from '../components/Odometer.astro';
 
-// The story in three parts. Article claims are designer-approved for Seth's review on site (2026-12-04).
+// The story, "Running order" (docs/ABOUT-STORY.md): a name card, then three acts, each opening on a
+// giant title. Scenes are one of five kinds, all sticky stages driven by one scrubbed timeline each.
+// Every word of copy is the approved text; the only joins are noted in docs/ABOUT-STORY.md.
+// Designer-approved for Seth's review on site (2026-12-04).
 // [C-125] [C-126] [C-127] [C-132] [C-133] [C-011] [C-128] [C-129] [C-090] [C-144] [C-005] [C-130] [C-039]
 // [C-015] [C-052] [C-054] [C-059] [C-063] [C-131] [C-027] [C-138] [C-134] [C-135] [C-136] [C-137] [C-024] [C-096]
-const beats = [
-  { act: 'Part one: Roots', label: 'Childhood', title: 'I grew up in rural Ontario, surrounded by animals.',
-    body: 'Cats, a dog, rats and a duck. I joined a kids’ nature club that spent hours with a naturalist several times a week, and before I turned 12 I was taking night classes at the University of Guelph. That’s when I knew I’d work with animals for the rest of my life.', img: null },
-  { label: 'Growing up', title: 'I grew up different.',
-    body: 'I was adopted, and I was the only Black kid in my entire community. Kids wrote KKK on my books. My family is conservative and religious. I love them to death, but there’s a big part of my life I’ve never been able to share with them.', img: null },
-  { label: 'At 19', title: 'I adopted my first parrot, Zoe the Macaw.',
-    body: 'Zoe needed to meet people, so I started taking her to visit the seniors at my local long-term care home. Those visits made their day, and Zoe’s, and they steered the rest of my life.',
-    img: { id: '094', widths: [600, 1200], w: 1200, h: 1584, wide: false, pos: '50% 25%', alt: 'Seth in a camel coat with a blue-and-gold macaw perched on his shoulder, wings spread' } },
-  { label: 'The nudge', title: '“You know, we pay people like you.”',
-    body: 'I was missing my day job to keep up with all the care homes on my schedule. Then one of the directors told me homes pay people to come in and run activities, and I could do this full time with my pets. So I went all in.', img: null },
-  { act: 'Part two: Building the zoo', label: 'Twenty years ago', title: 'I wrote the business plan in Allan Gardens.',
-    body: 'I took small business night courses and shadowed people doing this work in other countries, so I had a road map before I jumped.', img: null },
-  { label: '2011', title: 'I started Hands On Exotics.',
-    body: 'Within the year I’d visited 200 nursing and retirement homes across Ontario. Today the zoo is home to over 200 animals.',
-    img: { id: '083', widths: [800, 1600], w: 1600, h: 1066, wide: true, pos: '50% 30%', alt: 'Seth in a blue Hands On Exotics polo, smiling and holding a spotted cat in his arms' } },
-  { label: 'The past decade', title: 'Animals on film, TV and fashion sets.',
-    body: 'I’ve brought animals safely onto sets for The Craft, The Prodigy, Italian Vogue and Johnny Orlando’s All These Parties. But the visits that mean the most to me are at hospice. Being there with an animal for someone at the end of their life leaves my heart so full.',
-    img: { id: '105', widths: [800, 1600], w: 1600, h: 2200, wide: false, pos: '45% 55%', alt: 'Seth seated on a studio stool, a wallaby standing at his feet' } },
-  { act: 'Part three: Tail feathers', label: '2020', title: 'The wrangler got wrangled.',
-    body: 'I’m a Canada’s Drag Race superfan, so joining the pit crew for season one felt unreal. On my first day on set, they gave me a handler.', img: null },
-  { label: 'After filming', title: 'Then came one of the hardest times of my life.',
-    body: 'The pandemic stopped my care home visits, so I was spending my savings to look after the animals. And I couldn’t share the biggest thing in my life with the people closest to me.', img: null },
-  { label: 'The trailer', title: 'I found my birth mom, and sent her the trailer.',
-    body: 'A DNA site matched us. I didn’t know anything about her. She could have been religious and conservative too, so I just sent her the Drag Race trailer. She wrote back that it was her favourite show in the entire world, with a photo of her holding RuPaul’s book. We watched the season together, laughing and crying. Now she’s my best friend, and we go to drag shows together.', img: null },
-  { label: 'Now', title: 'I bring the whole story to the stage.',
-    body: 'For most of my life I felt like a peacock with no tail feathers. These days I’m a speaker, on-camera personality and model, and a member of The Royal House of LaBeija. I tell this story on stage, and when the event asks, the animals come too.', img: null },
+type Img = { id: string; widths: number[]; w: number; h: number; pos: string; alt: string; wide?: boolean };
+type Scene =
+  | { kind: 'split'; id: string; img: Img; title: string; body: string[] }
+  | { kind: 'type'; id: string; when?: string; title: string; body: string[] }
+  | { kind: 'line'; id: string; line: string; body: string[] }
+  | { kind: 'year'; id: string; year: string; img: Img; title: string; body: string[] }
+  | { kind: 'count'; id: string; counts: { value: string; text: string }[] }
+  | { kind: 'bleed'; id: string; img: Img; year?: string; when?: string; title: string; body: string[]; credits?: string[]; lead?: string; pull?: string }
+  | { kind: 'steps'; id: string; title: string; steps: string[] };
+type Act = { n: number; part: string; title: string; anchor: string; dark?: boolean; scenes: Scene[] };
+
+const acts: Act[] = [
+  { n: 1, part: 'Part one', title: 'Roots', anchor: 'roots', scenes: [
+    { kind: 'split', id: 'animals',
+      img: { id: '030', widths: [900], w: 900, h: 1600, pos: '50% 30%', alt: 'Seth in a black mesh top, holding a Patagonian cavy against his cheek' },
+      title: 'I grew up in rural Ontario, surrounded by animals.',
+      body: ['Cats, a dog, rats and a duck. I joined a kids’ nature club that spent hours with a naturalist several times a week, and before I turned 12 I was taking night classes at the University of Guelph. That’s when I knew I’d work with animals for the rest of my life.'] },
+    { kind: 'type', id: 'different', title: 'I grew up different.',
+      body: ['I was adopted, and I was the only Black kid in my entire community. Kids wrote KKK on my books. My family is conservative and religious. I love them to death, but there’s a big part of my life I’ve never been able to share with them.'] },
+    // Wide version extended by the designer from #094 (backdrop only; Seth and the macaw untouched).
+    { kind: 'bleed', id: 'zoe', year: '19',
+      img: { id: '094-wide', widths: [1200, 2400], w: 2400, h: 1350, pos: '88% 30%', wide: true, alt: 'Seth in a camel coat with a blue-and-gold macaw perched on his shoulder, wings spread' },
+      title: 'I adopted my first parrot, Zoe the Macaw.',
+      body: ['Zoe needed to meet people, so I started taking her to visit the seniors at my local long-term care home. Those visits made their day, and Zoe’s, and they steered the rest of my life.'] },
+    { kind: 'line', id: 'nudge', line: '“You know, we pay people like you.”',
+      body: ['I was missing my day job to keep up with all the care homes on my schedule. Then one of the directors told me homes pay people to come in and run activities, and I could do this full time with my pets. So I went all in.'] },
+  ] },
+  { n: 2, part: 'Part two', title: 'Building the zoo', anchor: 'zoo', scenes: [
+    { kind: 'type', id: 'plan', when: 'Twenty years ago', title: 'I wrote the business plan in Allan Gardens.',
+      body: ['I took small business night courses and shadowed people doing this work in other countries, so I had a road map before I jumped.'] },
+    { kind: 'year', id: 'start', year: '2011',
+      img: { id: '083', widths: [800, 1600], w: 1600, h: 1066, pos: '50% 30%', alt: 'Seth in a blue Hands On Exotics polo, smiling and holding a spotted cat in his arms' },
+      title: 'I started Hands On Exotics.', body: [] },
+    { kind: 'count', id: 'count', counts: [
+      { value: '200', text: 'Within the year I’d visited 200 nursing and retirement homes across Ontario.' },
+      { value: '200+', text: 'Today the zoo is home to over 200 animals.' },
+    ] },
+    { kind: 'bleed', id: 'set', when: 'The past decade',
+      // Wide version extended by the designer from #105 (backdrop only; Seth, the wallaby and the stool untouched).
+      img: { id: '105-wide', widths: [1200, 2400], w: 2400, h: 1350, pos: '86% 50%', wide: true, alt: 'Seth seated on a studio stool, a wallaby standing at his feet' },
+      title: 'Animals on film, TV and fashion sets.',
+      // The approved sentence, set as a lead-in and its list: same words, same order.
+      body: [], lead: 'I’ve brought animals safely onto sets for',
+      credits: ['The Craft,', 'The Prodigy,', 'Italian Vogue', 'and Johnny Orlando’s All These Parties.'],
+      pull: 'But the visits that mean the most to me are at hospice. Being there with an animal for someone at the end of their life leaves my heart so full.' },
+  ] },
+  { n: 3, part: 'Part three', title: 'Tail feathers', anchor: 'rest', dark: true, scenes: [
+    { kind: 'year', id: 'wrangled', year: '2020',
+      img: { id: '163', widths: [600, 1200], w: 1200, h: 1801, pos: '50% 20%', alt: 'Seth in a black top, a long patterned skirt and a flower crown, against an orange wall' },
+      title: 'The wrangler got wrangled.',
+      body: ['I’m a Canada’s Drag Race superfan, so joining the pit crew for season one felt unreal. On my first day on set, they gave me a handler.'] },
+    { kind: 'type', id: 'hardest', when: 'After filming', title: 'Then came one of the hardest times of my life.',
+      body: ['The pandemic stopped my care home visits, so I was spending my savings to look after the animals. And I couldn’t share the biggest thing in my life with the people closest to me.'] },
+    // The climax: one paragraph told in three steps, a screen each. The year is left off on purpose.
+    { kind: 'steps', id: 'trailer', title: 'I found my birth mom, and sent her the trailer.', steps: [
+      'A DNA site matched us. I didn’t know anything about her.',
+      'She could have been religious and conservative too, so I just sent her the Drag Race trailer. She wrote back that it was her favourite show in the entire world, with a photo of her holding RuPaul’s book.',
+      'We watched the season together, laughing and crying. Now she’s my best friend, and we go to drag shows together.',
+    ] },
+    { kind: 'bleed', id: 'now', when: 'Now',
+      // Wide version extended by the designer from #193 (backdrop only; Seth and the stool untouched).
+      img: { id: '193-wide', widths: [1200, 2400], w: 2400, h: 1350, pos: '84% 30%', wide: true, alt: 'Seth seated on a wooden stool in a navy suit jacket, looking straight at the camera' },
+      title: 'I bring the whole story to the stage.',
+      body: ['For most of my life I felt like a peacock with no tail feathers. These days I’m a speaker, on-camera personality and model, and a member of The Royal House of LaBeija. I tell this story on stage, and when the event asks, the animals come too.'] },
+  ] },
 ];
 
 const values = [
@@ -47,48 +90,116 @@ const values = [
   title="About"
   description="Seth Erik grew up different, adopted Zoe the Macaw at 19, started Hands On Exotics in 2011 and found his birth mom through Canada’s Drag Race. The story behind the talks."
 >
-  <!-- Hero -->
-  <section class="page-hero wrap" aria-labelledby="page-title">
-    <div class="page-hero-text">
-      <p class="kicker">About</p>
-      <h1 id="page-title" class="h1" data-motion="lines">Grew up different. Built a zoo. Here’s the rest.</h1>
-    </div>
-    <div class="page-hero-media tall">
-      <Pic id="189" widths={[700, 1200]} w={1200} h={1499} eager pos="45% 20%"
-        alt="Seth Erik seated in a green knit sweater, looking off camera" />
+  <!-- Name card (DY-style): his name parts around the portrait, which opens out to full bleed as you
+       scroll. The H1 under it is the running order: one line per act, each a link to that act. -->
+  <section class="card" data-motion="namecard" aria-labelledby="page-title">
+    <div class="card-stage">
+      <p class="card-name" aria-hidden="true"><span class="card-word l"><span class="card-word-in" data-word-in>Seth</span></span><span class="card-gap"></span><span class="card-word r"><span class="card-word-in" data-word-in>Erik</span></span></p>
+      <figure class="card-photo" data-card-photo>
+        <Pic id="189-hero" widths={[1200, 2400]} w={2400} h={1200} eager pos="50% 30%" sizes="100vw"
+          alt="Seth Erik seated in a green knit sweater, looking off camera" />
+      </figure>
+      <h1 id="page-title" class="card-index" data-card-index>
+        {acts.map((act, i) => (
+          <a href={`#${act.anchor}`} class="card-line"><span class="card-line-text">{['Grew up different.', 'Built a zoo.', 'Here’s the rest.'][i]}</span> <em class="card-line-act">{act.title}</em></a>
+        ))}
+      </h1>
     </div>
   </section>
 
-  <!-- The story timeline (move 7). The ordered list reads in full without any script. -->
-  <section class="story wrap" data-motion="timeline" aria-label="The story so far">
-    <div class="story-rail" aria-hidden="true">
-      <span class="story-rule-base"></span>
-      <span class="story-rule" data-progress></span>
-    </div>
-    <ol class="story-beats">
-      {beats.map((b) => (
-        <li class="beat" data-beat-item>
-          <div class="beat-label">
-            <span class="beat-marker" data-marker></span>
-            <span class="beat-when">{b.label}</span>
+  <!-- The story (move 7). Acts open on a giant title whose letters roll in on a sloping baseline;
+       scenes are sticky stages. Everything reads in order, in full, without any script. -->
+  <section class="story" data-motion="timeline" aria-label="The story so far">
+    {acts.map((act) => (
+      <div class:list={['act', { dark: act.dark }]} id={act.anchor}>
+        <div class="pin curtain-pin" data-curtain-pin>
+          <div class="curtain" data-curtain>
+            <h2 class="curtain-title wrap" aria-label={`${act.part}: ${act.title}`}>
+              <span class="curtain-part">{act.part}: </span>
+              <span class="curtain-name" data-curtain-name>{act.title}</span>
+            </h2>
           </div>
-          <div class="beat-content">
-            {b.act && <p class="kicker beat-act" data-beat-text>{b.act}</p>}
-            <h2 class="beat-title" data-beat-text>{b.title}</h2>
-            {b.body && <p data-beat-text>{b.body}</p>}
-            {b.img && (
-              <figure class:list={['beat-media', { wide: b.img.wide }]} data-beat-media>
-                <Pic id={b.img.id} widths={b.img.widths} w={b.img.w} h={b.img.h} alt={b.img.alt} pos={b.img.pos} sizes="(max-width: 899px) 90vw, 620px" />
-              </figure>
-            )}
-          </div>
-        </li>
-      ))}
-    </ol>
-    <div class="story-finale" data-finale>
-      <OpenQuote class="finale-quote" />
-      <p class="finale-line" data-finale-line>Now my tail has fanned out. I can just be myself.</p>
-    </div>
+        </div>
+        <div class="act-scenes">
+          {act.scenes.map((sc) => (
+            <article class:list={['scene', `scene--${sc.kind}`]} data-scene={sc.kind} id={`s-${sc.id}`}>
+              {sc.kind === 'split' && (
+                <div class="split-scene wrap">
+                  <figure class="frame tall" data-frame><Pic id={sc.img.id} widths={sc.img.widths} w={sc.img.w} h={sc.img.h} alt={sc.img.alt} pos={sc.img.pos} sizes="(max-width: 899px) 90vw, 45vw" /></figure>
+                  <div class="scene-copy">
+                    <h3 class="scene-title big" data-motion="lines">{sc.title}</h3>
+                    {sc.body.map((t) => <p class="scene-body" data-reveal>{t}</p>)}
+                  </div>
+                </div>
+              )}
+              {sc.kind === 'type' && (
+                <div class="type-scene wrap">
+                  {sc.when && <p class="when">{sc.when}</p>}
+                  <h3 class="scene-title huge" data-motion="lines">{sc.title}</h3>
+                  {sc.body.map((t) => <p class="scene-body" data-reveal>{t}</p>)}
+                </div>
+              )}
+              {sc.kind === 'line' && (
+                <div class="type-scene wrap">
+                  <p class="scene-line" data-motion="words">{sc.line}</p>
+                  {sc.body.map((t) => <p class="scene-body" data-reveal>{t}</p>)}
+                </div>
+              )}
+              {sc.kind === 'year' && (
+                <div class="year-scene wrap">
+                  <div class="year-mark" style={`--chars: ${sc.year.length}`}><Odometer value={sc.year} class="year-num" /></div>
+                  <div class="year-copy">
+                    <h3 class="scene-title big" data-motion="lines">{sc.title}</h3>
+                    {sc.body.map((t) => <p class="scene-body" data-reveal>{t}</p>)}
+                    <figure class="frame" data-frame style={`aspect-ratio: ${sc.img.w} / ${sc.img.h}; width: min(100%, calc(84svh * ${(sc.img.w / sc.img.h).toFixed(3)}))`}><Pic id={sc.img.id} widths={sc.img.widths} w={sc.img.w} h={sc.img.h} alt={sc.img.alt} pos={sc.img.pos} sizes="(max-width: 899px) 90vw, 50vw" /></figure>
+                  </div>
+                </div>
+              )}
+              {sc.kind === 'count' && (
+                <div class="pin count-pin" data-count-pin>
+                  <div class="count-stage wrap">
+                    {sc.counts.map((c, i) => (
+                      <div class="count-item" data-count-item={i}>
+                        <Odometer value={c.value} class="count-num" />
+                        <p class="count-text">{c.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {sc.kind === 'bleed' && (
+                <div class="pin bleed-pin" data-bleed-pin>
+                  <div class="bleed-stage">
+                    <figure class:list={['bleed-photo', { wide: sc.img.wide }]} data-bleed-photo><Pic id={sc.img.id} widths={sc.img.widths} w={sc.img.w} h={sc.img.h} alt={sc.img.alt} pos={sc.img.pos} sizes="100vw" /></figure>
+                    <div class="bleed-copy" data-bleed-copy>
+                      {sc.year && <div class="bleed-year" style={`--chars: ${sc.year.length}`}><Odometer value={sc.year} class="year-num" /></div>}
+                      {sc.when && <p class="when">{sc.when}</p>}
+                      <h3 class="scene-title big">{sc.title}</h3>
+                      {sc.lead && <p class="credits-lead">{sc.lead}</p>}
+                      {sc.credits && <ul class="credits">{sc.credits.map((c) => <li data-credit>{c}</li>)}</ul>}
+                      {sc.body.map((t) => <p class="scene-body">{t}</p>)}
+                      {sc.pull && <p class="bleed-pull" data-bleed-pull>{sc.pull}</p>}
+                    </div>
+                  </div>
+                </div>
+              )}
+              {sc.kind === 'steps' && (
+                <div class="steps-scene wrap">
+                  <h3 class="scene-title huge" data-motion="lines">{sc.title}</h3>
+                  <ol class="steps-told">{sc.steps.map((t) => <li class="step-told"><p data-motion="words">{t}</p></li>)}</ol>
+                </div>
+              )}
+            </article>
+          ))}
+          {act.dark && (
+            <div class="story-finale wrap" data-finale>
+              <OpenQuote class="finale-quote" />
+              <p class="finale-line" data-finale-line>Now my tail has fanned out. I can just be myself.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    ))}
   </section>
 
   <!-- What I stand for (BRAND.md Values) [C-098] [C-099] [C-096] [C-016] [C-067] [C-116] [C-034] -->

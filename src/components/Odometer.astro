@@ -1,0 +1,18 @@
+---
+// A number set as an odometer: each digit is a masked strip of 0–9, shown at its value with no
+// script (inline transform), and rolled up from 0 by motion (story-timeline.ts). Other characters
+// (+, letters) sit still. Screen readers get the plain value once.
+interface Props { value: string; class?: string }
+const { value, class: className } = Astro.props;
+const chars = [...value];
+---
+<span class:list={['odo', className]} data-odo>
+  <span class="sr-only">{value}</span>
+  <span class="odo-vis" aria-hidden="true">
+    {chars.map((c) => /\d/.test(c) ? (
+      <span class="odo-slot"><span class="odo-strip" data-digit={c} style={`transform: translateY(-${Number(c) * 10}%)`}>
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => <span>{d}</span>)}
+      </span></span>
+    ) : <span class="odo-ch" data-odo-ch>{c}</span>)}
+  </span>
+</span>

@@ -7,6 +7,7 @@ import { lines, words, plane, grow, steps, credits, mosaic } from './reveals';
 import { appeared, doors, rows, pattern } from './home';
 import { stakes } from './stakes';
 import { storyTimeline } from './story-timeline';
+import { namecard } from './namecard';
 import './arrival';
 
 type Binder = (el: HTMLElement) => () => void;
@@ -26,6 +27,7 @@ const binders: Record<string, Binder> = {
   pattern,
   stakes,
   timeline: storyTimeline,
+  namecard,
 };
 
 let mm: gsap.MatchMedia | null = null;
