@@ -7,9 +7,9 @@ import Testimonial from '../components/Testimonial.astro';
 import RouteLine from '../components/RouteLine.astro';
 import Plan from '../components/Plan.astro';
 import Pic from '../components/Pic.astro';
-import { talks, credentials, inquire } from '../data/site';
+import { talks, appearedGroups, inquire } from '../data/site';
 
-// The three doors. Lines are approved lines from each page's brief (docs/WEBSITE.md); Speaking takes its page's heading line so it does not repeat the Talks heading below.
+// The three doors, after the story and its proof. Lines are approved lines from each page's brief (docs/WEBSITE.md); Speaking takes its page's heading line so it does not repeat the Talks heading below.
 const doors = [
   { name: 'Speaking', href: '/speaking/', line: 'Bring me to your stage.',
     img: { id: '193', widths: [700, 1200], w: 1200, h: 1600, pos: '50% 22%', alt: 'Seth Erik seated on a wooden stool in a navy suit, looking at the camera' } },
@@ -69,7 +69,7 @@ const plan = [
     </div>
   </section>
 
-  <!-- Guide [C-098] [C-012] [C-011] [C-005]: his line beside his face, the way into the story, and where he has told it -->
+  <!-- Guide [C-098] [C-012] [C-011] [C-005] [C-116] [C-112]: his line beside his face, the way into the story, and the two stages he has told it on -->
   <section class="section wrap" aria-labelledby="guide-title">
     <div class="split">
       <div>
@@ -79,6 +79,7 @@ const plan = [
         </div>
         <div class="indent guide-text">
           <p class="lead">I adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. I tell it as my life, not a lesson.</p>
+          <p class="lead">I’ve spoken for the Ontario Association of Children’s Aid Societies at its YouthCan Conference and at the Toronto Public Library.</p>
           <a class="tertiary" href="/about/">About <Arrow /></a>
         </div>
       </div>
@@ -87,34 +88,17 @@ const plan = [
           alt="Seth Erik in a green ribbed sweater, smiling broadly at the camera" />
       </div>
     </div>
-    <!-- Where he has appeared, once (text only; never logos) [C-116] [C-112] [C-034] [C-035] [C-059] [C-026] [C-050] [C-051] -->
-    <ul class="appeared" aria-label="Where Seth has appeared" data-motion="appeared">
-      {credentials.map((c) => <li><span>{c}</span></li>)}
-    </ul>
-  </section>
-
-  <!-- The three doors [C-114] [C-009] [C-007]: what you can book, after the story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
-  <section class="section flush wrap" aria-labelledby="doors-title">
-    <h2 id="doors-title" class="sr-only">Book Seth</h2>
-    <ul class="doors" data-motion="doors">
-      {doors.map((d) => (
-        <li>
-          <a class="door" href={d.href}>
-            <span class="door-media">
-              <Pic id={d.img.id} widths={d.img.widths} w={d.img.w} h={d.img.h} alt={d.img.alt} pos={d.img.pos}
-                sizes="(max-width: 899px) 34vw, 30vw" />
-            </span>
-            <span class="door-text">
-              <span class="door-name">{d.name} <Arrow /></span>
-              <span class="door-line">{d.line}</span>
-            </span>
-          </a>
-        </li>
+    <!-- The other six credits, each once, labelled by kind so a shoot never reads as a talk (text only; never logos)
+         [C-034] [C-035] [C-059] [C-026] [C-050] [C-051] -->
+    <div class="appeared" data-motion="appeared">
+      {appearedGroups.map((g) => (
+        <div class="appeared-group">
+          <h3 class="appeared-label">{g.label}</h3>
+          <ul>
+            {g.names.map((n) => <li><span>{n}</span></li>)}
+          </ul>
+        </div>
       ))}
-    </ul>
-    <div class="doors-foot">
-      <a class="tertiary" href="/speaking/#on-screen">Pitch a TV segment <Arrow /></a>
-      <RouteLine />
     </div>
   </section>
 
@@ -174,12 +158,41 @@ const plan = [
     </div>
   </section>
 
-  <!-- Plan [C-006] [C-010] [C-096] [C-016]: on cream, no button. The floor band below carries the page's one closing call -->
-  <section class="section flush wrap" aria-labelledby="plan-title">
+  <!-- The three doors [C-007] [C-009]: every way to book him, after the talks and the on-set story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
+  <section class="section flush wrap" aria-labelledby="doors-title">
     <div class="section-head">
-      <h2 id="plan-title" class="h2" data-motion="lines">Three steps to your stage.</h2>
+      <h2 id="doors-title" class="h2 doors-title" data-motion="lines">Book me direct, for the stage, the set or the shoot.</h2>
     </div>
-    <Plan steps={plan} light />
-    <p class="plan-note">The quote is agreed before the day, and the animals come only if you ask.</p>
+    <ul class="doors" data-motion="doors">
+      {doors.map((d) => (
+        <li>
+          <a class="door" href={d.href}>
+            <span class="door-media">
+              <Pic id={d.img.id} widths={d.img.widths} w={d.img.w} h={d.img.h} alt={d.img.alt} pos={d.img.pos}
+                sizes="(max-width: 899px) 34vw, 30vw" />
+            </span>
+            <span class="door-text">
+              <span class="door-name">{d.name} <Arrow /></span>
+              <span class="door-line">{d.line}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="doors-foot">
+      <a class="tertiary" href="/speaking/#on-screen">Pitch a TV segment <Arrow /></a>
+      <RouteLine />
+    </div>
+  </section>
+
+  <!-- The close, on the floor band [C-006] [C-010]: the want, the plan and the page's one closing call, in place of the layout's plain band -->
+  <section slot="final" class="final final-plan wrap" aria-labelledby="final-title">
+    <p class="final-want">Be the one who found the speaker they’re still talking about.</p>
+    <h2 id="final-title" class="h1" data-motion="lines">Three steps to your stage.</h2>
+    <Plan steps={plan} />
+    <div class="plan-foot">
+      <p>The quote is agreed before the day.</p>
+      <a class="btn btn-on-dark" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+    </div>
   </section>
 </Site>

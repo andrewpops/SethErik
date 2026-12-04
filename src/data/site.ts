@@ -58,16 +58,11 @@ export const talks = [
   },
 ];
 
-// Ticker names: [C-116] [C-112] [C-034] [C-035] [C-059] [C-026] [C-050] [C-051]
-export const credentials = [
-  'YouthCan Conference',
-  'Toronto Public Library',
-  'CP24 Breakfast',
-  'CTV’s The Good Stuff with Mary Berg',
-  'Italian Vogue',
-  'Roots',
-  'Via Rail Canada',
-  'Indigo',
+// Home, under the Guide: the credits that are not talks, labelled by kind. The two speaking stages are a sentence
+// in the Guide itself [C-116] [C-112]. "Shoots and campaigns" asserts no role (modeling or animal work).
+export const appearedGroups = [
+  { label: 'On screen', names: ['CP24 Breakfast', 'CTV’s The Good Stuff with Mary Berg'] }, // [C-034] [C-035]
+  { label: 'Shoots and campaigns', names: ['Italian Vogue', 'Roots', 'Via Rail Canada', 'Indigo'] }, // [C-059] [C-026] [C-050] [C-051]
 ];
 
 export interface Credit { project: string; client: string; year?: string }

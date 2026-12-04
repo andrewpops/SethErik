@@ -11,7 +11,7 @@ import { nav, tagline, email, inquire, handsOnExotics, type InquiryType } from '
 interface Props {
   title: string;
   description: string;
-  /** Which inquiry type the page's buttons preselect; false hides the final CTA band. */
+  /** Which inquiry type the page's buttons preselect; false hides the final CTA band. A page may replace the band's contents with slot="final" (home does). */
   cta?: InquiryType | false;
   noindex?: boolean;
 }
@@ -103,10 +103,12 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
 
     <footer class="floor-band">
       {cta !== false && (
-        <section class="final wrap" aria-labelledby="final-title">
-          <h2 id="final-title" class="h1" data-motion="lines">Tell me about your event.</h2>
-          <a class="btn btn-on-dark" href={inquire(type)}>Start an inquiry <Arrow /></a>
-        </section>
+        <slot name="final">
+          <section class="final wrap" aria-labelledby="final-title">
+            <h2 id="final-title" class="h1" data-motion="lines">Tell me about your event.</h2>
+            <a class="btn btn-on-dark" href={inquire(type)}>Start an inquiry <Arrow /></a>
+          </section>
+        </slot>
       )}
       <div class="foot wrap">
         <div class="foot-grid">

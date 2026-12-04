@@ -256,7 +256,6 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-steps p { font: 700 clamp(1.1875rem, 1rem + .7vw, 1.5rem)/1.3 var(--display); max-width: 18em; }
 .plan-foot { margin-top: var(--s-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
 .plan-foot p { color: var(--on-floor-2); max-width: var(--measure); }
-.plan-note { margin-top: var(--s-8); color: var(--text-2); max-width: var(--measure); }
 /* On cream (inner pages): same steps, Stage Floor balls, no orange on cream */
 .plan-light .plan-rule-base { background: var(--rule); }
 .plan-light .plan-rule { background: var(--rule-strong); }
@@ -264,9 +263,12 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-light [data-fill] { background: var(--text); }
 .plan-light .step-num { color: var(--text-2); }
 
-/* ---------- Where he has appeared (component 11): every name at once, ruled, on cream under his story ---------- */
-.appeared { position: relative; margin-top: var(--s-9); display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); padding-top: 2px; }
+/* ---------- Where he has appeared (component 11): the credits that are not talks, in two labelled groups, ruled, on cream under his story ---------- */
+.appeared { position: relative; margin-top: var(--s-9); display: grid; grid-template-columns: 1fr 2fr; column-gap: var(--gutter); padding-top: 2px; }
 .appeared::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
+.appeared-label { padding-top: var(--s-5); font: 700 1.0625rem/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
+.appeared ul { display: grid; column-gap: var(--gutter); }
+.appeared-group:last-child ul { grid-template-columns: repeat(2, 1fr); }
 .appeared li { display: flex; align-items: center; min-height: 4.5rem; padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); overflow: clip; font: 800 clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
 .appeared li span { display: block; }
 
@@ -359,6 +361,10 @@ a.row .row-title, a.row .row-body { display: block; }
 /* ---------- Final CTA band + footer (component 7) ---------- */
 .final { padding-block: var(--section); }
 .final .h1 { margin-bottom: var(--s-7); max-width: 12ch; }
+/* Home's close: the want in the stakes' serif, then the plan and the one closing call */
+.final-want { font: italic 400 var(--fs-talk)/1.3 var(--serif); color: var(--on-floor-2); max-width: 24ch; margin-bottom: var(--s-6); }
+.final-plan .h1 { max-width: none; margin-bottom: var(--s-8); }
+.doors-title { max-width: 18ch; }
 .foot { border-top: 1px solid var(--brand-stage-floor-700); padding-block: var(--s-8) var(--s-7); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--s-7) var(--gutter); }
 .foot-mark { width: 56px; height: auto; color: var(--brand-owl-eye-orange); margin-bottom: var(--s-5); }
@@ -474,7 +480,7 @@ a.row .row-title, a.row .row-body { display: block; }
   .guide-media { max-height: none; }
   .talks-side { position: static; gap: var(--s-5); }
   .talks-side .h2 { max-width: none; }
-  .appeared { grid-template-columns: repeat(2, 1fr); margin-top: var(--s-8); }
+  .appeared { grid-template-columns: 1fr; margin-top: var(--s-8); }
   .doors-foot { grid-template-columns: 1fr; border-top: 0; margin-top: var(--s-4); }
   .doors-foot .route { grid-column: 1; }
   .wall-pattern { display: none; }
