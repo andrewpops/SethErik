@@ -16,7 +16,7 @@
  */
 import { gsap } from 'gsap';
 import { defineTransition, panel, type TransitionContext } from '../lib/interlude';
-import { copyPage, keepOldPage, oldPage, pageBlocks, pageColor } from '../lib/interlude/old-page';
+import { copyPage, copyReady, keepOldPage, oldPage, pageBlocks, pageColor } from '../lib/interlude/old-page';
 
 // Settings
 const SLIDE = { duration: 1.1, ease: 'expo.inOut' }; // the new page sliding over, the old one stepping back
@@ -73,16 +73,20 @@ export default defineTransition({
   entrance: false,
 
   // Nothing moves yet: the copy stands in for the page, exactly as it was,
-  // while the next one loads. Returning nothing, it's covered right away.
-  leave(context) {
+  // while the next one loads. It's covered once the copy can be shown whole.
+  async leave(context) {
     // Back to front: a dark stage the page will step back onto…
-    const stage = panel(context);
+    // Hidden until the copy's pictures are decoded, or its first frame would
+    // flash without them (and the dark stage would show through where they are).
+    const stage = panel(context, { style: { visibility: 'hidden' } });
     // …the old page, a still copy…
     const old = keepOldPage(context);
     stage.append(old);
     // …and a dark film over it, that will fade in to darken it.
     const dim = panel(context, { style: { opacity: '0', zIndex: '20' } });
     old.append(dim);
+    await copyReady(old);
+    stage.style.visibility = '';
   },
 
   enter(context) {

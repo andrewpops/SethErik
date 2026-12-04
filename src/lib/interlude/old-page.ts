@@ -99,11 +99,39 @@ export function keepOldPage(context: TransitionContext) {
   // The old page's styles too: Astro swaps the <head> with the page, and those
   // only the old page had would go, leaving the copy unstyled. Shared ones are
   // the same rules twice, until the transition is over and the layer emptied.
-  for (const style of document.head.querySelectorAll('style, link[rel="stylesheet"]')) {
-    kept.append(style.cloneNode(true));
+  for (const style of document.head.querySelectorAll<HTMLStyleElement | HTMLLinkElement>(
+    'style, link[rel="stylesheet"]'
+  )) {
+    kept.append(copyStyle(style));
   }
   kept.append(copyPage(context));
   return kept;
+}
+
+/**
+ * A copy of one of the page's stylesheets, without its `@font-face` rules.
+ * Copied with them, each font is registered a second time: the browser loads
+ * it again and re-matches every font on the page, so all the text (the
+ * page's and the copy's) glitches as the copy goes in, and again when the
+ * layer is emptied. The fonts the page registered serve the copy as well.
+ * A sheet whose rules can't be read (another origin) is copied as it is.
+ */
+function copyStyle(style: HTMLStyleElement | HTMLLinkElement): Element {
+  let rules: CSSRuleList | undefined;
+  try {
+    rules = style.sheet?.cssRules;
+  } catch {
+    // Cross-origin: unreadable.
+  }
+  if (!rules) return style.cloneNode(true) as Element;
+  const copy = document.createElement('style');
+  const media = style.sheet?.media.mediaText;
+  if (media) copy.media = media;
+  copy.textContent = [...rules]
+    .filter((rule) => !(rule instanceof CSSFontFaceRule))
+    .map((rule) => rule.cssText)
+    .join('\n');
+  return copy;
 }
 
 /**
@@ -184,6 +212,21 @@ export function copyPage(context: TransitionContext) {
     width: `${document.documentElement.clientWidth}px`,
   });
   return copy;
+}
+
+/**
+ * Resolves once every image in a copy is decoded, or after `timeout` ms. A
+ * cloned `<img>` isn't painted on its first frame even when the file is cached
+ * (`decoding="sync"` doesn't change that), so a copy shown at once blinks
+ * without its pictures. Keep the copy hidden until this resolves: the real
+ * page under it looks the same in the meantime.
+ */
+export function copyReady(copy: Element, timeout = 300) {
+  const decoded = [...copy.querySelectorAll('img')].map((img) => img.decode().catch(() => {}));
+  return Promise.race([
+    Promise.all(decoded),
+    new Promise((resolve) => setTimeout(resolve, timeout)),
+  ]).then(() => {});
 }
 
 /** A copied element, and the scroll position its original had. */
