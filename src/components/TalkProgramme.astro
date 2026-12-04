@@ -1,0 +1,179 @@
+---
+import Testimonial from './Testimonial.astro';
+import { talks } from '../data/site';
+
+// Square framing for the small mobile plates: each drawing's bounds plus 7% margin a side.
+const squareCrop: Record<string, string> = {
+  'i-built-a-zoo': '272 101 891 891',
+  'finding-my-birth-mom': '299 118 880 880',
+  'black-and-queer': '274 112 880 880',
+  'good-pets-bad-pets': '66 -78 1305 1305',
+  'backyard-conservation': '251 110 858 858',
+};
+---
+<!-- [C-114] [C-098] [C-099] [C-021] [C-113] [C-064] -->
+<section id="talks" class="programme wrap" data-motion="programme" aria-labelledby="talks-title">
+  <div class="programme-head">
+    <div>
+      <p class="programme-label">Speaking</p>
+      <h2 id="talks-title">
+        <span class="line-mask"><span class="headline-line">Five talks.</span></span>
+        <span class="line-mask"><span class="headline-line">One true story.</span></span>
+      </h2>
+    </div>
+    <div class="programme-quote">
+      <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative">A great entertainer and story teller.</Testimonial>
+    </div>
+  </div>
+
+  <ol class="folio" role="list">
+    {talks.map((talk, index) => (
+      <li>
+        <a class="folio-item" href={`/speaking/#${talk.id}`}>
+          <span class="plate" aria-hidden="true">
+            <svg class="plate-wide" viewBox="0 0 1448 1086" focusable="false">
+              <use href={`/brand/talk-illustrations.svg#${talk.id}`} width="1448" height="1086" />
+            </svg>
+            <svg class="plate-square" viewBox={squareCrop[talk.id] ?? '0 0 1448 1086'} focusable="false">
+              <use href={`/brand/talk-illustrations.svg#${talk.id}`} width="1448" height="1086" />
+            </svg>
+          </span>
+          <span class="folio-copy">
+            <span class="talk-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+            <span class="talk-name">{talk.title}</span>
+            <span class="talk-short">{talk.short}</span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ol>
+
+  <div class="programme-foot"><a class="tertiary" href="/speaking/">See the talks</a></div>
+</section>
+
+<style>
+  .programme { padding-block: clamp(44px, 5.7vw, 98px) clamp(52px, 6vw, 104px); }
+  .programme-head {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr;
+    align-items: end;
+    gap: 4vw;
+    margin-bottom: clamp(28px, 3.6vw, 62px);
+  }
+  .programme-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+    font: 750 .8125rem/1.25 var(--display);
+    letter-spacing: .105em;
+    text-transform: uppercase;
+  }
+  .programme-label::before { content: ''; width: 30px; height: 2px; background: currentColor; }
+  h2 { font: 800 clamp(4.6rem, 7.4vw, 8.3rem)/.87 var(--display); letter-spacing: -.06em; }
+  .line-mask, .headline-line { display: block; }
+  .line-mask { overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; }
+
+  .programme-quote { justify-self: end; max-width: 365px; padding-bottom: 3px; }
+  .programme-quote :global(.testimonial) { border: 0; padding: 0; }
+  .programme-quote :global(blockquote) { font: italic 500 clamp(1.5rem, 2.15vw, 2.25rem)/1.13 var(--serif); }
+  .programme-quote :global(blockquote p) { text-wrap: balance; }
+  .programme-quote :global(figcaption) { margin-top: 12px; font-size: .9375rem; color: var(--text); }
+
+  .folio { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .folio-item {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+  }
+  .folio-item:focus-visible { position: relative; z-index: 1; }
+  .plate {
+    --programme-paper: var(--brand-stage-floor);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1.31;
+    overflow: hidden;
+    background: var(--programme-paper);
+    color: var(--surface);
+    transform-origin: left top;
+  }
+  /* Plates alternate floor and wall; each drawing is made for its ground. */
+  li:nth-child(even) .plate { --programme-paper: var(--brand-bottle-glass); }
+  .plate::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--text);
+    opacity: var(--fold-ink, 0);
+  }
+  .plate svg { width: 100%; height: 100%; }
+  .plate-square { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .plate svg { transition: transform .35s var(--ease-out); }
+    .folio-item:where(:hover, :focus-visible) svg { transform: translateY(-3px) scale(1.045); }
+  }
+  .folio-item:where(:hover, :focus-visible) .talk-name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .15em;
+  }
+  .folio-copy { display: block; padding: 16px clamp(8px, 1.15vw, 22px) 20px 0; }
+  .talk-number {
+    display: block;
+    margin-bottom: 12px;
+    font: 720 .8125rem/1 var(--display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .085em;
+    color: var(--text-2);
+  }
+  .talk-name {
+    display: block;
+    font: italic 540 clamp(1.4375rem, 2.12vw, 2.25rem)/1.06 var(--serif);
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .talk-short {
+    display: block;
+    max-width: 27ch;
+    margin-top: 11px;
+    font: 400 clamp(1rem, 1.2vw, 1.25rem)/1.45 var(--serif);
+  }
+  .programme-foot { display: flex; justify-content: flex-end; border-top: 1px solid var(--rule); padding-top: 14px; }
+
+  @media (min-width: 1700px) {
+    .folio-copy { padding-block: 24px 32px; }
+  }
+  @media (max-width: 919px) {
+    .programme-head { grid-template-columns: 1.35fr 1fr; }
+    h2 { font-size: clamp(3.5rem, 8vw, 4.75rem); }
+    .talk-name { font-size: 1.375rem; }
+  }
+  @media (max-width: 720px) {
+    .programme { padding-block: 32px 42px; }
+    .programme-head { display: block; margin-bottom: 27px; }
+    .programme-label { margin-bottom: 13px; }
+    h2 { font-size: clamp(3.375rem, 10vw, 4.5625rem); }
+    .programme-quote { margin-top: 21px; max-width: 38ch; }
+    .programme-quote :global(blockquote) { font-size: 1.3125rem; }
+    .programme-quote :global(figcaption) { margin-top: 5px; font-size: .875rem; }
+    .folio { display: block; }
+    .folio li + li { border-top: 1px solid var(--rule); }
+    .folio-item { display: grid; grid-template-columns: clamp(90px, 22vw, 148px) 1fr; align-items: center; gap: 16px; padding-block: 13px; }
+    .plate { aspect-ratio: 1; }
+    .plate-wide { display: none; }
+    .plate-square { display: block; }
+    .folio-copy { padding: 0; }
+    .talk-number { font-size: .75rem; margin-bottom: 7px; }
+    .talk-name { font-size: clamp(1.5rem, 4.7vw, 1.8125rem); }
+    .talk-short { max-width: 50ch; margin-top: 5px; line-height: 1.32; }
+  }
+  @media (max-width: 380px) {
+    .folio-item { grid-template-columns: 82px 1fr; gap: 12px; }
+    .talk-name { font-size: 1.375rem; }
+  }
+</style>

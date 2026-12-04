@@ -1,6 +1,6 @@
-// Home page moves 10 to 12 and 14 (13, the photo drift, was cut): each takes one element and returns its cleanup, like reveals.ts.
+// Home page moves 10, 11 and 14 (13, the photo drift, was cut): each takes one element and returns its cleanup, like reveals.ts.
 // Rules that draw are a pseudo-element scaled by the --draw custom property (site.css); it rests at 1.
-import { gsap, ScrollTrigger } from './gsap';
+import { gsap } from './gsap';
 
 type Cleanup = () => void;
 
@@ -49,29 +49,6 @@ export function doors(el: HTMLElement): Cleanup {
     tl.scrollTrigger?.kill();
     tl.kill();
     gsap.set(touched, { clearProps: 'all' });
-  };
-}
-
-/** Move 12: each talk row's number and text rise, then its hairline runs under it; rows entering together are staggered. */
-export function rows(el: HTMLElement): Cleanup {
-  const items = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.row'));
-  const inner = items.flatMap((r) => Array.from(r.children));
-  gsap.set(items, { '--draw': 0 });
-  gsap.set(inner, { y: 20, autoAlpha: 0 });
-  const triggers = ScrollTrigger.batch(items, {
-    start: 'top 86%',
-    once: true,
-    onEnter: (batch) => {
-      (batch as HTMLElement[]).forEach((row, i) => {
-        gsap.to(row.children, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, delay: i * 0.08 });
-        gsap.to(row, { '--draw': 1, duration: 0.9, ease: 'expoInOut', delay: i * 0.08 + 0.1 });
-      });
-    },
-  });
-  return () => {
-    triggers.forEach((t) => t.kill());
-    gsap.killTweensOf([...items, ...inner]);
-    gsap.set([...items, ...inner], { clearProps: 'all' });
   };
 }
 

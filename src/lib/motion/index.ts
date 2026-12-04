@@ -4,7 +4,8 @@
 import { gsap, ScrollTrigger, motionReduced } from './gsap';
 import { hero } from './hero';
 import { lines, words, plane, grow, steps, credits, mosaic } from './reveals';
-import { appeared, doors, rows, pattern } from './home';
+import { appeared, doors, pattern } from './home';
+import { programme } from './programme';
 import { stakes } from './stakes';
 import { storyTimeline } from './story-timeline';
 import { namecard } from './namecard';
@@ -23,7 +24,7 @@ const binders: Record<string, Binder> = {
   mosaic,
   appeared,
   doors,
-  rows,
+  programme,
   pattern,
   stakes,
   timeline: storyTimeline,
