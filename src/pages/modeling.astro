@@ -7,13 +7,24 @@ import Testimonial from '../components/Testimonial.astro';
 import CreditList from '../components/CreditList.astro';
 import { modelingCredits, inquire } from '../data/site';
 
-// Fashion range first, two animal editorials only. Python-wrapped shots are left out (animal as decoration).
+// Fashion range first. Python-wrapped shots are left out (animal as decoration); the macaw,
+// hornbill, python and horse frames show an animal calm and part of the story.
+// Rows fill six columns: t-2 + t-2 + t-2, t-4 + t-2, or t-3 + t-3.
 const gallery = [
   { id: '093', widths: [600, 1200], w: 1200, h: 1527, tile: 't-2', pos: '50% 25%', alt: 'Seth in a red floral shirt with pink eye make-up, hands raised to his head' },
   { id: '086', widths: [600, 1200], w: 1200, h: 1500, tile: 't-2', pos: '50% 40%', alt: 'Seth in a sculptural outfit, a silhouette against a soft colour gradient' },
   { id: '094', widths: [600, 1200], w: 1200, h: 1584, tile: 't-2', pos: '50% 25%', alt: 'Seth in a camel coat with a blue-and-gold macaw perched on his shoulder, wings spread' },
+  { id: '228', widths: [800, 1600], w: 1600, h: 910, tile: 't-4', pos: '50% 50%', alt: 'Seth in a cowboy hat on horseback, silhouetted against a wide cloudy sky, a black-and-white plate photograph' },
+  { id: '229', widths: [600, 1200], w: 1200, h: 1501, tile: 't-2', pos: '50% 40%', alt: 'Seth in a cowboy hat and denim shirt riding a horse across a field, in black and white' },
+  { id: '101', widths: [600, 1200], w: 1200, h: 1200, tile: 't-3', pos: '50% 40%', alt: 'Seth in a hooded zigzag-knit sweater beside a vintage roadster on a seaside promenade' },
+  { id: '227', widths: [600, 1200], w: 1200, h: 1500, tile: 't-3', pos: '50% 50%', alt: 'Seth at night before a lit columned mansion, arms crossed overhead, in oversized black trousers' },
+  { id: '219', widths: [600, 1200], w: 1200, h: 1501, tile: 't-2', pos: '50% 35%', alt: 'Seth in black and white with sculpted braids and a structured black jacket, half his face in shadow' },
+  { id: '163', widths: [600, 1200], w: 1200, h: 1801, tile: 't-2', pos: '50% 20%', alt: 'Seth in a flower crown and paisley ruffled skirt against orange, a hornbill resting on his arm' },
+  { id: '087', widths: [600, 1200], w: 1200, h: 1501, tile: 't-2', pos: '50% 50%', alt: 'Seth crouched on a stone block in a sculptural headpiece, a black-and-white study in shadow' },
   { id: '088', widths: [800, 1600], w: 1600, h: 1018, tile: 't-4', pos: '50% 50%', alt: 'Seth seated on a dark studio floor in black trousers, a large python resting across his shoulders' },
   { id: '230', widths: [600, 1200], w: 1200, h: 1583, tile: 't-2', pos: '50% 40%', alt: 'Seth mid-stride in a billowing black coat, a black-and-white plate photograph' },
+  { id: '215', widths: [600, 1200], w: 1200, h: 1500, tile: 't-3', pos: '50% 40%', alt: 'Seth crouched in platform boots and a glossy sculpted jacket before a soft teal halo' },
+  { id: '102', widths: [600, 1200], w: 1200, h: 1800, tile: 't-3', pos: '50% 45%', alt: 'Seth leaning on a vintage roadster under palm trees in a knit top, shorts and chunky trainers' },
   { id: '233', widths: [600, 1200], w: 1200, h: 1799, tile: 't-3', pos: '50% 30%', alt: 'Seth in black and white, in a suit jacket, one hand resting at his eye' },
   { id: '180', widths: [600, 1200], w: 1200, h: 1505, tile: 't-3', pos: '60% 30%', alt: 'Seth in profile in a black-and-white striped top, hand at his chin' },
 ];
@@ -44,7 +55,7 @@ const gallery = [
     <div class="section-head">
       <h2 id="gallery-title" class="h2" data-motion="lines">Editorial and campaign work.</h2>
     </div>
-    <div class="mosaic">
+    <div class="mosaic" data-motion="mosaic">
       {gallery.map((g) => (
         <figure class={g.tile}>
           <Pic id={g.id} widths={g.widths} w={g.w} h={g.h} alt={g.alt} pos={g.pos} sizes="(max-width: 899px) 50vw, 33vw" />

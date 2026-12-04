@@ -146,3 +146,70 @@ export function credits(el: HTMLElement): Cleanup {
     gsap.set([...rules, ...texts.flatMap((n) => Array.from(n))], { clearProps: 'all' });
   };
 }
+
+/**
+ * Move 10: mosaic unveil (/modeling gallery). Each tile wipes open from the side it sits on (left
+ * column from the left, right column from the right, middle and wide tiles from below) while its
+ * photo settles from 1.3 to 1.1 against the wipe. Tiles entering together are batched into one
+ * staggered row. Once open, every photo drifts inside its frame on scroll, at a speed set by its
+ * column, so the grid feels layered. Clip-path and transforms only; no pin, no layout shift.
+ */
+export function mosaic(el: HTMLElement): Cleanup {
+  const tiles = gsap.utils.toArray<HTMLElement>(el.querySelectorAll(':scope > figure'));
+  const imgs = tiles.map((t) => t.querySelector('img'));
+  const tweens: Array<gsap.core.Tween | gsap.core.Timeline> = [];
+
+  // Which side each tile opens from, read from where it sits in the grid (works at 6 or 2 columns).
+  const sideOf = (tile: HTMLElement) => {
+    const grid = el.getBoundingClientRect();
+    const box = tile.getBoundingClientRect();
+    const left = box.left - grid.left < 2;
+    const right = grid.right - box.right < 2;
+    if (left && !right && box.width < grid.width * 0.6) return 'left';
+    if (right && !left) return 'right';
+    return 'bottom';
+  };
+  const closed = { left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)', bottom: 'inset(100% 0% 0% 0%)' };
+  const push = { left: { xPercent: -12, yPercent: 0 }, right: { xPercent: 12, yPercent: 0 }, bottom: { xPercent: 0, yPercent: 12 } };
+
+  const sides = tiles.map(sideOf);
+  // A page arriving by slide-over comes in whole: tiles already on screen skip the unveil.
+  const visibleNow = (t: HTMLElement) => arriving() && t.getBoundingClientRect().top < window.innerHeight;
+  tiles.forEach((tile, i) => {
+    if (visibleNow(tile)) { gsap.set(imgs[i], { scale: 1.1 }); return; }
+    gsap.set(tile, { clipPath: closed[sides[i]] });
+    gsap.set(imgs[i], { scale: 1.3, ...push[sides[i]] });
+  });
+
+  const triggers = ScrollTrigger.batch(tiles.filter((t) => !visibleNow(t)), {
+    start: 'top 88%',
+    once: true,
+    onEnter: (batch) => {
+      const tl = gsap.timeline();
+      (batch as HTMLElement[]).forEach((tile, i) => {
+        const img = tile.querySelector('img');
+        tl.to(tile, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.15, ease: 'expoInOut' }, i * 0.14)
+          .to(img, { scale: 1.1, xPercent: 0, yPercent: 0, duration: 1.6, ease: 'expoOut' }, i * 0.14 + 0.1);
+      });
+      tweens.push(tl);
+    },
+  });
+
+  // The drift: scrubbed, a few percent each way, faster on the outer columns than the middle.
+  tiles.forEach((tile, i) => {
+    const img = imgs[i];
+    if (!img) return;
+    const depth = sides[i] === 'bottom' ? 3 : 5;
+    tweens.push(gsap.fromTo(img, { y: () => -tile.offsetHeight * depth / 100 }, {
+      y: () => tile.offsetHeight * depth / 100,
+      ease: 'none',
+      scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+    }));
+  });
+
+  return () => {
+    triggers.forEach((t) => t.kill());
+    tweens.forEach((t) => { t.scrollTrigger?.kill(); t.kill(); });
+    gsap.set([...tiles, ...imgs], { clearProps: 'all' });
+  };
+}
