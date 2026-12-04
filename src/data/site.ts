@@ -29,26 +29,32 @@ export const talks = [
     id: 'i-built-a-zoo',
     title: 'I built a zoo',
     body: 'How a kid who spent all his time learning about animals adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. Today the zoo is home to over 200 animals. A talk about following your passions.',
+    // Home rows: the body's own words, cut short.
+    short: 'A talk about following your passions.',
   },
   {
     id: 'finding-my-birth-mom',
     title: 'Finding my birth mom',
     body: 'Adoption, growing up different, and the story of finding my birth mom. A talk about celebrating differences, yours included.',
+    short: 'A talk about celebrating differences, yours included.',
   },
   {
     id: 'black-and-queer',
     title: 'Black and queer, told personally',
     body: 'Black entrepreneurship, the Black experience and trans-racial adoption, from my own life rather than a platform.',
+    short: 'Black entrepreneurship, the Black experience and trans-racial adoption.',
   },
   {
     id: 'good-pets-bad-pets',
     title: 'Good pets, bad pets',
     body: 'Exotic pets 101: which animals belong in a home, which don’t, and how to tell.',
+    short: 'Which animals belong in a home, which don’t, and how to tell.',
   },
   {
     id: 'backyard-conservation',
     title: 'Backyard conservation',
     body: 'Endangered species and the wild next door, and what anyone can do about them.',
+    short: 'Endangered species and the wild next door.',
   },
 ];
 

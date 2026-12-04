@@ -1,4 +1,4 @@
-// Small interface behaviours shared by every page: the phone menu, the ticker's pause button and
+// Small interface behaviours shared by every page: the phone menu and
 // the copy box. Listeners are delegated to the document because the router swaps <body> on each page.
 
 function menu(): HTMLDialogElement | null {
@@ -31,16 +31,6 @@ export function startChrome() {
     if (target.closest('[data-menu-close]') || target.closest('[data-menu] a')) {
       menu()?.close();
       if (target.closest('[data-menu-close]')) document.querySelector<HTMLElement>('[data-menu-open]')?.focus();
-      return;
-    }
-
-    const pause = target.closest<HTMLButtonElement>('[data-ticker-pause]');
-    if (pause) {
-      const ticker = pause.closest<HTMLElement>('.ticker');
-      if (!ticker) return;
-      const paused = ticker.toggleAttribute('data-paused');
-      pause.textContent = paused ? 'Play' : 'Pause';
-      pause.setAttribute('aria-pressed', String(paused));
       return;
     }
 

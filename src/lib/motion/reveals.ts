@@ -58,11 +58,12 @@ export function words(el: HTMLElement): Cleanup {
     node.replaceWith(frag);
   });
 
-  const tween = gsap.fromTo(tokens, { opacity: 0.22 }, {
+  // 0.55 keeps the unlit words at 3:1 on cream, so the line is readable before the scrub reaches it.
+  const tween = gsap.fromTo(tokens, { opacity: 0.55 }, {
     opacity: 1,
     ease: 'none',
     stagger: 0.12,
-    scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 40%', scrub: true },
+    scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: true },
   });
 
   return () => {
