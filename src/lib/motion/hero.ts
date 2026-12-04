@@ -1,6 +1,6 @@
-// The home hero (docs/DESIGN.md § Signature moment): full-bleed #154, "the wall becomes the box".
+// The home hero (docs/DESIGN.md § Signature moment): full-bleed #189, "the wall becomes the box".
 // The screen starts as the Bottle Glass wall; line one rises on it; at the beat the green shrinks
-// into the box on the right while the photo pulls into focus; the punchline lands in the box.
+// into the box on the left while the photo pulls into focus; the punchline lands in the box.
 // The cream band (sub + button) and the header are never hidden: clickable from first paint.
 import { gsap } from './gsap';
 import { prepareBeat, beat, readyToPlay, type BeatParts } from './hero-beat';
