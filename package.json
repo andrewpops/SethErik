@@ -4,9 +4,12 @@
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks",
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "node scripts/images.mjs check && astro build",
+    "preview": "astro preview",
+    "images": "node scripts/images.mjs",
+    "images:check": "node scripts/images.mjs check"
   },
   "dependencies": {
     "@astrojs/vercel": "^12.0.0",
