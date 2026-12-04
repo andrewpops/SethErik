@@ -19,6 +19,8 @@
   --interlude-color: var(--brand-stage-floor);
   /* The open quote on a half-drop grid, one tone-on-tone ink (Bottle Glass on cream, 12%) */
   --quote-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23158561'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
+  /* The same tile in Stage Floor at 30%, for green panels */
+  --quote-pattern-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23102A23' fill-opacity='.3'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
@@ -135,9 +137,13 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .page-hero.text-only { grid-template-columns: 1fr; padding-bottom: var(--s-8); }
 .page-hero.text-only .h1 { max-width: 14ch; }
 
-/* ---------- Statement (stakes): the worry in the text face, one tier under the headings ---------- */
-.statement { display: grid; gap: var(--s-3); max-width: 27ch; font: 500 var(--fs-quote)/1.22 var(--serif); letter-spacing: -0.01em; margin-bottom: var(--s-8); }
-.statement p { text-wrap: balance; }
+/* ---------- Stakes (home): the worry at display scale in the text face, a full screen to itself ---------- */
+.stakes { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: var(--s-8); overflow: clip; }
+.stakes p { font: 500 clamp(2.25rem, min(1.1rem + 4.6vw, 10svh), 5.75rem)/1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
+.stakes-worry { max-width: 21ch; }
+.stakes-turn { max-width: 16ch; }
+/* The 2px rule between the worry and the turn is a drawn line (--draw); it rests fully drawn. */
+.stakes-rule { display: block; height: 2px; margin-block: clamp(var(--s-5), 4svh, var(--s-7)); background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
 
 /* ---------- Doors: the three things to book, each a photo over a ruled name ---------- */
 .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-7) var(--gutter); }
@@ -145,11 +151,15 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .door-media { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-sunk); }
 .door-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
 .door:hover .door-media img, .door:focus-visible .door-media img { transform: scale(1.03); }
-.door-text { display: block; border-top: 2px solid var(--rule-strong); padding-top: var(--s-4); }
+.door-text { display: block; position: relative; padding-top: calc(var(--s-4) + 2px); }
+/* The 2px rule is a drawn line (--draw, 0 to 1) so motion can run it across; it rests fully drawn. */
+.door-text::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
 .door-name { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font: 800 var(--fs-talk)/1.2 var(--display); letter-spacing: -0.01em; }
 .door-line { display: block; margin-top: var(--s-2); max-width: 30ch; }
 .door:hover .arrow, .door:focus-visible .arrow { transform: translateX(3px); }
-.doors-foot { margin-top: var(--s-6); }
+.doors-foot { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); row-gap: var(--s-2); align-items: baseline; }
+.doors-foot .tertiary { justify-self: start; }
+.doors-foot .route { grid-column: 2 / -1; border: 0; padding: 0; }
 
 /* ---------- Value columns ---------- */
 .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-7) var(--gutter); }
@@ -188,6 +198,17 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .duo-wall, .duo-foot { grid-column: 2; padding-inline: clamp(var(--s-6), 5vw, var(--s-9)) var(--gutter); }
 .duo-wall { background: var(--brand-bottle-glass); color: var(--brand-python-cream); min-height: 56svh; display: flex; align-items: flex-end; padding-block: var(--section) var(--s-7); }
 .duo-foot { display: grid; gap: var(--s-5); justify-items: start; align-content: start; padding-block: var(--s-7) var(--section); }
+/* The quote pattern (home wall): the open quote upright on a half-drop grid, Stage Floor at 30% on the green.
+   It fills the empty green above his line and fades out before the type. The tile is the static rest state;
+   pattern.ts swaps it for the same marks drawn one by one so each can answer the pointer. */
+.duo-wall { position: relative; overflow: hidden; }
+.duo-wall > :not(.wall-pattern) { position: relative; z-index: 1; }
+.wall-pattern { position: absolute; inset: -32px 0; pointer-events: none; background: var(--quote-pattern-floor) 0 40px / 198px 306px; -webkit-mask-image: linear-gradient(to top, transparent 19rem, #000 27rem); mask-image: linear-gradient(to top, transparent 19rem, #000 27rem); }
+/* A wall that carries the pattern stands taller, so there is open green for it above the line. */
+.duo-wall:has(.wall-pattern) { min-height: 72svh; }
+.wall-pattern.is-live { background: none; }
+.wall-pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.3; }
 .duo-turn { font: 400 var(--fs-quote)/1.22 var(--serif); letter-spacing: -0.01em; max-width: 21em; text-wrap: pretty; }
 
 /* ---------- Programme rows (talks) ---------- */
@@ -199,8 +220,14 @@ a.row:hover .arrow { transform: translateX(3px); }
 .row-title { font: italic 500 var(--fs-talk)/1.2 var(--serif); }
 .row-body { margin-top: var(--s-2); max-width: var(--measure); color: var(--text); }
 a.row .row-title, a.row .row-body { display: block; }
-.talks-grid { display: grid; grid-template-columns: 7fr 5fr; gap: var(--s-7) var(--gutter); align-items: start; }
-.talks-aside { display: grid; gap: var(--s-5); justify-items: start; padding-top: var(--s-5); }
+.talks-grid { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-7) var(--gutter); align-items: start; }
+/* The heading, the quote and the one link hold in place while the rows pass. */
+.talks-side { position: sticky; top: calc(var(--header-h) + var(--s-7)); display: grid; gap: var(--s-6); justify-items: start; }
+.talks-side .h2 { max-width: 9ch; }
+/* Home rows: plain text, not links. Each hairline is a drawn line (--draw) like the door rules. */
+.rows.plain .row { position: relative; grid-template-columns: 3.5rem 1fr; padding-block: var(--s-6); border-bottom: 0; }
+.rows.plain .row::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--rule); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
+.rows.plain :is(.row-text, .row-title, .row-body) { display: block; }
 .row .arrow { align-self: center; }
 .rows.detail .row { grid-template-columns: 3.5rem 1fr; padding-block: var(--s-6); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
 
@@ -229,6 +256,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-steps p { font: 700 clamp(1.1875rem, 1rem + .7vw, 1.5rem)/1.3 var(--display); max-width: 18em; }
 .plan-foot { margin-top: var(--s-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-5) var(--s-7); }
 .plan-foot p { color: var(--on-floor-2); max-width: var(--measure); }
+.plan-note { margin-top: var(--s-8); color: var(--text-2); max-width: var(--measure); }
 /* On cream (inner pages): same steps, Stage Floor balls, no orange on cream */
 .plan-light .plan-rule-base { background: var(--rule); }
 .plan-light .plan-rule { background: var(--rule-strong); }
@@ -236,10 +264,11 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-light [data-fill] { background: var(--text); }
 .plan-light .step-num { color: var(--text-2); }
 
-/* ---------- Where he has appeared (component 11): every name at once, ruled, on the floor band ---------- */
-.appeared { padding-block: var(--s-7); }
-.appeared ul { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); border-top: 2px solid var(--on-floor-2); }
-.appeared li { display: flex; align-items: center; min-height: 4.5rem; padding: var(--s-4) 0; border-bottom: 1px solid var(--brand-stage-floor-700); font: 800 clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+/* ---------- Where he has appeared (component 11): every name at once, ruled, on cream under his story ---------- */
+.appeared { position: relative; margin-top: var(--s-9); display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--gutter); padding-top: 2px; }
+.appeared::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
+.appeared li { display: flex; align-items: center; min-height: 4.5rem; padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); overflow: clip; font: 800 clamp(1.0625rem, 0.95rem + 0.6vw, 1.375rem)/1.2 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.appeared li span { display: block; }
 
 /* ---------- Route line (component 8) ---------- */
 .route { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); padding: var(--s-5) 0; border-block: 1px solid var(--rule); }
@@ -438,13 +467,18 @@ a.row .row-title, a.row .row-body { display: block; }
   .type-grid { grid-template-columns: repeat(2, 1fr); }
   .row { grid-template-columns: 2.5rem 1fr auto; gap: var(--s-4); }
   .rows.detail .row { grid-template-columns: 2.5rem 1fr; }
-  .statement { margin-bottom: var(--s-7); }
   .doors { grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--rule-strong); }
   .door { grid-template-columns: 34% 1fr; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; border-bottom: 1px solid var(--rule); }
-  .door-text { border-top: 0; padding-top: 0; }
+  .door-text { padding-top: 0; }
+  .door-text::before { display: none; }
   .guide-media { max-height: none; }
-  .talks-aside { padding-top: 0; }
-  .appeared ul { grid-template-columns: repeat(2, 1fr); }
+  .talks-side { position: static; gap: var(--s-5); }
+  .talks-side .h2 { max-width: none; }
+  .appeared { grid-template-columns: repeat(2, 1fr); margin-top: var(--s-8); }
+  .doors-foot { grid-template-columns: 1fr; border-top: 0; margin-top: var(--s-4); }
+  .doors-foot .route { grid-column: 1; }
+  .wall-pattern { display: none; }
+  .duo-wall:has(.wall-pattern) { min-height: 0; }
   .story { --rail-x: 28px; }
   .beat { min-height: 0; }
   .beat-label { position: relative; top: auto; text-align: left; grid-column: 1 / -1; grid-row: 1; margin-top: var(--s-8); padding: 0 0 0 calc(var(--rail-x) + var(--s-4)); }

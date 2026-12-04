@@ -9,9 +9,9 @@ import Plan from '../components/Plan.astro';
 import Pic from '../components/Pic.astro';
 import { talks, credentials, inquire } from '../data/site';
 
-// The three doors. Lines are the approved one-liners from each page's brief (docs/WEBSITE.md).
+// The three doors. Lines are approved lines from each page's brief (docs/WEBSITE.md); Speaking takes its page's heading line so it does not repeat the Talks heading below.
 const doors = [
-  { name: 'Speaking', href: '/speaking/', line: 'Five talks. One true story.',
+  { name: 'Speaking', href: '/speaking/', line: 'Bring me to your stage.',
     img: { id: '193', widths: [700, 1200], w: 1200, h: 1600, pos: '50% 22%', alt: 'Seth Erik seated on a wooden stool in a navy suit, looking at the camera' } },
   { name: 'Animals on set', href: '/animals-on-set/', line: 'For film, TV and fashion shoots that call for an animal.',
     img: { id: '105', widths: [800, 1600], w: 1600, h: 2200, pos: '45% 60%', alt: 'Seth seated on a studio stool, a wallaby standing at his feet' } },
@@ -59,51 +59,17 @@ const plan = [
     </div>
   </section>
 
-  <!-- Stakes, then the three doors [C-114] [C-009] [C-007]: the worry, then what you can book -->
-  <section class="section wrap" aria-labelledby="doors-title">
-    <div class="statement">
-      <p data-motion="lines">You’ve sat through the speaker who read the slides, ran long and lost the room by minute five.</p>
-      <p data-motion="lines"><em>This time you’re the one who booked them.</em></p>
+  <!-- Stakes [C-114]: the worry, alone and large, told by the scroll (stakes.ts). The sentence lights as it is read,
+       the rule runs long under it, the sentence loses the room, and the turn rises beneath the rule -->
+  <section class="stakes" data-motion="stakes" aria-label="The worry">
+    <div class="wrap">
+      <p class="stakes-worry" data-stakes="worry">You’ve sat through the speaker who read the slides, ran long and lost the room by minute five.</p>
+      <span class="stakes-rule" data-stakes="rule" aria-hidden="true"></span>
+      <p class="stakes-turn" data-stakes="turn"><em>This time you’re the one who booked them.</em></p>
     </div>
-    <h2 id="doors-title" class="sr-only">Book Seth</h2>
-    <ul class="doors">
-      {doors.map((d) => (
-        <li>
-          <a class="door" href={d.href}>
-            <span class="door-media">
-              <Pic id={d.img.id} widths={d.img.widths} w={d.img.w} h={d.img.h} alt={d.img.alt} pos={d.img.pos}
-                sizes="(max-width: 899px) 34vw, 30vw" />
-            </span>
-            <span class="door-text">
-              <span class="door-name">{d.name} <Arrow /></span>
-              <span class="door-line">{d.line}</span>
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="doors-foot"><a class="tertiary" href="/speaking/#on-screen">Pitch a TV segment <Arrow /></a></p>
   </section>
 
-  <!-- The wall [C-096] [C-016]: one portrait down the left edge, crossing from green onto cream. The line on the green, the sentence straight under it on the cream; no animal in the frame -->
-  <div class="plane-clip">
-    <section class="duo" data-motion="plane" aria-labelledby="wall-title">
-      <figure class="duo-photo">
-        <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
-          sizes="(max-width: 899px) 100vw, min(42vw, 820px)" width="1280" height="1629" loading="lazy" decoding="async"
-          alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
-      </figure>
-      <div class="duo-wall">
-        <h2 id="wall-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
-      </div>
-      <div class="duo-foot">
-        <p class="duo-turn" data-motion="lines">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
-        <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
-      </div>
-    </section>
-  </div>
-
-  <!-- Guide [C-098] [C-012] [C-011] [C-005]: his line beside his face, and the way into the story -->
+  <!-- Guide [C-098] [C-012] [C-011] [C-005]: his line beside his face, the way into the story, and where he has told it -->
   <section class="section wrap" aria-labelledby="guide-title">
     <div class="split">
       <div>
@@ -121,42 +87,80 @@ const plan = [
           alt="Seth Erik in a green ribbed sweater, smiling broadly at the camera" />
       </div>
     </div>
-  </section>
-
-  <!-- Where he has appeared, once (text only; never logos) [C-116] [C-112] [C-034] [C-035] [C-059] [C-026] [C-050] [C-051] -->
-  <section class="floor-band appeared" aria-label="Where Seth has appeared">
-    <ul class="wrap">
-      {credentials.map((c) => <li>{c}</li>)}
+    <!-- Where he has appeared, once (text only; never logos) [C-116] [C-112] [C-034] [C-035] [C-059] [C-026] [C-050] [C-051] -->
+    <ul class="appeared" aria-label="Where Seth has appeared" data-motion="appeared">
+      {credentials.map((c) => <li><span>{c}</span></li>)}
     </ul>
   </section>
 
-  <!-- Talks [C-114] [C-099] [C-113] [C-021] [C-064] -->
-  <section class="section wrap" aria-labelledby="talks-title">
-    <div class="section-head">
-      <h2 id="talks-title" class="h2" data-motion="lines">Five talks. One true story.</h2>
-    </div>
-    <div class="talks-grid">
-      <div class="rows">
-        {talks.map((t, i) => (
-          <a class="row" href={`/speaking/#${t.id}`}>
-            <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span>
-              <span class="row-title">{t.title}</span>
-              <span class="row-body">{t.short}</span>
+  <!-- The three doors [C-114] [C-009] [C-007]: what you can book, after the story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
+  <section class="section flush wrap" aria-labelledby="doors-title">
+    <h2 id="doors-title" class="sr-only">Book Seth</h2>
+    <ul class="doors" data-motion="doors">
+      {doors.map((d) => (
+        <li>
+          <a class="door" href={d.href}>
+            <span class="door-media">
+              <Pic id={d.img.id} widths={d.img.widths} w={d.img.w} h={d.img.h} alt={d.img.alt} pos={d.img.pos}
+                sizes="(max-width: 899px) 34vw, 30vw" />
             </span>
-            <Arrow />
+            <span class="door-text">
+              <span class="door-name">{d.name} <Arrow /></span>
+              <span class="door-line">{d.line}</span>
+            </span>
           </a>
-        ))}
-      </div>
-      <div class="talks-aside">
-        <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative">A great entertainer and story teller.</Testimonial>
-        <a class="tertiary" href="/speaking/">See the talks <Arrow /></a>
-      </div>
+        </li>
+      ))}
+    </ul>
+    <div class="doors-foot">
+      <a class="tertiary" href="/speaking/#on-screen">Pitch a TV segment <Arrow /></a>
+      <RouteLine />
     </div>
   </section>
 
-  <!-- On set: the customer story [C-067], and the door to the page it proves [C-009] [C-008] -->
-  <section class="section flush wrap" aria-labelledby="proof-title">
+  <!-- Talks [C-114] [C-099] [C-113] [C-021] [C-064]: the heading and the quote hold while the five rows pass. One link, to the page -->
+  <section class="section flush wrap" aria-labelledby="talks-title">
+    <div class="talks-grid">
+      <div class="talks-side">
+        <h2 id="talks-title" class="h2" data-motion="lines">Five talks. One true story.</h2>
+        <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative" small>A great entertainer and story teller.</Testimonial>
+        <a class="tertiary" href="/speaking/">See the talks <Arrow /></a>
+      </div>
+      <ol class="rows plain" data-motion="rows">
+        {talks.map((t, i) => (
+          <li class="row">
+            <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-text">
+              <span class="row-title">{t.title}</span>
+              <span class="row-body">{t.short}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- The wall [C-096] [C-016]: answers the list above it. One portrait down the left edge, crossing from green onto cream; the quote pattern fills the empty green above his line -->
+  <div class="plane-clip">
+    <section class="duo" data-motion="plane" aria-labelledby="wall-title">
+      <figure class="duo-photo" data-motion="drift">
+        <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
+          sizes="(max-width: 899px) 100vw, min(42vw, 820px)" width="1280" height="1629" loading="lazy" decoding="async"
+          alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
+      </figure>
+      <div class="duo-wall">
+        <div class="wall-pattern" data-motion="pattern" aria-hidden="true"></div>
+        <h2 id="wall-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
+      </div>
+      <div class="duo-foot">
+        <p class="duo-turn" data-motion="lines">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
+        <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
+      </div>
+    </section>
+  </div>
+
+  <!-- On set: the customer story [C-067], and the door to the page it proves [C-009] -->
+  <section class="section wrap" aria-labelledby="proof-title">
     <div class="split">
       <div class="split-media" style="aspect-ratio: 1; max-height: 80svh" data-motion="grow">
         <Pic id="283" widths={[600, 1000]} w={1000} h={1000} sizes="(max-width: 899px) 92vw, 55vw"
@@ -168,22 +172,14 @@ const plan = [
         <a class="tertiary" href="/animals-on-set/">Animals on set <Arrow /></a>
       </div>
     </div>
-    <div class="route-wrap">
-      <RouteLine />
-    </div>
   </section>
 
-  <!-- Plan [C-006] [C-010] [C-096] [C-016]: runs straight into the final band -->
-  <section class="section floor-band" aria-labelledby="plan-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="plan-title" class="h2" data-motion="lines">Three steps to your stage.</h2>
-      </div>
-      <Plan steps={plan} />
-      <div class="plan-foot">
-        <p>The quote is agreed before the day, and the animals come only if you ask.</p>
-        <a class="btn btn-on-dark" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
-      </div>
+  <!-- Plan [C-006] [C-010] [C-096] [C-016]: on cream, no button. The floor band below carries the page's one closing call -->
+  <section class="section flush wrap" aria-labelledby="plan-title">
+    <div class="section-head">
+      <h2 id="plan-title" class="h2" data-motion="lines">Three steps to your stage.</h2>
     </div>
+    <Plan steps={plan} light />
+    <p class="plan-note">The quote is agreed before the day, and the animals come only if you ask.</p>
   </section>
 </Site>
