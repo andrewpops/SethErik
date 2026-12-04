@@ -1,0 +1,26 @@
+---
+// /inquire/thanks. Acknowledgement word for word (BRAND.md Phrases) [C-006] [C-010]. No reply-time promise.
+import Site from '../../layouts/Site.astro';
+import Arrow from '../../components/Arrow.astro';
+import { tagline } from '../../data/site';
+---
+<Site title="Inquiry sent" description="Thanks for getting in touch." cta={false} noindex>
+  <section class="simple wrap" aria-labelledby="page-title">
+    <p class="kicker" role="status">Inquiry sent</p>
+    <h1 id="page-title" class="h1" style="max-width: 20ch; font-size: var(--fs-h2)">Thanks for getting in touch. I’ve got your inquiry and I’ll review it before we talk availability and a quote.</h1>
+    <div>
+      <p class="label" style="margin-bottom: var(--s-4)">What happens next</p>
+      <ol class="next-steps">
+        <li>I read every inquiry myself.</li>
+        <li>I reply with questions and a quote.</li>
+        <li>We agree the quote before the day.</li>
+      </ol>
+    </div>
+    <p class="measure">A copy of what you sent is on its way to your inbox.</p>
+    <p><em>{tagline}</em></p>
+    <div class="actions">
+      <a class="btn btn-secondary" href="/speaking/">See the talks <Arrow /></a>
+      <a class="tertiary" href="/">Back to the home page</a>
+    </div>
+  </section>
+</Site>

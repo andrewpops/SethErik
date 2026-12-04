@@ -1,0 +1,175 @@
+---
+// Home. Copy: docs/WEBSITE.md § / (home). Claims: approved rows in _BrandFuse/evidence.md only.
+import Site from '../layouts/Site.astro';
+import OpenQuote from '../components/OpenQuote.astro';
+import Arrow from '../components/Arrow.astro';
+import Testimonial from '../components/Testimonial.astro';
+import RouteLine from '../components/RouteLine.astro';
+import Plan from '../components/Plan.astro';
+import { talks, credentials, inquire } from '../data/site';
+
+const plan = [
+  'Tell me about your event.',
+  'Agree the talk, the length and whether the animals come, and get a quote.',
+  'I bring the talk to your stage.',
+];
+---
+<Site
+  title="Seth Erik: speaker, on-camera personality and model"
+  description="Seth Erik grew up different and built a zoo. Book the true story for your stage, with his own trained animals only if you ask."
+>
+  <!-- The opening (first page of a visit only): a green name card that shrinks into the hero box. See hero.ts. -->
+  <div class="intro" data-intro aria-hidden="true">
+    <!-- The name alone, from public/brand/reversed-mono.svg without its quote mark: the hero already carries one. -->
+    <svg data-intro-name viewBox="57 -2.5 215 38.5" focusable="false"><path fill="currentColor" transform="translate(-27.00,0)" d="M111.2,24.5Q111.2,29.8 107.8,32.6Q104.3,35.5 98,35.5Q90.5,35.5 85,32.2L87.5,24.8Q93,27.5 98,27.5Q102.3,27.5 102.3,25Q102.3,23.2 99.7,22.4L94.7,21Q85.3,18.2 85.3,10.7Q85.3,5.3 88.7,2.4Q92,-0.5 98,-0.5Q104.8,-0.5 110.5,2.8L107.9,10.2Q102.7,7.5 98.2,7.5Q94.2,7.5 94.2,9.8Q94.2,10.7 94.8,11.2Q95.3,11.8 96.8,12.2L101.8,13.7Q106.6,15.2 108.9,17.8Q111.2,20.4 111.2,24.5ZM128.8,28.5Q132.1,28.5 134.1,26.7L138.2,31.7Q134.8,35.5 128.3,35.5Q122.4,35.5 118.9,31.9Q115.3,28.3 115.3,22.5Q115.3,16.8 118.7,13.1Q122.1,9.5 127.3,9.5Q132.6,9.5 135.7,12.9Q138.9,16.4 138.9,22L137.7,24L123.6,24.7Q123.7,25.3 124.1,26.1Q125.5,28.5 128.8,28.5ZM127.3,15.9Q124.3,15.9 123.6,19.2L130.7,18.8Q129.9,15.9 127.3,15.9ZM144.2,25.6L144.2,17L140.8,17L140.8,10L144.4,10L145,3.9L152.4,3.2L152.4,10L159.7,10L158.9,17L152.4,17L152.4,24.9Q152.4,28 154.8,28Q156.6,28 158.4,27L161.2,33.4Q158,35.5 153.6,35.5Q149.2,35.5 146.7,33.1Q144.2,30.6 144.2,25.6ZM189.1,18.4L189.1,35L180.9,35L180.9,20.4Q180.9,17 178.3,17Q176,17 173.3,20.3L173.3,35L165.2,35L165.2,-0.5L173.3,-1.2L173.3,13.6Q176.7,9.5 181.3,9.5Q184.9,9.5 187,11.9Q189.1,14.3 189.1,18.4ZM230.1,35L206.4,35L206.4,0L229.8,0L230.7,8L215.2,8L215.2,13.7L227.3,13.7L227.3,21.2L215.2,21.2L215.2,27L230.9,27L230.1,35ZM243.7,9.8L244.3,15Q247.6,11.2 252.3,9.8L253.1,18.2Q248.2,18.4 244.8,20.7L244.8,35L236.6,35L236.6,19.6L235.6,10.5L243.7,9.8ZM261.5,7.5Q259.6,7.5 258.2,6.1Q256.8,4.7 256.8,2.7Q256.8,0.8 258.2,-0.6Q259.6,-2 261.5,-2Q263.5,-2 264.9,-0.6Q266.2,0.8 266.2,2.7Q266.2,4.7 264.9,6.1Q263.5,7.5 261.5,7.5ZM265.6,9.8L265.6,35L257.5,35L257.5,10.5L265.6,9.8ZM280.4,-1.2L280.4,19.1L287.1,10L296.7,10L288.2,20.7L297.9,35L288.1,35L282.6,25.9L280.4,28.7L280.4,35L272.2,35L272.2,-0.5L280.4,-1.2Z"/></svg>
+  </div>
+
+  <!-- Hero: the beat [C-098] [C-114] [C-096] -->
+  <section class="hero-full" data-motion="hero" aria-labelledby="hero-title">
+    <div class="hf-photo">
+      <img data-hf-photo src="/media/site/154-2400.webp"
+        srcset="/media/site/154-1200.webp 1200w, /media/site/154-2400.webp 2400w" sizes="100vw"
+        width="2400" height="1200" fetchpriority="high"
+        alt="Seth Erik laughing, in a black leather jacket, in black and white" />
+    </div>
+    <div class="hf-wall" data-hf-wall></div>
+    <div class="hf-box">
+      <div class="hf-box-green" data-hf-box>
+        <OpenQuote class="hero-quote" />
+        <h1 id="hero-title" class="hero-title">
+          <span class="line" data-beat="one">I grew up different.</span>
+          <span class="line" data-beat="two">Then I built a zoo.</span>
+        </h1>
+      </div>
+      <div class="hf-box-cream" data-hf-cream>
+        <p>Bring that true story to your room: a talk people actually listen to, with my own trained animals only if you ask.</p>
+        <a class="btn btn-primary" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stakes -->
+  <section class="section wrap" aria-label="Why it matters">
+    <p class="statement" data-motion="lines">You’ve sat through the speaker who read the slides, ran long and lost the room by minute five. <span>This time you’re the one who booked them.</span></p>
+  </section>
+
+  <!-- Value [C-012] [C-011] [C-005] [C-116] [C-034] [C-059] [C-064] -->
+  <section class="section flush wrap" aria-labelledby="value-title">
+    <div class="section-head">
+      <h2 id="value-title" class="h2" data-motion="lines">What I bring to your room.</h2>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <h3 class="h3">A kid who couldn’t stop learning about animals.</h3>
+        <p>I adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. I tell it as my life, not a lesson.</p>
+      </div>
+      <div class="col">
+        <h3 class="h3">Big and warm on any stage.</h3>
+        <p>The YouthCan Conference, CP24 Breakfast, an Italian Vogue shoot.</p>
+        <p><em>“A great entertainer and story teller.”</em> Anastasia Adani, CEO, A Plus Creative</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value three on the wall [C-096] [C-016]: one large line on the green, the sentence on cream -->
+  <div class="plane-clip">
+    <section class="wall" data-motion="plane" aria-labelledby="wall-title">
+      <div class="wall-inner">
+        <h2 id="wall-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
+        <figure class="wall-photo">
+          <img src="/media/seth-with-cockatoo.webp" width="594" height="395" loading="lazy" decoding="async"
+            alt="Seth laughing with a white cockatoo perched on his raised hand" />
+        </figure>
+      </div>
+    </section>
+    <div class="wall-foot">
+      <div>
+        <p class="lead">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
+        <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guide [C-098] [C-116] [C-112] [C-034] [C-035] [C-066] -->
+  <section class="section wrap" aria-labelledby="guide-title">
+    <div class="seths-line">
+      <OpenQuote class="hang-quote" />
+      <h2 id="guide-title" class="seths-line-text" data-motion="words">I know what it’s like to be the one who’s different in the room.</h2>
+    </div>
+    <div class="guide-grid">
+      <div class="indent stack">
+        <p class="lead">I’ve spoken for the Ontario Association of Children’s Aid Societies at its YouthCan Conference.</p>
+        <p class="measure">I’ve also given a talk at Toronto Public Library, and appeared on CP24 Breakfast and CTV’s The Good Stuff with Mary Berg.</p>
+      </div>
+      <Testimonial name="Carson Kressley" role="Television Personality, Fashion Designer" small>Seth is a true animal lover! His easy way with both animals and people makes him the perfect person to entertain, inform and bring all the feels with his wonderful collection of animals ranging from fluffy bunnies to exotic cats!</Testimonial>
+    </div>
+  </section>
+
+  <!-- Proof: the customer story [C-067], then presence [C-119] [C-121] -->
+  <section class="section flush wrap" aria-labelledby="proof-title">
+    <div class="section-head">
+      <h2 id="proof-title" class="h2" data-motion="lines">Tynomi Banks needed snakes and a bird for a video shoot. She’s afraid of both.</h2>
+    </div>
+    <Testimonial name="Tynomi Banks" role="Television Personality, Drag Queen">I was terrified, but Seth was AMAZING and made me feel so comfortable. I am definitely calling again on the next project. 10/10</Testimonial>
+    <div class="quotes two" style="margin-top: var(--s-8)">
+      <Testimonial name="Jonathan Pimentel" role="Google review" small>Seth is an entertainer and that is for certain. His banter and charisma make him an absolute joy he almost stole the show from the animals... Almost.</Testimonial>
+      <Testimonial name="Eric Brousseau" role="Google review" small>Saw Seth at the Canadian Pet Expo. Absolutely hilarious and amazing! Great show.</Testimonial>
+    </div>
+  </section>
+
+  <!-- Credentials ticker (text only; never logos) -->
+  <section class="ticker floor-band" aria-label="Where Seth has appeared">
+    <div class="ticker-track">
+      {[false, true].map((dup) => (
+        <ul class="ticker-row" aria-hidden={dup ? 'true' : undefined}>
+          {credentials.map((c) => <li>{c}</li>)}
+        </ul>
+      ))}
+    </div>
+    <button type="button" class="ticker-pause" data-ticker-pause aria-pressed="false">Pause</button>
+  </section>
+
+  <!-- Talks [C-114] [C-099] [C-113] [C-021] -->
+  <section class="section patterned" aria-labelledby="talks-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="talks-title" class="h2" data-motion="lines">Five talks. One true story.</h2>
+      </div>
+      <div class="rows">
+        {talks.map((t, i) => (
+          <a class="row" href={`/speaking/#${t.id}`}>
+            <span class="row-num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="row-title">{t.title}</span>
+            <Arrow />
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan [C-006] [C-010] [C-096] [C-016] -->
+  <section class="section floor-band" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="plan-title" class="h2" data-motion="lines">Three steps to your stage.</h2>
+      </div>
+      <Plan steps={plan} />
+      <div class="plan-foot">
+        <p>The quote is agreed before the day, and the animals come only if you ask.</p>
+        <a class="btn btn-on-dark" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Other routes [C-009] [C-007] [C-008] -->
+  <section class="section wrap" aria-labelledby="routes-title">
+    <div class="section-head">
+      <h2 id="routes-title" class="h2" data-motion="lines">Need me on set or in a campaign?</h2>
+    </div>
+    <div class="routes">
+      <a href="/animals-on-set/"><span>Animals on set<span>For film, TV and fashion shoots that call for an animal.</span></span><Arrow /></a>
+      <a href="/modeling/"><span>Modeling<span>Campaigns, editorial and runway, booked direct.</span></span><Arrow /></a>
+    </div>
+    <RouteLine />
+  </section>
+</Site>

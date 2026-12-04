@@ -1,0 +1,150 @@
+---
+// /speaking. Copy: docs/WEBSITE.md § /speaking. One forwardable page for a programmer's committee.
+import Site from '../layouts/Site.astro';
+import OpenQuote from '../components/OpenQuote.astro';
+import Arrow from '../components/Arrow.astro';
+import Pic from '../components/Pic.astro';
+import Testimonial from '../components/Testimonial.astro';
+import RouteLine from '../components/RouteLine.astro';
+import CreditList from '../components/CreditList.astro';
+import { talks, screenCredits, inquire } from '../data/site';
+
+const audiences = ['Youth conferences', 'Libraries', 'Community and culture events', 'Heritage months', 'Pride and workplace committees'];
+---
+<Site
+  title="Speaking"
+  description="Five talks from one true story: growing up different, building a zoo and finding my birth mom. With my own trained animals only if you ask."
+  cta="speaking"
+>
+  <!-- Hero [C-098] [C-114] [C-096] -->
+  <section class="page-hero wrap" aria-labelledby="page-title">
+    <div class="page-hero-text">
+      <p class="kicker">Speaking</p>
+      <h1 id="page-title" class="h1" data-motion="lines">Five talks. One true story.</h1>
+      <p class="lead">I grew up different, built a zoo, and I tell it plainly, with my own trained animals only if you ask.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+        <a class="tertiary" href="#on-screen">On screen <Arrow /></a>
+      </div>
+    </div>
+    <div class="page-hero-media tall">
+      <Pic id="193" widths={[700, 1200]} w={1200} h={1600} eager pos="50% 22%"
+        alt="Seth Erik seated on a wooden stool in a navy suit, looking at the camera" />
+    </div>
+  </section>
+
+  <!-- The talks [C-114] [C-012] [C-011] [C-005] [C-039] [C-098] [C-099] [C-021] [C-113] [C-112] -->
+  <section class="section flush wrap" aria-labelledby="talks-title">
+    <div class="section-head">
+      <h2 id="talks-title" class="h2" data-motion="lines">The talks.</h2>
+    </div>
+    <ol class="rows detail">
+      {talks.map((t, i) => (
+        <li class="row" id={t.id}>
+          <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 class="row-title">{t.title}</h3>
+            <p class="row-body">{t.body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Proof right after the talks [C-116] [C-112] [C-120] -->
+  <section class="section flush wrap" aria-labelledby="proof-title">
+    <div class="seths-line">
+      <OpenQuote class="hang-quote" />
+      <h2 id="proof-title" class="seths-line-text" data-motion="words" style="max-width: 22ch">I’ve spoken for the Ontario Association of Children’s Aid Societies at its YouthCan Conference.</h2>
+    </div>
+    <div class="guide-grid">
+      <p class="indent lead">I’ve also given a talk at Toronto Public Library, on exotic pets and conservation.</p>
+      <Testimonial name="Joel Gerson" role="Google review" small>Seth is a knowledgeable  and experienced presenter for kids and adults. Everyone loved his show and it totally helped “make” our event.</Testimonial>
+    </div>
+  </section>
+
+  <!-- With or without animals [C-096] [C-016] -->
+  <div class="plane-clip" id="with-or-without-animals">
+    <section class="wall" data-motion="plane" aria-labelledby="animals-title">
+      <div class="wall-inner">
+        <div>
+          <p class="label" style="margin-bottom: var(--s-5)">With or without animals</p>
+          <h2 id="animals-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
+        </div>
+        <figure class="wall-photo">
+          <img src="/media/seth-with-cockatoo.webp" width="594" height="395" loading="lazy" decoding="async"
+            alt="Seth laughing with a white cockatoo perched on his raised hand" />
+        </figure>
+      </div>
+    </section>
+    <div class="wall-foot">
+      <div>
+        <p class="lead">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Who it's for (fit, not a claim of past bookings) [C-117] -->
+  <section class="section wrap" aria-labelledby="for-title">
+    <div class="split flip" style="align-items: start">
+      <div>
+        <div class="section-head">
+          <h2 id="for-title" class="h2" data-motion="lines">Who it’s for.</h2>
+          <p class="lead">These talks suit rooms like these.</p>
+        </div>
+        <ul class="plain-list">
+          {audiences.map((a) => <li>{a}</li>)}
+        </ul>
+      </div>
+      <Testimonial name="kezia djianto" role="Google review">Seth came in for our summer camp program for special needs kids and we LOVED it. Our kids started off nervous to meet the animals but very quickly were so excited to get to know each and every animal.</Testimonial>
+    </div>
+  </section>
+
+  <!-- For your committee [C-003] [C-004] [C-006] [C-010] [C-096] [C-098] [C-114] -->
+  <section class="section flush wrap" aria-labelledby="committee-title">
+    <div class="section-head">
+      <h2 id="committee-title" class="h2" data-motion="lines">For your committee.</h2>
+      <p class="lead">Everything on this page is written to be forwarded.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Toronto</dd></div>
+      <div><dt>Available</dt><dd>Across Canada and internationally</dd></div>
+      <div><dt>Rates</dt><dd>A quote for every event</dd></div>
+      <div><dt>Animals</dt><dd>Only on request</dd></div>
+    </dl>
+    <div class="committee">
+      <div class="copy-box">
+        <p class="label">Host introduction</p>
+        <blockquote><p data-copy-text>Seth Erik grew up different, built a zoo, and he’s here to tell you how.</p></blockquote>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-copy>Copy</button>
+          <span class="copy-status" role="status" data-copy-status></span>
+        </div>
+      </div>
+      <div class="headshot">
+        <Pic id="191" widths={[600]} w={600} h={800} sizes="120px"
+          alt="Seth Erik in a blue blazer and grey turtleneck, head and shoulders" />
+        <div>
+          <p class="label">Headshot for programmes</p>
+          <a class="tertiary" href="/media/site/seth-erik-headshot.jpg" download data-astro-reload>Download the headshot <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- On screen [C-034] [C-035] -->
+  <section class="section flush wrap" id="on-screen" aria-labelledby="screen-title">
+    <div class="section-head">
+      <p class="kicker">On screen</p>
+      <h2 id="screen-title" class="h2" data-motion="lines">Pitch the segment. I’ll bring the energy, and the animals if you want them.</h2>
+    </div>
+    <CreditList credits={screenCredits} label="TV appearances" />
+    <div class="actions" style="margin-top: var(--s-7)">
+      <a class="btn btn-primary" href={inquire('tv')}>Pitch a TV segment <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom: var(--section)" aria-label="Animal visits">
+    <RouteLine />
+  </section>
+</Site>

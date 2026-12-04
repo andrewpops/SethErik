@@ -1,0 +1,17 @@
+---
+interface Props { steps: string[]; light?: boolean }
+const { steps, light = false } = Astro.props;
+---
+<div class:list={['plan-track', { 'plan-light': light }]} data-motion="steps">
+  <span class="plan-rule-base" aria-hidden="true"></span>
+  <span class="plan-rule" data-rule aria-hidden="true"></span>
+  <ol class="plan-steps">
+    {steps.map((step, i) => (
+      <li data-step>
+        <span class="ball" aria-hidden="true"><span data-fill></span></span>
+        <span class="step-num">Step {i + 1}</span>
+        <p>{step}</p>
+      </li>
+    ))}
+  </ol>
+</div>

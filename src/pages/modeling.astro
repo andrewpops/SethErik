@@ -1,0 +1,68 @@
+---
+// /modeling. Copy: docs/WEBSITE.md § /modeling. No agency is named (BRAND.md Guardrails).
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import Pic from '../components/Pic.astro';
+import Testimonial from '../components/Testimonial.astro';
+import CreditList from '../components/CreditList.astro';
+import { modelingCredits, inquire } from '../data/site';
+
+// Fashion range first, two animal editorials only. Python-wrapped shots are left out (animal as decoration).
+const gallery = [
+  { id: '093', widths: [600, 1200], w: 1200, h: 1527, tile: 't-2', pos: '50% 25%', alt: 'Seth in a red floral shirt with pink eye make-up, hands raised to his head' },
+  { id: '086', widths: [600, 1200], w: 1200, h: 1500, tile: 't-2', pos: '50% 40%', alt: 'Seth in a sculptural outfit, a silhouette against a soft colour gradient' },
+  { id: '094', widths: [600, 1200], w: 1200, h: 1584, tile: 't-2', pos: '50% 25%', alt: 'Seth in a camel coat with a blue-and-gold macaw perched on his shoulder, wings spread' },
+  { id: '088', widths: [800, 1600], w: 1600, h: 1018, tile: 't-4', pos: '50% 50%', alt: 'Seth seated on a dark studio floor in black trousers, a large python resting across his shoulders' },
+  { id: '230', widths: [600, 1200], w: 1200, h: 1583, tile: 't-2', pos: '50% 40%', alt: 'Seth mid-stride in a billowing black coat, a black-and-white plate photograph' },
+  { id: '233', widths: [600, 1200], w: 1200, h: 1799, tile: 't-3', pos: '50% 30%', alt: 'Seth in black and white, in a suit jacket, one hand resting at his eye' },
+  { id: '180', widths: [600, 1200], w: 1200, h: 1505, tile: 't-3', pos: '60% 30%', alt: 'Seth in profile in a black-and-white striped top, hand at his chin' },
+];
+---
+<Site
+  title="Modeling"
+  description="Book Seth Erik direct for campaigns, editorial and runway. Styled for the shoot, ready for the stage, and the animals come if you ask."
+  cta="modeling"
+>
+  <!-- Hero [C-007] [C-096] -->
+  <section class="page-hero wrap" aria-labelledby="page-title">
+    <div class="page-hero-text">
+      <p class="kicker">Modeling</p>
+      <h1 id="page-title" class="h1" data-motion="lines">Styled for the shoot, ready for the stage.</h1>
+      <p class="lead">And the animals come if you ask. Book me direct for campaigns, editorial and runway.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={inquire('modeling')}>Start an inquiry <Arrow /></a>
+      </div>
+    </div>
+    <div class="page-hero-media wide">
+      <Pic id="156" widths={[1000, 2000]} w={2000} h={1571} eager pos="55% 50%"
+        alt="Seth seated on a pale blue studio floor in a leopard-print shirt, reaching toward his shoes" />
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section flush wrap" aria-labelledby="gallery-title">
+    <div class="section-head">
+      <h2 id="gallery-title" class="h2" data-motion="lines">Editorial and campaign work.</h2>
+    </div>
+    <div class="mosaic">
+      {gallery.map((g) => (
+        <figure class={g.tile}>
+          <Pic id={g.id} widths={g.widths} w={g.w} h={g.h} alt={g.alt} pos={g.pos} sizes="(max-width: 899px) 50vw, 33vw" />
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- Credits [C-026] [C-048]–[C-062] -->
+  <section class="section flush wrap" aria-labelledby="credits-title">
+    <div class="section-head">
+      <h2 id="credits-title" class="h2" data-motion="lines">Campaigns, editorial and runway.</h2>
+    </div>
+    <CreditList credits={modelingCredits} label="Modeling credits" />
+  </section>
+
+  <!-- Proof [C-064] -->
+  <section class="section flush wrap" aria-label="What clients say">
+    <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative">From fashion, to kids, to corporate events, or video sets - Seth is incredibly versatile and has a huge variety of exotic animals that adore him.</Testimonial>
+  </section>
+</Site>

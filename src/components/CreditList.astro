@@ -1,0 +1,15 @@
+---
+import type { Credit } from '../data/site';
+interface Props { credits: Credit[]; label: string }
+const { credits, label } = Astro.props;
+---
+<ul class="credit-list" data-motion="credits" aria-label={label}>
+  {credits.map((c) => (
+    <li data-row>
+      <span class="row-rule" data-row-rule aria-hidden="true"></span>
+      <span class="row-mask"><em data-row-text>{c.project}</em></span>
+      <span class="row-mask"><span class="client" data-row-text>{c.client}</span></span>
+      <span class="row-mask"><span class="year" data-row-text>{c.year ?? ''}</span></span>
+    </li>
+  ))}
+</ul>

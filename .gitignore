@@ -1,0 +1,17 @@
+.firecrawl/
+.superpowers/
+node_modules/
+dist/
+.astro/
+.vercel/
+.env
+.env.*
+!.env.example
+
+# Motion review captures (regenerated on demand)
+.impeccable/review/
+
+# Local machine and tool files
+.DS_Store
+.claude/settings.local.json
+.playwright-mcp/
