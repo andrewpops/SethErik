@@ -74,21 +74,19 @@ export function words(el: HTMLElement): Cleanup {
 }
 
 /**
- * Move 5: the green wall rises with an angled top edge that levels flat. The section itself never
+ * Move 5: the green wall enters with an angled top edge that levels flat. Its content does not move
+ * with it; the headings inside have their own line reveal. The section itself never
  * rotates (rotation exposed the page at its right edge); the angle is cut into its top with clip-path,
  * so the wall always fills the full width. Once per page.
  */
 export function plane(el: HTMLElement): Cleanup {
-  const content = Array.from(el.children);
-  const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.6 },
-  });
-  tl.fromTo(el,
+  const tween = gsap.fromTo(el,
     { clipPath: 'polygon(0% 0%, 100% 26%, 100% 100%, 0% 100%)' },
-    { clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'expoInOut' }, 0)
-    .fromTo(content, { y: '6vh' }, { y: 0, ease: 'expoOut' }, 0);
-  return () => { tl.scrollTrigger?.kill(); tl.kill(); };
+    {
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'expoInOut',
+      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.6 },
+    });
+  return () => { tween.scrollTrigger?.kill(); tween.kill(); };
 }
 
 /** Move 6: a framed photo opens to full bleed across its scroll span. */

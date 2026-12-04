@@ -7,6 +7,7 @@ import Testimonial from '../components/Testimonial.astro';
 import RouteLine from '../components/RouteLine.astro';
 import Plan from '../components/Plan.astro';
 import Pic from '../components/Pic.astro';
+import Wall from '../components/Wall.astro';
 import { talks, appearedGroups, inquire } from '../data/site';
 
 // The three doors, after the story and its proof. Lines are approved lines from each page's brief (docs/WEBSITE.md); Speaking takes its page's heading line so it does not repeat the Talks heading below.
@@ -75,7 +76,7 @@ const plan = [
       <div>
         <div class="seths-line">
           <OpenQuote class="hang-quote" />
-          <h2 id="guide-title" class="seths-line-text" data-motion="words">I know what it’s like to be the one who’s different in the room.</h2>
+          <h2 id="guide-title" class="seths-line-text" data-motion="lines">I know what it’s like to be the one who’s different in the room.</h2>
         </div>
         <div class="indent guide-text">
           <p class="lead">I adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. I tell it as my life, not a lesson.</p>
@@ -125,23 +126,9 @@ const plan = [
   </section>
 
   <!-- The wall [C-096] [C-016]: answers the list above it. One portrait down the left edge, crossing from green onto cream; the quote pattern runs along the wall's top edge, above his line -->
-  <div class="plane-clip">
-    <section class="duo" data-motion="plane" aria-labelledby="wall-title">
-      <figure class="duo-photo" data-motion="drift">
-        <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
-          sizes="(max-width: 899px) 100vw, min(42vw, 820px)" width="1280" height="1629" loading="lazy" decoding="async"
-          alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
-      </figure>
-      <div class="duo-wall">
-        <div class="wall-pattern" data-motion="pattern" aria-hidden="true"></div>
-        <h2 id="wall-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
-      </div>
-      <div class="duo-foot">
-        <p class="duo-turn" data-motion="lines">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
-        <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
-      </div>
-    </section>
-  </div>
+  <Wall titleId="wall-title">
+    <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
+  </Wall>
 
   <!-- On set: the customer story [C-067], and the door to the page it proves [C-009] -->
   <section class="section wrap" aria-labelledby="proof-title">

@@ -1,0 +1,37 @@
+---
+// The green wall [C-096] [C-016]: one portrait down the left edge, crossing from green onto cream, with
+// Seth's line on the wall over the quote pattern and the turn beneath it. The same on every page that
+// uses it; a page may add one link under the turn through the default slot. Once per page (move 5).
+// Styles: .duo and .wall-pattern in site.css. Motion: plane (reveals.ts), pattern (home.ts), lines.
+interface Props {
+  /** id for the heading, used by aria-labelledby. */
+  titleId: string;
+  /** Optional anchor on the section, so other pages can link straight to it. */
+  anchor?: string;
+  line?: string;
+  turn?: string;
+}
+const {
+  titleId,
+  anchor,
+  line = 'Most of my talks have no animals at all.',
+  turn = 'When your event asks, they come trained through positive reinforcement, and I’m right beside them.',
+} = Astro.props;
+---
+<div class="plane-clip" id={anchor}>
+  <section class="duo" data-motion="plane" aria-labelledby={titleId}>
+    <figure class="duo-photo">
+      <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
+        sizes="(max-width: 899px) 100vw, min(42vw, 820px)" width="1280" height="1629" loading="lazy" decoding="async"
+        alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
+    </figure>
+    <div class="duo-wall">
+      <div class="wall-pattern" data-motion="pattern" aria-hidden="true"></div>
+      <h2 id={titleId} class="wall-line" data-motion="lines">{line}</h2>
+    </div>
+    <div class="duo-foot">
+      <p class="duo-turn" data-motion="lines">{turn}</p>
+      <slot />
+    </div>
+  </section>
+</div>

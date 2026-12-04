@@ -4,6 +4,7 @@ import Site from '../layouts/Site.astro';
 import OpenQuote from '../components/OpenQuote.astro';
 import Arrow from '../components/Arrow.astro';
 import Pic from '../components/Pic.astro';
+import Wall from '../components/Wall.astro';
 import Testimonial from '../components/Testimonial.astro';
 import RouteLine from '../components/RouteLine.astro';
 import CreditList from '../components/CreditList.astro';
@@ -66,21 +67,7 @@ const audiences = ['Youth conferences', 'Libraries', 'Community and culture even
   </section>
 
   <!-- With or without animals [C-096] [C-016] -->
-  <div class="plane-clip" id="with-or-without-animals">
-    <section class="duo" data-motion="plane" aria-labelledby="animals-title">
-      <figure class="duo-photo">
-        <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
-          sizes="(max-width: 899px) 100vw, min(42vw, 820px)" width="1280" height="1629" loading="lazy" decoding="async"
-          alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
-      </figure>
-      <div class="duo-wall">
-        <h2 id="animals-title" class="wall-line" data-motion="lines">Most of my talks have no animals at all.</h2>
-      </div>
-      <div class="duo-foot">
-        <p class="duo-turn" data-motion="lines">When your event asks, they come trained through positive reinforcement, and I’m right beside them.</p>
-      </div>
-    </section>
-  </div>
+  <Wall titleId="animals-title" anchor="with-or-without-animals" />
 
   <!-- Who it's for (fit, not a claim of past bookings) [C-117] -->
   <section class="section wrap" aria-labelledby="for-title">

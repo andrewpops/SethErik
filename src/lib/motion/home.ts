@@ -1,4 +1,4 @@
-// Home page moves 10 to 14: each takes one element and returns its cleanup, like reveals.ts.
+// Home page moves 10 to 12 and 14 (13, the photo drift, was cut): each takes one element and returns its cleanup, like reveals.ts.
 // Rules that draw are a pseudo-element scaled by the --draw custom property (site.css); it rests at 1.
 import { gsap, ScrollTrigger } from './gsap';
 
@@ -72,21 +72,6 @@ export function rows(el: HTMLElement): Cleanup {
     triggers.forEach((t) => t.kill());
     gsap.killTweensOf([...items, ...inner]);
     gsap.set([...items, ...inner], { clearProps: 'all' });
-  };
-}
-
-/** Move 13: a photo drifts a little inside its frame as the page passes. Images only, never type. */
-export function drift(el: HTMLElement): Cleanup {
-  const img = el.querySelector('img');
-  if (!img) return () => {};
-  const tween = gsap.fromTo(img, { yPercent: -3, scale: 1.08 }, {
-    yPercent: 3, scale: 1.08, ease: 'none',
-    scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true },
-  });
-  return () => {
-    tween.scrollTrigger?.kill();
-    tween.kill();
-    gsap.set(img, { clearProps: 'transform' });
   };
 }
 
