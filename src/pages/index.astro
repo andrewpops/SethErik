@@ -4,7 +4,7 @@ import Site from '../layouts/Site.astro';
 import OpenQuote from '../components/OpenQuote.astro';
 import Arrow from '../components/Arrow.astro';
 import Testimonial from '../components/Testimonial.astro';
-import RouteLine from '../components/RouteLine.astro';
+import RouteCallout from '../components/RouteCallout.astro';
 import Plan from '../components/Plan.astro';
 import Pic from '../components/Pic.astro';
 import Wall from '../components/Wall.astro';
@@ -70,8 +70,9 @@ const plan = [
     </div>
   </section>
 
-  <!-- Guide [C-098] [C-012] [C-011] [C-005] [C-116] [C-112]: his line beside his face, the way into the story, and the two stages he has told it on -->
-  <section class="section wrap" aria-labelledby="guide-title">
+  <!-- Guide, on the quiet tint (full bleed) [C-098] [C-012] [C-011] [C-005] [C-116] [C-112]: his line beside his face, the way into the story, and the two stages he has told it on -->
+  <section class="section tinted" aria-labelledby="guide-title">
+    <div class="wrap">
     <div class="split">
       <div>
         <div class="seths-line">
@@ -101,10 +102,11 @@ const plan = [
         </div>
       ))}
     </div>
+    </div>
   </section>
 
   <!-- Talks [C-114] [C-099] [C-113] [C-021] [C-064]: the heading and the quote hold while the five rows pass. One link, to the page -->
-  <section class="section flush wrap" aria-labelledby="talks-title">
+  <section class="section wrap" aria-labelledby="talks-title">
     <div class="talks-grid">
       <div class="talks-side">
         <h2 id="talks-title" class="h2" data-motion="lines">Five talks. One true story.</h2>
@@ -145,8 +147,9 @@ const plan = [
     </div>
   </section>
 
-  <!-- The three doors [C-007] [C-009]: every way to book him, after the talks and the on-set story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
-  <section class="section flush wrap" aria-labelledby="doors-title">
+  <!-- The three doors, on the quiet tint (full bleed) [C-007] [C-009]: every way to book him, after the talks and the on-set story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
+  <section class="section tinted" aria-labelledby="doors-title">
+    <div class="wrap">
     <div class="section-head doors-head">
       <h2 id="doors-title" class="h2 doors-title" data-motion="lines">Book me direct, for the stage, the set or the shoot.</h2>
       <p class="lead">Bring the brief, even the unusual one, and tell me who’ll be in the room.</p>
@@ -167,12 +170,10 @@ const plan = [
         </li>
       ))}
     </ul>
-    <div class="doors-foot">
-      <a class="tertiary" href="/speaking/#on-screen">Pitch a TV segment <Arrow /></a>
-      <RouteLine />
+    <!-- Hands On Exotics, the route out for animal visits [C-005] [C-008]: a cream callout inside the sage section -->
+    <RouteCallout titleId="hoe-title" />
     </div>
   </section>
-
   <!-- The close, on the floor band [C-006] [C-010]: the want, the plan and the page's one closing call, in place of the layout's plain band -->
   <section slot="final" class="final final-plan wrap" aria-labelledby="final-title">
     <p class="final-want">Be the one who found the speaker they’re still talking about.</p>

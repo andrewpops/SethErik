@@ -60,6 +60,7 @@
   --surface: var(--brand-python-cream);
   --surface-field: #FBF8F1;
   --surface-sunk: var(--brand-python-cream-100);
+  --surface-tint: var(--brand-bottle-glass-100); /* #E4EAD9 quiet full-bleed section ground (home: Guide, Doors); text 12.39:1, text-2 5.97:1. Never beside the wall, never orange on it (approved 2026-12-03) */
   --text: var(--brand-stage-floor);
   --text-2: var(--brand-stage-floor-600);      /* 6.35:1 on cream */
   --rule: var(--brand-python-cream-200);       /* decorative hairlines */

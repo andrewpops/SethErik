@@ -45,6 +45,8 @@ main:focus { outline: none; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--page-max)); margin-inline: auto; }
 .section { padding-block: var(--section); }
 .section.flush { padding-top: 0; }
+/* A quiet ground between cream and the floor: always full bleed (the .wrap goes inside), never two in a row, never beside the green wall, no orange on it */
+.section.tinted { background: var(--surface-tint); }
 .measure { max-width: var(--measure); }
 .stack > * + * { margin-top: var(--s-4); }
 
@@ -76,6 +78,9 @@ a { color: inherit; }
 .btn-secondary:hover, .btn-secondary:focus-visible { background: var(--surface-sunk); }
 .btn-on-dark { background: var(--on-floor); color: var(--text); border-color: var(--on-floor); }
 .btn-on-dark:hover, .btn-on-dark:focus-visible { background: var(--brand-python-cream-100); border-color: var(--brand-python-cream-100); }
+/* Secondary on a dark ground: cream outline (DESIGN.md › Secondary button, "cream outline on floor") */
+.btn-secondary-on-dark { background: transparent; color: var(--on-floor); border-color: var(--on-floor); }
+.btn-secondary-on-dark:hover, .btn-secondary-on-dark:focus-visible { background: var(--hover-floor); }
 .btn[disabled] { opacity: 0.6; cursor: progress; transform: none; }
 .tertiary { display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--tap-min); font: 700 1rem/1.25 var(--display); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; }
 .tertiary:hover { text-decoration-thickness: 2px; }
@@ -158,9 +163,6 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .door-name { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); font: 800 var(--fs-talk)/1.2 var(--display); letter-spacing: -0.01em; }
 .door-line { display: block; margin-top: var(--s-2); max-width: 30ch; }
 .door:hover .arrow, .door:focus-visible .arrow { transform: translateX(3px); }
-.doors-foot { margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gutter); row-gap: var(--s-2); align-items: baseline; }
-.doors-foot .tertiary { justify-self: start; }
-.doors-foot .route { grid-column: 2 / -1; border: 0; padding: 0; }
 
 /* ---------- Value columns ---------- */
 .cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-7) var(--gutter); }
@@ -302,8 +304,17 @@ a.row .row-title, a.row .row-body { display: block; }
 .callout { padding: var(--s-7); display: grid; gap: var(--s-4); justify-items: start; }
 .callout.outline { border: 2px solid var(--rule-strong); }
 .callout.deep { background: var(--brand-bottle-glass-600); color: var(--brand-python-cream); }
+.callout.floor { background: var(--brand-stage-floor); color: var(--on-floor); }
+.callout.floor :focus-visible { outline-color: var(--on-floor); }
 .callout .h3 { font-weight: 800; font-size: var(--fs-talk); }
 .callout p { max-width: var(--measure); }
+/* The Hands On Exotics callout under the doors on home (RouteCallout): a Stage Floor callout panel in the sage section, text left, the secondary button right; stacks on phones */
+.route-callout { margin-top: var(--s-8); grid-template-columns: 1fr auto; align-items: center; column-gap: var(--s-7); }
+.route-callout-text { display: grid; gap: var(--s-3); }
+.route-callout-title { font: 800 var(--fs-talk)/1.2 var(--display); letter-spacing: -0.01em; max-width: 24em; text-wrap: balance; }
+@media (max-width: 899px) {
+  .route-callout { grid-template-columns: 1fr; padding: var(--s-6) var(--s-5); }
+}
 
 /* ---------- Fact strip (component 6) ---------- */
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
@@ -487,8 +498,6 @@ a.row .row-title, a.row .row-body { display: block; }
   .appeared { margin-top: var(--s-7); }
   .appeared-group { grid-template-columns: 1fr; }
   .appeared ul { gap: var(--s-2) var(--s-5); }
-  .doors-foot { grid-template-columns: 1fr; border-top: 0; margin-top: var(--s-4); }
-  .doors-foot .route { grid-column: 1; }
   .wall-pattern { display: none; }
   .story { --rail-x: 28px; }
   .beat { min-height: 0; }
