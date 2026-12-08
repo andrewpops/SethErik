@@ -74,11 +74,31 @@ const squareCrop: Record<string, string> = {
   .line-mask, .headline-line { display: block; }
   .line-mask { overflow: clip; padding-bottom: .12em; margin-bottom: -.12em; }
 
-  .programme-quote { justify-self: end; max-width: 365px; padding-bottom: 3px; }
-  .programme-quote :global(.testimonial) { border: 0; padding: 0; }
+  /* The client's line as a talk bubble: Stage Floor, square corners, a straight-cut tail. No open quote (it opens Seth's words only). */
+  .programme-quote { justify-self: end; max-width: 400px; padding-bottom: 30px; }
+  .programme-quote :global(.testimonial) {
+    position: relative;
+    border: 0;
+    padding: clamp(20px, 1.9vw, 28px) clamp(22px, 2.2vw, 32px) clamp(20px, 1.9vw, 26px);
+    background: var(--brand-stage-floor);
+    color: var(--on-floor);
+    transform: rotate(-1.5deg);
+    transform-origin: 40px 100%;
+  }
+  .programme-quote :global(.testimonial)::after {
+    content: '';
+    position: absolute;
+    left: 40px;
+    top: calc(100% - 1px);
+    width: 32px;
+    height: 28px;
+    background: var(--brand-stage-floor);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
   .programme-quote :global(blockquote) { font: italic 500 clamp(1.5rem, 2.15vw, 2.25rem)/1.13 var(--serif); }
-  .programme-quote :global(blockquote p) { text-wrap: balance; }
-  .programme-quote :global(figcaption) { margin-top: 12px; font-size: .9375rem; color: var(--text); }
+  .programme-quote :global(blockquote p) { text-wrap: balance; text-indent: -.31em; }
+  .programme-quote :global(figcaption) { margin-top: 14px; font-size: .9375rem; color: var(--on-floor); }
+  .programme-quote :global(figcaption strong) { color: var(--on-floor); }
 
   .folio { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .folio-item {
@@ -158,9 +178,11 @@ const squareCrop: Record<string, string> = {
     .programme-head { display: block; margin-bottom: 27px; }
     .programme-label { margin-bottom: 13px; }
     h2 { font-size: clamp(3.375rem, 10vw, 4.5625rem); }
-    .programme-quote { margin-top: 21px; max-width: 38ch; }
+    .programme-quote { margin-top: 24px; max-width: 34ch; padding-bottom: 26px; }
+    .programme-quote :global(.testimonial) { padding: 18px 20px 17px 22px; }
+    .programme-quote :global(.testimonial)::after { left: 28px; width: 26px; height: 22px; }
     .programme-quote :global(blockquote) { font-size: 1.3125rem; }
-    .programme-quote :global(figcaption) { margin-top: 5px; font-size: .875rem; }
+    .programme-quote :global(figcaption) { margin-top: 8px; font-size: .875rem; }
     .folio { display: block; }
     .folio li + li { border-top: 1px solid var(--rule); }
     .folio-item { display: grid; grid-template-columns: clamp(90px, 22vw, 148px) 1fr; align-items: center; gap: 16px; padding-block: 13px; }
