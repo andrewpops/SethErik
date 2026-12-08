@@ -1,17 +1,18 @@
 // Home page moves 10, 11 and 14 (13, the photo drift, was cut): each takes one element and returns its cleanup, like reveals.ts.
 // Rules that draw are a pseudo-element scaled by the --draw custom property (site.css); it rests at 1.
-import { gsap } from './gsap';
+import { gsap, SCRUB } from './gsap';
 
 type Cleanup = () => void;
 
-/** Move 10: the credits' 2px rule runs left to right, then the names rise out of their rows. */
+/** Move 10: the credits' 2px rule runs left to right, then the names rise out of their rows. Follows the scroll. */
 export function appeared(el: HTMLElement): Cleanup {
   const names = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('li > span'));
-  gsap.set(el, { '--draw': 0 });
-  gsap.set(names, { yPercent: 120 });
-  const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
-  tl.to(el, { '--draw': 1, duration: 1, ease: 'expoInOut' }, 0)
-    .to(names, { yPercent: 0, duration: 0.7, stagger: 0.05 }, 0.3);
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: el, start: 'clamp(top 96%)', end: 'clamp(top 62%)', scrub: SCRUB },
+  });
+  tl.fromTo(el, { '--draw': 0 }, { '--draw': 1, duration: 0.6, ease: 'power1.inOut' }, 0)
+    .fromTo(names, { yPercent: 120 }, { yPercent: 0, duration: 0.4, ease: 'power2.out', stagger: { amount: 0.4 } }, 0.2);
   return () => {
     tl.scrollTrigger?.kill();
     tl.kill();
@@ -19,30 +20,31 @@ export function appeared(el: HTMLElement): Cleanup {
   };
 }
 
-/** Move 11: the three doors open in turn. Each photo is uncovered from the foot up, then its rule runs and its name rises. */
+/**
+ * Move 11: the three doors open in turn, with the scroll. Each photo is uncovered from the foot up, then its
+ * rule runs and its name rises. The photo itself is not scaled: it has a CSS transition for its hover, and a
+ * CSS transition fights a scrubbed transform.
+ */
 export function doors(el: HTMLElement): Cleanup {
   const items = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.door'));
   const touched: Element[] = [];
-  const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 78%', once: true } });
+  const tl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: { trigger: el, start: 'clamp(top 94%)', end: 'clamp(top 46%)', scrub: SCRUB },
+  });
   items.forEach((door, i) => {
     const media = door.querySelector('.door-media');
-    const img = door.querySelector('img');
     const text = door.querySelector('.door-text');
-    const at = i * 0.12;
+    const at = i * 0.15;
     if (media) {
       touched.push(media);
       tl.fromTo(media, { clipPath: 'inset(100% 0% 0% 0%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1, ease: 'expoInOut', clearProps: 'clipPath' }, at);
-    }
-    if (img) {
-      touched.push(img);
-      // The transform is cleared at the end so the CSS hover scale can take over.
-      tl.fromTo(img, { scale: 1.2 }, { scale: 1, duration: 1.3, clearProps: 'transform' }, at);
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.inOut' }, at);
     }
     if (text) {
       touched.push(text, ...Array.from(text.children));
-      tl.fromTo(text, { '--draw': 0 }, { '--draw': 1, duration: 0.8 }, at + 0.35)
-        .from(text.children, { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.06, clearProps: 'all' }, at + 0.5);
+      tl.fromTo(text, { '--draw': 0 }, { '--draw': 1, duration: 0.4 }, at + 0.3)
+        .fromTo(text.children, { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out', stagger: 0.06 }, at + 0.4);
     }
   });
   return () => {
@@ -54,10 +56,10 @@ export function doors(el: HTMLElement): Cleanup {
 
 // The open quote, as drawn in the lockup (same path as --quote-pattern in site.css). Never rotated or mirrored.
 const MARK = 'M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z';
-// The half-drop tile, matching the static CSS tile (99 x 153, two marks at 0.375).
-const TILE_W = 99, TILE_H = 153, MARK_SCALE = 0.375;
+// The half-drop tile, matching the static CSS tile (72 x 110.25, two marks at 0.375; tightened 2026-12-08).
+const TILE_W = 72, TILE_H = 110.25, MARK_SCALE = 0.375;
 // Offset 24px down to match the CSS tile's background-position, so the first row clears the wall's top edge.
-const SPOTS = [[6, 36], [55.5, 112.5]];
+const SPOTS = [[4.5, 27], [40.5, 82.125]];
 const REACH = 240; // px around the pointer that answers it
 const REST = 0.16, LIT = 0.36, LIFT = 5;
 
@@ -114,7 +116,7 @@ export function pattern(el: HTMLElement): Cleanup {
 
   const driftTween = gsap.fromTo(svg, { y: -12 }, {
     y: 12, ease: 'none',
-    scrollTrigger: { trigger: wall, start: 'top bottom', end: 'bottom top', scrub: true },
+    scrollTrigger: { trigger: wall, start: 'top bottom', end: 'bottom top', scrub: SCRUB },
   });
 
   const onMove = (e: PointerEvent) => {

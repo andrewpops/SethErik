@@ -25,7 +25,7 @@
   /* The open quote on a half-drop grid, one tone-on-tone ink (Bottle Glass on cream, 12%) */
   --quote-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23158561'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
   /* The same tile in Stage Floor at 16%, for green panels */
-  --quote-pattern-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 204'%3E%3Cg fill='%23102A23' fill-opacity='.16'%3E%3Cpath transform='translate(8 16) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(74 118) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
+  --quote-pattern-floor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 147'%3E%3Cg fill='%23102A23' fill-opacity='.16'%3E%3Cpath transform='translate(6 4) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3Cpath transform='translate(54 77.5) scale(.5)' d='M0,50C0,27 13,8 35.5,0.3Q38,-0.2 37.4,1.5C30.5,7 28,17 30,32.7A20,20 0 1 1 0,50ZM52,50C52,27 65,8 87.5,0.3Q90,-0.2 89.4,1.5C82.5,7 80,17 82,32.7A20,20 0 1 1 52,50Z'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ---------- Base ---------- */
@@ -149,10 +149,14 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 .page-hero.text-only .h1 { max-width: 14ch; }
 
 /* ---------- Stakes (home): the worry at display scale in the text face, a full screen to itself ---------- */
-.stakes { min-height: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: var(--s-8); overflow: clip; }
+.stakes { min-height: 82svh; display: grid; align-items: center; padding-block: var(--s-8); }
 .stakes p { font: 500 clamp(2.25rem, min(1.1rem + 4.6vw, 10svh), 5.75rem)/1.08 var(--serif); letter-spacing: -0.02em; text-wrap: balance; }
 .stakes-worry { max-width: 21ch; }
 .stakes-turn { max-width: 16ch; }
+/* With motion (.is-live, set by stakes.ts where the text fits the screen) the section runs most of a screen longer
+   and its stage holds under the header with CSS sticky while the story plays, then lets go as the turn lands. */
+.stakes.is-live { display: block; min-height: 0; height: calc(100svh - var(--header-h) + var(--stakes-hold, 85svh)); padding-block: 0; }
+.stakes.is-live .stakes-stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); display: grid; align-items: center; overflow: clip; }
 /* The 2px rule between the worry and the turn is a drawn line (--draw); it rests fully drawn. */
 .stakes-rule { display: block; height: 2px; margin-block: clamp(var(--s-5), 4svh, var(--s-7)); background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
 
@@ -198,20 +202,24 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 
 /* ---------- The wall (one green plane per screen; one large line, no body copy) ---------- */
 .wall-line { font-size: var(--fs-h1); line-height: 1; letter-spacing: -0.03em; max-width: 14ch; }
-/* The duo (home, speaking): a spread inside the page width, on the Talks 5 / 7 split. The portrait keeps its own
+/* The duo (home, speaking): one block inside the page width, on the Talks 5 / 7 split. The portrait keeps its own
    4:5 shape (height capped, so a wide screen trims a little top and bottom, never his face) and sets the panel's
-   height; the line sits beside it, and the turn sits under the panel on the cream, in the line's column. */
-.duo { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gutter); padding-block: var(--section); }
-.duo-panel { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; position: relative; overflow: hidden; background: var(--brand-bottle-glass); color: var(--brand-python-cream); }
-.duo-photo { grid-column: 1; position: relative; z-index: 1; aspect-ratio: 4 / 5; max-height: min(88svh, 960px); width: 100%; }
+   height; the line sits beside it, and the turn sits in a deeper green band along the foot of the same column
+   (Bottle Glass 600, the one green that may carry small type: cream on it is 5.98:1). */
+.duo { padding-block: var(--section); }
+.duo-panel { display: grid; grid-template-columns: 5fr 7fr; column-gap: var(--gutter); position: relative; overflow: hidden; background: var(--brand-bottle-glass); color: var(--brand-python-cream); }
+.duo-photo { grid-column: 1; position: relative; z-index: 1; aspect-ratio: 4 / 5; max-height: min(88svh, 960px); width: 100%; overflow: hidden; }
 .duo-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 12%; }
-.duo-wall { grid-column: 2; position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--s-8) clamp(var(--s-6), 5vw, var(--s-9)) var(--s-8) 0; }
+.duo-side { grid-column: 2; position: relative; z-index: 1; display: flex; flex-direction: column; }
+.duo-wall { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--s-7) clamp(var(--s-6), 4vw, var(--s-8)) var(--s-6) 0; }
 .wall-quote { width: clamp(48px, 4.5vw, 72px); height: auto; color: var(--brand-owl-eye-orange); margin-bottom: var(--s-5); overflow: visible; }
-.duo-foot { grid-column: 2; display: grid; gap: var(--s-5); justify-items: start; align-content: start; padding-top: var(--s-6); }
+/* The foot band: the turn, and beside it the page's one button out (cream on green, never orange). */
+.duo-foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-4) var(--s-6); margin-left: calc(-1 * var(--gutter)); padding: var(--s-5) clamp(var(--s-6), 4vw, var(--s-8)) var(--s-5) var(--gutter); background: var(--brand-bottle-glass-600); }
+.duo-foot :focus-visible { outline-color: var(--brand-python-cream); }
 /* The quote pattern: the open quote upright on a half-drop grid, Stage Floor at 16% on the green, small and faint
    across the panel (the portrait covers its left part), a texture behind his line, never a second voice. The tile is
    the static rest state; pattern() in home.ts swaps it for the same marks drawn one by one so each can answer the pointer. */
-.wall-pattern { position: absolute; inset: calc(-1 * var(--s-4)) 0; pointer-events: none; background: var(--quote-pattern-floor) 0 var(--s-5) / 99px 153px; }
+.wall-pattern { position: absolute; inset: calc(-1 * var(--s-4)) 0; pointer-events: none; background: var(--quote-pattern-floor) 0 var(--s-5) / 72px 110.25px; }
 .wall-pattern.is-live { background: none; }
 .wall-pattern svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .wall-pattern path { fill: var(--brand-stage-floor); opacity: 0.16; }
@@ -542,11 +550,11 @@ a.row .row-title, a.row .row-body { display: block; }
   .page-hero-media { order: -1; }
   .page-hero-media.tall { max-height: 70svh; }
   .split.flip .split-media { order: 0; }
-  .duo { grid-template-columns: 1fr; }
   .duo-panel { grid-template-columns: 1fr; }
-  .duo-photo, .duo-wall, .duo-foot { grid-column: 1; }
+  .duo-photo, .duo-side { grid-column: 1; }
   .duo-photo { max-height: 70svh; }
   .duo-wall { padding: var(--s-7) var(--s-5) var(--s-7); }
+  .duo-foot { grid-template-columns: 1fr; justify-items: start; margin-left: 0; padding: var(--s-5); }
   .plan-steps { grid-template-columns: 1fr; gap: var(--s-7); }
   .plan-rule-base, .plan-rule { display: none; }
   .credit-list li { grid-template-columns: 1fr auto; gap: var(--s-1) var(--s-4); }

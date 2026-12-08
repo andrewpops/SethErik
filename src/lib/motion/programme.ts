@@ -1,4 +1,4 @@
-import { gsap } from './gsap';
+import { gsap, SCRUB } from './gsap';
 
 /** One front edge per leaf. Each projected right edge is the next leaf's hinge. */
 function desktopFold(folio: HTMLElement, plates: HTMLElement[], captions: HTMLElement[]) {
@@ -28,7 +28,7 @@ function desktopFold(folio: HTMLElement, plates: HTMLElement[], captions: HTMLEl
   draw();
   gsap.timeline({
     scrollTrigger: {
-      trigger: folio, start: 'top 93%', end: 'top 46%', scrub: 0.16,
+      trigger: folio, start: 'top 93%', end: 'top 46%', scrub: SCRUB,
       onRefresh: () => { width = folio.clientWidth / plates.length; draw(); },
     },
   })
@@ -53,7 +53,7 @@ export function programme(section: HTMLElement) {
   media.add({ desktop: '(width > 720px)', mobile: '(width <= 720px)' }, ({ conditions }) => {
     gsap.timeline({
       defaults: { ease: 'power3.out' },
-      scrollTrigger: { trigger: section.querySelector('.programme-head'), start: 'top 93%', end: 'top 59%', scrub: true },
+      scrollTrigger: { trigger: section.querySelector('.programme-head'), start: 'top 93%', end: 'top 59%', scrub: SCRUB },
     })
       .from('.programme-label', { x: -12, opacity: 0, duration: 0.36 }, 0)
       .from('.headline-line', { yPercent: 101, duration: 0.72, stagger: 0.12 }, 0.07)
@@ -63,7 +63,7 @@ export function programme(section: HTMLElement) {
 
     plates.forEach((plate, index) => {
       gsap.timeline({
-        scrollTrigger: { trigger: folio.children[index], start: 'top 93%', end: 'clamp(top 60%)', scrub: true },
+        scrollTrigger: { trigger: folio.children[index], start: 'top 93%', end: 'clamp(top 60%)', scrub: SCRUB },
       })
         .fromTo(plate, { transformPerspective: 480, rotationY: -90, transformOrigin: 'left center' },
           { rotationY: 0, duration: 0.68, ease: 'none' })

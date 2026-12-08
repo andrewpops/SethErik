@@ -2,7 +2,7 @@
 // The screen starts as the Bottle Glass wall; line one rises on it; at the beat the green shrinks
 // into the box on the left while the photo pulls into focus; the punchline lands in the box.
 // The cream band (sub + button) and the header are never hidden: clickable from first paint.
-import { gsap } from './gsap';
+import { gsap, SCRUB } from './gsap';
 import { prepareBeat, beat, readyToPlay, type BeatParts } from './hero-beat';
 import { arriving } from './arrival';
 
@@ -103,7 +103,7 @@ export function hero(root: HTMLElement): () => void {
   mm.add('(min-width: 900px)', () => {
     const drift = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: 0.5 },
+      scrollTrigger: { trigger: root, start: 'top top', end: 'bottom top', scrub: SCRUB },
     });
     drift.to(photoWrap, { scale: 1.06 }, 0).to(root.querySelector('.hf-box'), { y: '-8vh' }, 0);
   });

@@ -61,13 +61,16 @@ const plan = [
     </div>
   </section>
 
-  <!-- Stakes [C-114]: the worry, alone and large, told by the scroll (stakes.ts). The sentence lights as it is read,
-       the rule runs long under it, the sentence loses the room, and the turn rises beneath the rule -->
+  <!-- Stakes [C-114]: the worry, told by the scroll (stakes.ts). Each clause acts itself: "read the slides" arrives
+       letter by letter, "ran long" stretches, "lost the room" sags, then the turn rises under the rule. The stage
+       holds in place (CSS sticky) while it plays, so the whole thought is on screen when the turn lands -->
   <section class="stakes" data-motion="stakes" aria-label="The worry">
-    <div class="wrap">
-      <p class="stakes-worry" data-stakes="worry">You’ve sat through the speaker who read the slides, ran long and lost the room by minute five.</p>
-      <span class="stakes-rule" data-stakes="rule" aria-hidden="true"></span>
-      <p class="stakes-turn" data-stakes="turn"><em>This time you’re the one who booked them.</em></p>
+    <div class="stakes-stage">
+      <div class="wrap">
+        <p class="stakes-worry" data-stakes="worry">You’ve sat through the speaker who <span data-act="read">read the slides,</span> <span data-act="long">ran long</span> <span data-act="lost">and lost the room by minute five.</span></p>
+        <span class="stakes-rule" data-stakes="rule" aria-hidden="true"></span>
+        <p class="stakes-turn" data-stakes="turn"><em>This time you’re the one who booked them.</em></p>
+      </div>
     </div>
   </section>
 
@@ -108,9 +111,9 @@ const plan = [
 
   <TalkProgramme />
 
-  <!-- The wall [C-096] [C-016]: answers the list above it. One portrait down the left edge, crossing from green onto cream; the quote pattern runs along the wall's top edge, above his line -->
+  <!-- The wall [C-096] [C-016]: answers the list above it. Portrait, his line and the turn in one green block (Wall.astro) -->
   <Wall titleId="wall-title">
-    <a class="tertiary" href="/speaking/#with-or-without-animals">With or without animals <Arrow /></a>
+    <a class="btn btn-on-dark" href="/speaking/">Speaking <Arrow /></a>
   </Wall>
 
   <!-- On set: the customer story [C-067], and the door to the page it proves [C-009] -->

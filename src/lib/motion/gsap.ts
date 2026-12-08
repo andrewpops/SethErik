@@ -15,6 +15,12 @@ gsap.defaults({ ease: 'expoOut', duration: 0.7 });
 
 export { gsap, ScrollTrigger, SplitText };
 
+/**
+ * The one smoothing value for every scroll-linked move, so neighbouring sections answer the scroll
+ * at the same speed. Seconds for the playhead to catch up with the scroll position.
+ */
+export const SCRUB = 0.4;
+
 /** True when motion should be skipped (the OS setting). */
 export function motionReduced(): boolean {
   return (

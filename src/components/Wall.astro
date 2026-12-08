@@ -1,10 +1,11 @@
 ---
-// The green wall [C-096] [C-016], as a spread: one Bottle Glass panel inside the page width, on the Talks
+// The green wall [C-096] [C-016], as one block: a Bottle Glass panel inside the page width, on the Talks
 // 5 / 7 split. The portrait keeps its own 4:5 shape in the left column and sets the panel's height, so the
 // green never runs empty and his face is never cropped by a wide screen. Seth's line, opened by the one orange
-// quote, sits beside it; the turn sits under the panel on the cream, in the line's column. The same on every
-// page that uses it; a page may add one link under the turn through the default slot. Once per page (move 5).
-// Styles: .duo and .wall-pattern in site.css. Motion: plane (reveals.ts), pattern (home.ts), lines.
+// quote, sits beside it; the turn sits in a deeper green band along the foot of the same column, so the claim
+// and its answer read as one piece. The same on every page that uses it; a page may add one link after the
+// turn through the default slot. Once per page (move 5).
+// Styles: .duo and .wall-pattern in site.css. Motion: wall (wall.ts), pattern (home.ts).
 import OpenQuote from './OpenQuote.astro';
 
 interface Props {
@@ -23,20 +24,22 @@ const {
 } = Astro.props;
 ---
 <section class="duo wrap" id={anchor} aria-labelledby={titleId}>
-  <div class="duo-panel" data-motion="plane">
+  <div class="duo-panel" data-motion="wall">
     <div class="wall-pattern" data-motion="pattern" aria-hidden="true"></div>
     <figure class="duo-photo">
       <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
         sizes="(max-width: 899px) 92vw, min(36vw, 740px)" width="1280" height="1629" loading="lazy" decoding="async"
         alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
     </figure>
-    <div class="duo-wall">
-      <OpenQuote class="wall-quote" />
-      <h2 id={titleId} class="wall-line" data-motion="lines">{line}</h2>
+    <div class="duo-side">
+      <div class="duo-wall">
+        <OpenQuote class="wall-quote" />
+        <h2 id={titleId} class="wall-line">{line}</h2>
+      </div>
+      <div class="duo-foot">
+        <p class="duo-turn">{turn}</p>
+        <slot />
+      </div>
     </div>
-  </div>
-  <div class="duo-foot">
-    <p class="duo-turn" data-motion="lines">{turn}</p>
-    <slot />
   </div>
 </section>

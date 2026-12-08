@@ -3,10 +3,11 @@
 // Page transitions belong to Interlude (src/lib/interlude, src/transitions); see arrival.ts.
 import { gsap, ScrollTrigger, motionReduced } from './gsap';
 import { hero } from './hero';
-import { lines, words, plane, grow, steps, credits, mosaic } from './reveals';
+import { lines, words, grow, steps, credits, mosaic } from './reveals';
 import { appeared, doors, pattern } from './home';
 import { programme } from './programme';
 import { stakes } from './stakes';
+import { wall } from './wall';
 import { storyTimeline } from './story-timeline';
 import { namecard } from './namecard';
 import './arrival';
@@ -17,7 +18,7 @@ const binders: Record<string, Binder> = {
   hero,
   lines,
   words,
-  plane,
+  wall,
   grow,
   steps,
   credits,

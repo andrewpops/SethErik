@@ -1,26 +1,39 @@
-// Moves 3, 4, 5, 6, 8, 9: each takes one element and returns its cleanup.
-import { gsap, ScrollTrigger, SplitText } from './gsap';
+// Moves 3, 4, 6, 8, 9 (move 5, the wall, is wall.ts): each takes one element and returns its cleanup.
+import { gsap, ScrollTrigger, SplitText, SCRUB } from './gsap';
 import { arriving } from './arrival';
 
 type Cleanup = () => void;
 
-/** Move 3: headings rise line by line from behind a mask, once, on enter. */
+/**
+ * Move 3: headings rise line by line from behind a mask, with the scroll: they start as the heading
+ * comes onto the screen and are in place by the time it is a third of the way up, and run back on
+ * the way up. A heading in the first screen has nothing to scroll through, so it plays once on load.
+ */
 export function lines(el: HTMLElement): Cleanup {
+  const top = el.getBoundingClientRect().top;
   // A page arriving by slide-over comes in whole: a heading already on screen would be hidden
   // in the transition's still copy and then pop in when the layer clears, so it skips the reveal.
-  if (arriving() && el.getBoundingClientRect().top < window.innerHeight) return () => {};
+  if (arriving() && top < window.innerHeight) return () => {};
+  const firstScreen = top + window.scrollY < window.innerHeight * 0.96;
   const split = SplitText.create(el, {
     type: 'lines',
     mask: 'lines',
     autoSplit: true,
     // aria-label is not allowed on a <p>; only headings get SplitText's label-and-hide treatment.
     aria: el.matches('h1, h2, h3, h4, h5, h6') ? 'auto' : 'none',
-    onSplit: (self) =>
-      gsap.from(self.lines, {
+    onSplit: (self) => firstScreen
+      ? gsap.from(self.lines, {
         yPercent: 110,
         duration: 0.7,
         stagger: 0.08,
         scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+      })
+      : gsap.from(self.lines, {
+        yPercent: 110,
+        ease: 'power2.out',
+        stagger: 0.2,
+        // clamp(): a heading near the foot of the page still finishes when the page runs out.
+        scrollTrigger: { trigger: el, start: 'clamp(top 96%)', end: 'clamp(top 68%)', scrub: SCRUB },
       }),
   });
   return () => split.revert();
@@ -63,7 +76,7 @@ export function words(el: HTMLElement): Cleanup {
     opacity: 1,
     ease: 'none',
     stagger: 0.12,
-    scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: true },
+    scrollTrigger: { trigger: el, start: 'top 85%', end: 'bottom 55%', scrub: SCRUB },
   });
 
   return () => {
@@ -73,27 +86,11 @@ export function words(el: HTMLElement): Cleanup {
   };
 }
 
-/**
- * Move 5: the green wall enters with an angled top edge that levels flat. Its content does not move
- * with it; the headings inside have their own line reveal. The section itself never
- * rotates (rotation exposed the page at its right edge); the angle is cut into its top with clip-path,
- * so the wall always fills the full width. Once per page.
- */
-export function plane(el: HTMLElement): Cleanup {
-  const tween = gsap.fromTo(el,
-    { clipPath: 'polygon(0% 0%, 100% 26%, 100% 100%, 0% 100%)' },
-    {
-      clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)', ease: 'expoInOut',
-      scrollTrigger: { trigger: el, start: 'top bottom', end: 'top 25%', scrub: 0.6 },
-    });
-  return () => { tween.scrollTrigger?.kill(); tween.kill(); };
-}
-
 /** Move 6: a framed photo opens to full bleed across its scroll span. */
 export function grow(el: HTMLElement): Cleanup {
   const img = el.querySelector('img');
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: el, start: 'top 90%', end: 'center 55%', scrub: 0.5 },
+    scrollTrigger: { trigger: el, start: 'top bottom', end: 'center 55%', scrub: SCRUB },
     defaults: { ease: 'none' },
   });
   tl.fromTo(el, { clipPath: 'inset(8% 8% 8% 8%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
@@ -109,7 +106,7 @@ export function steps(el: HTMLElement): Cleanup {
   if (rule) {
     tweens.push(gsap.fromTo(rule, { scaleX: 0 }, {
       scaleX: 1, ease: 'none', transformOrigin: '0% 50%',
-      scrollTrigger: { trigger: el, start: 'top 70%', end: 'bottom 60%', scrub: 0.4 },
+      scrollTrigger: { trigger: el, start: 'top 70%', end: 'bottom 60%', scrub: SCRUB },
     }));
   }
   items.forEach((item) => {
@@ -203,7 +200,7 @@ export function mosaic(el: HTMLElement): Cleanup {
     tweens.push(gsap.fromTo(img, { y: () => -tile.offsetHeight * depth / 100 }, {
       y: () => tile.offsetHeight * depth / 100,
       ease: 'none',
-      scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: 0.6, invalidateOnRefresh: true },
+      scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: SCRUB, invalidateOnRefresh: true },
     }));
   });
 
