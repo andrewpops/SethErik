@@ -5,22 +5,30 @@ import { gsap, SCRUB } from './gsap';
 type Cleanup = () => void;
 
 /**
- * Move 10: the credits sheet. Each group's 2px rule runs left to right, then its tiles rise in turn. Follows
- * the scroll. The tiles move as a whole (the list item), so the logo's own hover transition is left alone.
+ * Move 10: the credits sheet. When the sheet comes into view, each group's 2px rule runs left to right, then
+ * the credits land in a random order: the tile (the list item) rises and its logo settles from a slight scale.
+ * It plays rather than scrubs, so the shuffle reads as a burst; it resets once the sheet is scrolled back below
+ * the fold, so it plays again on the way back down. The logo's own hover transition (on .ww-logo) is untouched.
  */
 export function worked(el: HTMLElement): Cleanup {
   const labels = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.ww-label'));
   const tiles = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.ww-group li'));
+  const marks = tiles.map((li) => li.querySelector<HTMLElement>('.ww-logo > *') ?? li);
+  const order = gsap.utils.shuffle(tiles.map((_, i) => i));
   const tl = gsap.timeline({
-    defaults: { ease: 'none' },
-    scrollTrigger: { trigger: el, start: 'clamp(top 92%)', end: 'clamp(top 38%)', scrub: SCRUB },
+    paused: true,
+    scrollTrigger: { trigger: el, start: 'top 72%', toggleActions: 'play none none reset' },
   });
-  tl.fromTo(labels, { '--draw': 0 }, { '--draw': 1, duration: 0.5, ease: 'power1.inOut', stagger: 0.12 }, 0)
-    .fromTo(tiles, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out', stagger: { amount: 0.6 } }, 0.15);
+  tl.fromTo(labels, { '--draw': 0 }, { '--draw': 1, duration: 0.6, ease: 'power2.inOut', stagger: 0.08 }, 0);
+  order.forEach((i, n) => {
+    const at = 0.2 + n * 0.055;
+    tl.fromTo(tiles[i], { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out' }, at)
+      .fromTo(marks[i], { scale: 0.82 }, { scale: 1, duration: 0.6, ease: 'back.out(1.6)' }, at + 0.05);
+  });
   return () => {
     tl.scrollTrigger?.kill();
     tl.kill();
-    gsap.set([...labels, ...tiles], { clearProps: 'all' });
+    gsap.set([...labels, ...tiles, ...marks], { clearProps: 'all' });
   };
 }
 
