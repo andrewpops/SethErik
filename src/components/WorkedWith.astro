@@ -1,0 +1,37 @@
+---
+// Home, "Worked with": every credit once on one sheet, grouped by kind (data: workedGroups in src/data/site.ts).
+// A credit is the client's logo in one ink over the project name. Until a logo file is set on the credit, the
+// client's name stands in, set in type. Logos appear here and nowhere else (BRAND.md Decision Log, 2026-12-08).
+import Arrow from './Arrow.astro';
+import { workedGroups, inquire } from '../data/site';
+// The one-ink marks, inlined so they take the tile's ink (currentColor) and swap with it on hover.
+const marks = import.meta.glob<string>('../assets/clients/*.svg', { query: '?raw', import: 'default', eager: true });
+const mark = (slug: string) => marks[`../assets/clients/${slug}.svg`];
+const count = (n: number) => String(n).padStart(2, '0');
+---
+<section class="section wrap" aria-labelledby="worked-title">
+  <div class="ww" data-motion="worked">
+    <div class="ww-head">
+      <h2 id="worked-title" class="h2" data-motion="lines">Stages, screens and campaigns I’ve worked on.</h2>
+      <p class="lead">The talk is the booking. This is the range behind it.</p>
+    </div>
+    {workedGroups.map((g) => (
+      <div class="ww-group" style={`--span: ${g.span}`}>
+        <h3 class="ww-label">{g.label} <span aria-hidden="true">{count(g.credits.length)}</span></h3>
+        <ul>
+          {g.credits.map((c) => (
+            <li>
+              <span class="ww-logo">
+                {c.logo
+                  ? <span class="ww-marks" role="img" aria-label={c.client}>{c.logo.map((slug) => <span class={`ww-mark ww-mark-${slug}`} set:html={mark(slug)} />)}</span>
+                  : c.short ? <abbr title={c.client}>{c.short}</abbr> : c.client}
+              </span>
+              <span class="ww-name">{c.project}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+    <a class="btn ww-cta" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
+  </div>
+</section>

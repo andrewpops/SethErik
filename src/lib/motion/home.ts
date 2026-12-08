@@ -4,19 +4,23 @@ import { gsap, SCRUB } from './gsap';
 
 type Cleanup = () => void;
 
-/** Move 10: the credits' 2px rule runs left to right, then the names rise out of their rows. Follows the scroll. */
-export function appeared(el: HTMLElement): Cleanup {
-  const names = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('li > span'));
+/**
+ * Move 10: the credits sheet. Each group's 2px rule runs left to right, then its tiles rise in turn. Follows
+ * the scroll. The tiles move as a whole (the list item), so the logo's own hover transition is left alone.
+ */
+export function worked(el: HTMLElement): Cleanup {
+  const labels = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.ww-label'));
+  const tiles = gsap.utils.toArray<HTMLElement>(el.querySelectorAll('.ww-group li'));
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
-    scrollTrigger: { trigger: el, start: 'clamp(top 96%)', end: 'clamp(top 62%)', scrub: SCRUB },
+    scrollTrigger: { trigger: el, start: 'clamp(top 92%)', end: 'clamp(top 38%)', scrub: SCRUB },
   });
-  tl.fromTo(el, { '--draw': 0 }, { '--draw': 1, duration: 0.6, ease: 'power1.inOut' }, 0)
-    .fromTo(names, { yPercent: 120 }, { yPercent: 0, duration: 0.4, ease: 'power2.out', stagger: { amount: 0.4 } }, 0.2);
+  tl.fromTo(labels, { '--draw': 0 }, { '--draw': 1, duration: 0.5, ease: 'power1.inOut', stagger: 0.12 }, 0)
+    .fromTo(tiles, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: 'power2.out', stagger: { amount: 0.6 } }, 0.15);
   return () => {
     tl.scrollTrigger?.kill();
     tl.kill();
-    gsap.set([el, ...names], { clearProps: 'all' });
+    gsap.set([...labels, ...tiles], { clearProps: 'all' });
   };
 }
 

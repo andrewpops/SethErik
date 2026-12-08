@@ -58,11 +58,44 @@ export const talks = [
   },
 ];
 
-// Home, under the Guide: the credits that are not talks, labelled by kind. The two speaking stages are a sentence
-// in the Guide itself [C-116] [C-112]. "Shoots and campaigns" asserts no role (modeling or animal work).
-export const appearedGroups = [
-  { label: 'On screen', names: ['CP24 Breakfast', 'CTV’s The Good Stuff with Mary Berg'] }, // [C-034] [C-035]
-  { label: 'Shoots and campaigns', names: ['Italian Vogue', 'Roots', 'Via Rail Canada', 'Indigo'] }, // [C-059] [C-026] [C-050] [C-051]
+// Home, "Worked with" (WorkedWith.astro): every credit once, grouped by kind so a shoot never reads as a talk.
+// Each is the client (its logo, or its name set in type until its file is in src/assets/clients/) over the
+// project name as his own site lists it. No role is stated. `span` is the group's width on the 8-column sheet.
+// Logos on the home page only, by designer decision 2026-12-08 (BRAND.md Decision Log).
+// `short` is the stand-in shown in the tile while there is no logo file, where the full name is too long for it.
+// `logo` names one or two one-ink SVGs in src/assets/clients/ (flattened from each brand's published logo, 2026-12-08).
+export interface WorkedCredit { client: string; project: string; logo?: string[]; short?: string }
+export interface WorkedGroup { id: string; label: string; span: number; credits: WorkedCredit[] }
+
+export const workedGroups: WorkedGroup[] = [
+  { id: 'stage', label: 'On stage', span: 2, credits: [
+    { client: 'Ontario Association of Children’s Aid Societies', short: 'OACAS', project: 'YouthCan Conference' }, // [C-116]
+    { client: 'Toronto Public Library', project: 'Exotic pets and conservation' }, // [C-112]
+  ] },
+  { id: 'screen', label: 'On screen', span: 2, credits: [
+    { client: 'CP24 Breakfast', logo: ['cp24'], project: 'The solar eclipse and animals' }, // [C-034]
+    { client: 'CTV', logo: ['ctv'], project: 'The Good Stuff with Mary Berg' }, // [C-035]
+  ] },
+  { id: 'campaigns', label: 'Campaigns', span: 8, credits: [
+    { client: 'Roots', logo: ['roots'], project: 'Shop with Seth' }, // [C-026]
+    { client: 'Via Rail Canada', logo: ['via'], project: 'Love the Way' }, // [C-050]
+    { client: 'Indigo', logo: ['indigo'], project: 'Jingle All Your Way' }, // [C-051]
+    { client: 'McDonald’s Canada', logo: ['mcdonalds'], project: 'McHappy Day Drop' }, // [C-049]
+    { client: 'Saintly Wine', project: 'Saintly Collective' }, // [C-048]
+    { client: 'PetSmart', logo: ['petsmart'], project: 'Anything for Pets' }, // [C-053]
+    { client: 'Bell Canada / LG', logo: ['bell', 'lg'], project: 'The LG Velvet 5G Commercial' }, // [C-055]
+    { client: 'Telus Mobile', logo: ['telus'], project: 'Basilisk Photo Shoot' }, // [C-061]
+  ] },
+  { id: 'film', label: 'Film and music', span: 3, credits: [
+    { client: 'Columbia Pictures', logo: ['columbia'], project: 'The Craft (2020)' }, // [C-052]
+    { client: 'Orion Pictures', logo: ['orion'], project: 'The Prodigy (2019)' }, // [C-054]
+    { client: 'Universal Music Canada', logo: ['umg'], project: 'Johnny Orlando ‘All These Parties’' }, // [C-063]
+  ] },
+  { id: 'editorial', label: 'Editorial and runway', span: 3, credits: [
+    { client: 'Italian Vogue', logo: ['vogue'], project: 'Frieda' }, // [C-059]
+    { client: 'Globe Style', project: '‘Flight of Fancy’ Shoot' }, // [C-058]
+    { client: 'Toronto Fashion Week', project: 'Korhani' }, // [C-062]
+  ] },
 ];
 
 export interface Credit { project: string; client: string; year?: string }

@@ -9,7 +9,8 @@ import Plan from '../components/Plan.astro';
 import Pic from '../components/Pic.astro';
 import Wall from '../components/Wall.astro';
 import TalkProgramme from '../components/TalkProgramme.astro';
-import { appearedGroups, inquire } from '../data/site';
+import WorkedWith from '../components/WorkedWith.astro';
+import { inquire } from '../data/site';
 
 // The three doors, after the story and its proof. Lines are approved lines from each page's brief (docs/WEBSITE.md); Speaking takes its page's heading line so it does not repeat the Talks heading below.
 const doors = [
@@ -94,18 +95,6 @@ const plan = [
           alt="Seth Erik in a green ribbed sweater, smiling broadly at the camera" />
       </div>
     </div>
-    <!-- The other six credits, each once, labelled by kind so a shoot never reads as a talk (text only; never logos)
-         [C-034] [C-035] [C-059] [C-026] [C-050] [C-051] -->
-    <div class="appeared" data-motion="appeared">
-      {appearedGroups.map((g) => (
-        <div class="appeared-group">
-          <h3 class="appeared-label">{g.label}</h3>
-          <ul>
-            {g.names.map((n) => <li><span>{n}</span></li>)}
-          </ul>
-        </div>
-      ))}
-    </div>
     </div>
   </section>
 
@@ -130,6 +119,9 @@ const plan = [
       </div>
     </div>
   </section>
+
+  <!-- Worked with [C-116] [C-112] [C-034] [C-035] [C-026] [C-048]–[C-055] [C-058] [C-059] [C-061]–[C-063]: every credit once, by kind, after the talks and the on-set story so it backs the story up without leading it (WorkedWith.astro) -->
+  <WorkedWith />
 
   <!-- The three doors, on the quiet tint (full bleed) [C-007] [C-009]: every way to book him, after the talks and the on-set story. Hands On Exotics is the fourth door, and it is not here [C-008] -->
   <section class="section tinted" aria-labelledby="doors-title">

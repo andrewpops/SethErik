@@ -270,15 +270,29 @@ a.row .row-title, a.row .row-body { display: block; }
 .plan-light [data-fill] { background: var(--text); }
 .plan-light .step-num { color: var(--text-2); }
 
-/* ---------- Where he has appeared (component 11): the credits that are not talks, in two labelled groups, ruled, on cream under his story ---------- */
-.appeared { position: relative; margin-top: var(--s-8); padding-top: 2px; }
-.appeared::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
-/* One ruled row per group: the label in the first column, its names in a line beside it */
-.appeared-group { display: grid; grid-template-columns: 1fr 3fr; column-gap: var(--gutter); row-gap: var(--s-3); align-items: baseline; padding-block: var(--s-5); border-bottom: 1px solid var(--rule); }
-.appeared-label { font: 700 calc(var(--fs-ui) * 0.9375)/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-2); }
-.appeared ul { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-7); }
-.appeared li { overflow: clip; font: 700 var(--fs-h3)/1.2 var(--display); letter-spacing: -0.005em; }
-.appeared li span { display: block; }
+/* ---------- Worked with (component 11, was the appeared list until 2026-12-08): every credit once on an 8-column sheet, grouped by kind. Each credit is the client's logo in one ink (or its name in type until the file is in) over the project name ---------- */
+.ww { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--s-6) var(--s-4); align-items: end; }
+.ww-head { grid-column: span 4; padding-right: var(--s-7); }
+.ww-head .lead { margin-top: var(--s-4); font-style: italic; color: var(--text-2); }
+.ww-group { grid-column: span var(--span); align-self: start; }
+.ww-label { position: relative; display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--s-3); margin-bottom: var(--s-3); font: 700 calc(var(--fs-ui) * 0.9375)/1.25 var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.ww-label::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule-strong); transform: scaleX(var(--draw, 1)); transform-origin: 0 50%; }
+.ww-label span { color: var(--text-2); }
+.ww-group ul { display: grid; grid-template-columns: repeat(var(--span), minmax(0, 1fr)); gap: var(--s-5) var(--s-4); }
+.ww-group li { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.ww-logo { display: grid; place-items: center; overflow: clip; height: clamp(88px, 7.2vw, 128px); padding: var(--s-3); background: var(--surface-sunk); color: var(--text); text-align: center; font: 800 var(--fs-ui)/1.1 var(--display); letter-spacing: -0.02em; transition: background-color 380ms var(--ease-out), color 380ms var(--ease-out); }
+.ww-logo abbr { text-decoration: none; }
+.ww-logo { --ww-ground: var(--surface-sunk); }
+.ww-marks { display: flex; align-items: center; justify-content: center; gap: 12%; width: 100%; height: 100%; }
+.ww-mark { flex: 0 1 calc(72% * var(--k, 1)); height: calc(54% * var(--k, 1)); min-width: 0; }
+.ww-mark svg { display: block; width: 100%; height: 100%; }
+/* Optical sizing: thin or wide marks are scaled up so every tile carries similar weight */
+.ww-mark-vogue, .ww-mark-umg { --k: 1.3; }
+.ww-mark-telus, .ww-mark-columbia, .ww-mark-petsmart { --k: 1.2; }
+.ww-mark-mcdonalds { --k: 0.9; }
+.ww-group li:hover .ww-logo { --ww-ground: var(--text); background: var(--text); color: var(--surface); }
+.ww-name { font: 700 calc(var(--fs-ui) * 0.9375)/1.25 var(--display); letter-spacing: -0.005em; text-wrap: balance; }
+.ww-cta { grid-column: span 2; align-self: end; justify-self: end; }
 
 /* ---------- Route line (component 8) ---------- */
 .route { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); padding: var(--s-5) 0; border-block: 1px solid var(--rule); }
@@ -577,9 +591,11 @@ a.row .row-title, a.row .row-body { display: block; }
   .door-text { padding-top: 0; }
   .door-text::before { display: none; }
   .guide-media { max-height: none; }
-  .appeared { margin-top: var(--s-7); }
-  .appeared-group { grid-template-columns: 1fr; }
-  .appeared ul { gap: var(--s-2) var(--s-5); }
+  .ww { grid-template-columns: minmax(0, 1fr); }
+  .ww-head, .ww-group, .ww-cta { grid-column: 1; padding-right: 0; }
+  .ww-group ul { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .ww-logo { height: 76px; padding: var(--s-2); }
+  .ww-cta { justify-self: start; }
   .wall-pattern { display: none; }
   .card-stage { position: relative; top: auto; height: auto; overflow: visible; display: grid; gap: var(--s-5); padding-block: var(--s-6) var(--s-8); }
   .card-photo { position: relative; clip-path: none; aspect-ratio: 4 / 5; margin-inline: var(--gutter); }
