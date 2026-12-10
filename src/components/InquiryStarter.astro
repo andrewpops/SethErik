@@ -1,39 +1,70 @@
 ---
-// The first four answers of a speaking inquiry, asked on /speaking. It sends nothing itself: a plain GET to
-// /inquire/ carries the answers in the address, and the inquiry form fills them in (inquire/index.astro), so
-// the reader carries on from where they stopped. Works without scripts. Field names match src/lib/inquiry.ts.
+// The first four answers of an inquiry, asked on the page itself (/speaking, /animals-on-set). It sends nothing
+// itself: a plain GET to /inquire/ carries the answers in the address, and the inquiry form fills them in
+// (inquire/index.astro), so the reader carries on from where they stopped. Works without scripts. Field names
+// match src/lib/inquiry.ts.
 import Arrow from './Arrow.astro';
 import { speakingAudiences } from '../data/site';
 import { talkOptions } from '../lib/inquiry';
 
+interface Props {
+  type?: 'speaking' | 'on-set';
+  title?: string;
+}
+const { type = 'speaking', title = 'Start your inquiry' } = Astro.props;
 const rooms = [...speakingAudiences, 'Something else'];
+const bookAs = ['Wrangler', 'Talent', 'Both'];
 ---
 <form class="starter draw-top" data-motion="ruled" action="/inquire/" method="get" aria-labelledby="starter-title">
-  <input type="hidden" name="type" value="speaking" />
-  <h3 id="starter-title" class="starter-title">Start your inquiry</h3>
-  <div class="starter-grid">
-    <div class="field">
-      <label for="s-organisation">Your event</label>
-      <input id="s-organisation" name="organisation" type="text" autocomplete="organization" placeholder="Name of the event" />
+  <input type="hidden" name="type" value={type} />
+  <h3 id="starter-title" class="starter-title">{title}</h3>
+  {type === 'speaking' ? (
+    <div class="starter-grid">
+      <div class="field">
+        <label for="s-organisation">Your event</label>
+        <input id="s-organisation" name="organisation" type="text" autocomplete="organization" placeholder="Name of the event" />
+      </div>
+      <div class="field">
+        <label for="s-date">Date</label>
+        <input id="s-date" name="date" type="text" placeholder="Month, day, year" />
+      </div>
+      <div class="field">
+        <label for="s-audience">Who’s in the room</label>
+        <select id="s-audience" name="audience">
+          <option value="">Choose one</option>
+          {rooms.map((r) => <option>{r}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="s-talk">Which talk</label>
+        <select id="s-talk" name="talk">
+          {talkOptions.map((t) => <option selected={t === 'Not sure yet'}>{t}</option>)}
+        </select>
+      </div>
     </div>
-    <div class="field">
-      <label for="s-date">Date</label>
-      <input id="s-date" name="date" type="text" placeholder="Month, day, year" />
+  ) : (
+    <div class="starter-grid">
+      <div class="field">
+        <label for="s-production">Production</label>
+        <input id="s-production" name="production" type="text" placeholder="Film, campaign or shoot name" />
+      </div>
+      <div class="field">
+        <label for="s-date">Shoot date</label>
+        <input id="s-date" name="date" type="text" placeholder="Month, day, year" />
+      </div>
+      <div class="field">
+        <label for="s-script">What the script calls for</label>
+        <input id="s-script" name="script_need" type="text" placeholder="A snake, a bird, not sure yet" />
+      </div>
+      <div class="field">
+        <label for="s-book-as">Book me as</label>
+        <select id="s-book-as" name="book_as">
+          <option value="">Not sure yet</option>
+          {bookAs.map((b) => <option>{b}</option>)}
+        </select>
+      </div>
     </div>
-    <div class="field">
-      <label for="s-audience">Who’s in the room</label>
-      <select id="s-audience" name="audience">
-        <option value="">Choose one</option>
-        {rooms.map((r) => <option>{r}</option>)}
-      </select>
-    </div>
-    <div class="field">
-      <label for="s-talk">Which talk</label>
-      <select id="s-talk" name="talk">
-        {talkOptions.map((t) => <option selected={t === 'Not sure yet'}>{t}</option>)}
-      </select>
-    </div>
-  </div>
+  )}
   <div class="starter-foot">
     <button class="btn btn-primary" type="submit">Continue my inquiry <Arrow /></button>
     <p class="caption">Next, your name and email. I review every inquiry and reply with a quote.</p>

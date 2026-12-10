@@ -18,8 +18,10 @@ interface Props {
   noindex?: boolean;
   /** A photo for link previews when the page is shared (a path under public/). */
   image?: string;
+  /** false hides the final CTA band but keeps cta's type on the header and footer buttons (a page with its own booking section). */
+  band?: boolean;
 }
-const { title, description, cta = 'speaking', noindex = false, image } = Astro.props;
+const { title, description, cta = 'speaking', noindex = false, image, band = true } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 const type: InquiryType = cta || 'speaking';
@@ -111,7 +113,7 @@ const ogImage = image && Astro.site ? new URL(image, Astro.site).href : undefine
     </main>
 
     <footer class="floor-band">
-      {cta !== false && (
+      {cta !== false && band && (
         <slot name="final">
           <section class="final wrap" aria-labelledby="final-title">
             <h2 id="final-title" class="h1" data-motion="lines">Tell me about your event.</h2>

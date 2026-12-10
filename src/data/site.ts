@@ -104,16 +104,17 @@ export const workedGroups: WorkedGroup[] = [
   ] },
 ];
 
-export interface Credit { project: string; client: string; year?: string }
+export interface Credit { project: string; client: string; year?: string; kind?: string }
 
 // [C-052] [C-054] [C-055] [C-053] [C-061] [C-063]. Role not stated until Seth confirms which was which.
+// kind is the ledger's own word for the job (Film, Commercial…), shown on /animals-on-set.
 export const setCredits: Credit[] = [
-  { project: 'The Craft', client: 'Columbia Pictures', year: '2020' },
-  { project: 'The Prodigy', client: 'Orion Pictures', year: '2019' },
-  { project: 'LG Velvet 5G', client: 'Bell Canada / LG' },
-  { project: 'Anything for Pets', client: 'PetSmart' },
-  { project: 'Basilisk', client: 'Telus Mobile' },
-  { project: 'All These Parties', client: 'Johnny Orlando, Universal Music Canada' },
+  { project: 'The Craft', client: 'Columbia Pictures', year: '2020', kind: 'Film' },
+  { project: 'The Prodigy', client: 'Orion Pictures', year: '2019', kind: 'Film' },
+  { project: 'LG Velvet 5G', client: 'Bell Canada / LG', kind: 'Commercial' },
+  { project: 'Anything for Pets', client: 'PetSmart', kind: 'Campaign' },
+  { project: 'Basilisk', client: 'Telus Mobile', kind: 'Shoot' },
+  { project: 'All These Parties', client: 'Johnny Orlando, Universal Music Canada', kind: 'Music video' },
 ];
 
 // [C-026] [C-050] [C-051] [C-049] [C-048] [C-059] [C-058] [C-062] [C-056] [C-060] [C-057]
@@ -159,3 +160,6 @@ export const screenCredits: Credit[] = [
 
 export const hoeRoute =
   'Looking for an animal visit at a party, school or corporate event, rather than a talk?'; // [C-008]
+// The same route, worded for a page whose alternative is a shoot, not a talk (/animals-on-set). [C-008]
+export const hoeRouteShoot =
+  'Need an animal visit for a party, school or corporate event instead?';

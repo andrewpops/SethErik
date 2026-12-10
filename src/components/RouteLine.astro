@@ -1,9 +1,13 @@
 ---
 // Hands On Exotics route [C-008]: Stage Floor on cream only, never green or orange (BRAND.md Art Direction).
+// text lets a page word the question for its own reader (a shoot, not a talk, on /animals-on-set).
 import Arrow from './Arrow.astro';
 import { handsOnExotics, hoeRoute } from '../data/site';
+
+interface Props { text?: string }
+const { text = hoeRoute } = Astro.props;
 ---
 <p class="route">
-  <span>{hoeRoute}</span>
+  <span>{text}</span>
   <a href={handsOnExotics} rel="noopener" data-astro-reload>That’s Hands On Exotics <Arrow /></a>
 </p>

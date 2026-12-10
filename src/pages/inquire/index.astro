@@ -223,10 +223,11 @@ import { talkOptions } from '../../lib/inquiry';
       }
       showType(values().type ?? 'speaking');
 
-      // Answers carried over from /speaking (its starter form and "Ask about this talk" links). Only text
-      // fields and select options that exist are filled; anything else in the address is ignored.
+      // Answers carried over from /speaking and /animals-on-set (their starter forms and "Ask about this talk"
+      // links). Only text fields, select options and radios that exist are filled; anything else in the
+      // address is ignored.
       const carried = new URLSearchParams(location.search);
-      for (const name of ['organisation', 'date', 'audience', 'talk']) {
+      for (const name of ['organisation', 'date', 'audience', 'talk', 'production', 'script_need', 'book_as']) {
         const value = carried.get(name)?.trim().slice(0, 200);
         const el = form.elements.namedItem(name);
         if (!value) continue;
@@ -234,6 +235,9 @@ import { talkOptions } from '../../lib/inquiry';
           if ([...el.options].some((o) => o.value === value)) el.value = value;
         } else if (el instanceof HTMLInputElement && el.type === 'text') {
           el.value = value;
+        } else if (el instanceof RadioNodeList) {
+          const radio = [...el].find((r): r is HTMLInputElement => r instanceof HTMLInputElement && r.value === value);
+          if (radio) radio.checked = true;
         }
       }
       form.addEventListener('change', (event) => {

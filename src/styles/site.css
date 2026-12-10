@@ -224,6 +224,10 @@ html.intro-on:not(.motion-ready) .intro svg { visibility: hidden; }
 /* The foot band: the turn, and beside it the page's one button out (cream on green, never orange). */
 .duo-foot { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-4) var(--s-6); margin-left: calc(-1 * var(--gutter)); padding: var(--s-5) clamp(var(--s-6), 4vw, var(--s-8)) var(--s-5) var(--gutter); background: var(--brand-bottle-glass-600); }
 .duo-foot :focus-visible { outline-color: var(--brand-python-cream); }
+/* Stacked foot (/animals-on-set): the turn, then a client's words under it, all cream on Bottle Glass 600. */
+.duo-foot.stack { grid-template-columns: 1fr; align-items: start; }
+.duo-foot .testimonial { border-left: 0; padding-left: 0; }
+.duo-foot .testimonial figcaption, .duo-foot .testimonial figcaption strong { color: var(--brand-python-cream); }
 /* The quote pattern: the open quote upright on a half-drop grid, Stage Floor at 16% on the green, small and faint
    across the panel (the portrait covers its left part), a texture behind his line, never a second voice. The tile is
    the static rest state; pattern() in home.ts swaps it for the same marks drawn one by one so each can answer the pointer. */

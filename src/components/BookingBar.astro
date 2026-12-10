@@ -12,12 +12,21 @@ interface Props {
   /** The second, quieter link (e.g. the committee kit). */
   secondary?: { href: string; label: string };
   label?: string;
+  /** The bar's question and the quieter line after it. */
+  question?: string;
+  note?: string;
 }
-const { href, secondary, label = 'Bring me to your stage' } = Astro.props;
+const {
+  href,
+  secondary,
+  label = 'Bring me to your stage',
+  question = 'Booking a speaker?',
+  note = 'Toronto, available across Canada and internationally.',
+} = Astro.props;
 ---
 <aside class="booking-bar" data-booking-bar aria-label="Book Seth" hidden>
   <div class="booking-bar-in wrap">
-    <p class="booking-bar-text"><strong>Booking a speaker?</strong> <span>Toronto, available across Canada and internationally.</span></p>
+    <p class="booking-bar-text"><strong>{question}</strong> <span>{note}</span></p>
     {secondary && <a class="tertiary booking-bar-link" href={secondary.href}>{secondary.label}</a>}
     <a class="btn btn-on-dark" href={href}>{label} <Arrow /></a>
   </div>

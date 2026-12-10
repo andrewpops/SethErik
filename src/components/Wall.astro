@@ -3,11 +3,12 @@
 // 5 / 7 split. The portrait keeps its own 4:5 shape in the left column and sets the panel's height, so the
 // green never runs empty and his face is never cropped by a wide screen. Seth's line, opened by the one orange
 // quote, sits beside it; the turn sits in a deeper green band along the foot of the same column, so the claim
-// and its answer read as one piece. The same on every page that uses it; a page may add one link after the
-// turn through the default slot. Once per page (move 5).
+// and its answer read as one piece. A page may add one link (or, with stack, one quote) after the turn through
+// the default slot, and may swap the portrait for one of its own photos (/animals-on-set). Once per page (move 5).
 // Styles: .duo and .wall-pattern in site.css. Motion: wall (wall.ts), pattern (home.ts).
 import OpenQuote from './OpenQuote.astro';
 
+interface Photo { src: string; srcset: string; w: number; h: number; alt: string; pos?: string }
 interface Props {
   /** id for the heading, used by aria-labelledby. */
   titleId: string;
@@ -15,28 +16,41 @@ interface Props {
   anchor?: string;
   line?: string;
   turn?: string;
+  /** A page's own photo in place of the laughing portrait. */
+  photo?: Photo;
+  /** Set the foot as one column, so the slot can hold a quote under the turn. */
+  stack?: boolean;
 }
+const portrait: Photo = {
+  src: '/media/seth-laughing-portrait-1280.webp',
+  srcset: '/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w',
+  w: 1280,
+  h: 1629,
+  alt: 'Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white',
+};
 const {
   titleId,
   anchor,
   line = 'Most of my talks have no animals at all.',
   turn = 'When your event asks, they come trained through positive reinforcement, and I’m right beside them.',
+  photo = portrait,
+  stack = false,
 } = Astro.props;
 ---
 <section class="duo wrap" id={anchor} aria-labelledby={titleId}>
   <div class="duo-panel" data-motion="wall">
     <div class="wall-pattern" data-motion="pattern" aria-hidden="true"></div>
     <figure class="duo-photo">
-      <img src="/media/seth-laughing-portrait-1280.webp" srcset="/media/seth-laughing-portrait-720.webp 720w, /media/seth-laughing-portrait-1280.webp 1280w"
-        sizes="(max-width: 899px) 92vw, min(36vw, 740px)" width="1280" height="1629" loading="lazy" decoding="async"
-        alt="Seth Erik laughing in profile, in a leather jacket over a striped shirt, in black and white" />
+      <img src={photo.src} srcset={photo.srcset}
+        sizes="(max-width: 899px) 92vw, min(36vw, 740px)" width={photo.w} height={photo.h} loading="lazy" decoding="async"
+        alt={photo.alt} style={photo.pos ? `object-position:${photo.pos}` : undefined} />
     </figure>
     <div class="duo-side">
       <div class="duo-wall">
         <OpenQuote class="wall-quote" />
         <h2 id={titleId} class="wall-line">{line}</h2>
       </div>
-      <div class="duo-foot">
+      <div class:list={['duo-foot', { stack }]}>
         <p class="duo-turn">{turn}</p>
         <slot />
       </div>

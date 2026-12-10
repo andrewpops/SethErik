@@ -1,103 +1,270 @@
 ---
-// /animals-on-set. Copy: docs/WEBSITE.md § /animals-on-set.
+// /animals-on-set, option 1 "The Call Sheet" (approved 2026-12-10 from the canvas mockups). A producer or
+// creative lead whose concept needs an animal sends an on-set inquiry. StoryBrand order: their want (hero and
+// the call-sheet facts), the stakes, proof (credits and a director who rebooks), the three ways to book with a
+// photo each, the worry about nervous talent answered (wall and Tynomi), care and range, then the win, the plan
+// and a starter form. Copy: docs/WEBSITE.md § /animals-on-set; claims: approved ledger rows in the comments.
 import Site from '../layouts/Site.astro';
 import Arrow from '../components/Arrow.astro';
 import Pic from '../components/Pic.astro';
+import Wall from '../components/Wall.astro';
 import Testimonial from '../components/Testimonial.astro';
 import RouteLine from '../components/RouteLine.astro';
-import CreditList from '../components/CreditList.astro';
-import Plan from '../components/Plan.astro';
-import { setCredits, inquire } from '../data/site';
+import InquiryStarter from '../components/InquiryStarter.astro';
+import BookingBar from '../components/BookingBar.astro';
+import { setCredits, hoeRouteShoot } from '../data/site';
 
-const plan = [
-  'Send the concept, the species and the shoot date.',
-  'Get a quote for your shoot.',
-  'I bring the animal and the calm.',
-];
+const python = {
+  src: '/media/site/283-1000.webp',
+  srcset: '/media/site/283-600.webp 600w, /media/site/283-1000.webp 1000w',
+  w: 1000,
+  h: 1000,
+  pos: '50% 40%',
+  alt: 'Seth smiling in a blue polo, supporting a pale python across his shoulders and hands',
+};
 ---
 <Site
   title="Animals on set"
   description="For film, TV and fashion sets that call for an animal: book Seth Erik as the wrangler, the talent or both. Trained through positive reinforcement."
   cta="on-set"
+  band={false}
+  image="/media/site/105-wide-1200.webp"
 >
-  <!-- Hero [C-015] [C-009] -->
-  <section class="page-hero wrap" aria-labelledby="page-title">
-    <div class="page-hero-text">
-      <p class="kicker">Animals on set</p>
-      <h1 id="page-title" class="h1" data-motion="lines" style="font-size: clamp(2.25rem, 1.5rem + 3vw, 4.25rem)">The script calls for an animal. Book the person who brings it, and can be in the shot.</h1>
-      <p class="lead">For the past decade I’ve brought animals safely onto film, TV and fashion sets, as the wrangler, the talent or both.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={inquire('on-set')}>Start an inquiry <Arrow /></a>
+  <!-- 1 Hero: the producer's want, the offer, one ask [C-015] [C-009]; the call sheet [C-039] [C-016] [C-003] [C-004] [C-010] -->
+  <section class="os-hero wrap" aria-labelledby="page-title">
+    <div class="os-hero-grid">
+      <div class="os-hero-text">
+        <p class="kicker">Animals on set</p>
+        <h1 id="page-title" class="os-hero-title" data-motion="lines">The script calls for an animal. I bring it, and I can be in the shot.</h1>
+        <p class="lead">For the past decade I’ve brought animals safely onto film, TV and fashion sets, as the wrangler, the talent or both.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book" data-booking-start>Start an on-set inquiry <Arrow /></a>
+          <a class="tertiary" href="#credits">See the credits</a>
+        </div>
+      </div>
+      <div class="os-hero-media" data-motion="drift">
+        <Pic id="105" widths={[800, 1600]} w={1600} h={2200} eager pos="45% 55%" sizes="(max-width: 899px) 92vw, 40vw"
+          alt="Seth seated on a studio stool, a wallaby standing at his feet" />
       </div>
     </div>
-    <div class="page-hero-media tall">
-      <Pic id="105" widths={[800, 1600]} w={1600} h={2200} eager pos="45% 55%"
-        alt="Seth seated on a studio stool, a wallaby standing at his feet" />
+    <dl class="os-sheet" data-motion="ruled" aria-label="At a glance">
+      <div class="draw-top"><dt>Book me as</dt><dd>Wrangler, talent or both</dd></div>
+      <div class="draw-top"><dt>Animals</dt><dd>Over 200 at home</dd></div>
+      <div class="draw-top"><dt>Training</dt><dd>Positive reinforcement</dd></div>
+      <div class="draw-top"><dt>Based in</dt><dd>Toronto, across Canada</dd></div>
+      <div class="draw-top"><dt>Rates</dt><dd>A quote for every shoot</dd></div>
+    </dl>
+  </section>
+
+  <!-- 2 Stakes: what a stressed animal costs, then the turn (new copy, approved 2026-12-10) -->
+  <section class="section wrap" aria-label="Why it matters">
+    <div class="os-stakes">
+      <p class="os-stakes-line" data-motion="words">An animal that won’t settle costs you the take, the talent’s nerve and the light.</p>
+      <p class="os-stakes-line os-stakes-turn draw-top" data-motion="ruled" data-ruled="self">This time, the animal is the easy part.</p>
     </div>
   </section>
 
-  <!-- Three ways to book [C-009] [C-015] -->
-  <section class="section flush wrap" aria-labelledby="ways-title">
-    <div class="section-head">
+  <!-- 3 Proof on the floor band: the credits (project only, role not stated) [C-052]–[C-063] and a director who rebooks [C-065] -->
+  <section id="credits" class="floor-band os-proof" aria-labelledby="credits-title">
+    <div class="wrap os-proof-grid">
+      <div>
+        <p class="kicker">On set</p>
+        <h2 id="credits-title" class="h2" data-motion="lines">Film, TV and campaign sets I’ve worked.</h2>
+        <ul class="plain-list os-credits draw-top" data-motion="ruled" aria-label="Film, TV and campaign credits">
+          {setCredits.map((c) => (
+            <li class="draw-bottom">
+              <span><strong>{c.project}{c.year && ` (${c.year})`}</strong><span>{c.client}</span></span>
+              <span class="os-kind">{c.kind}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="os-proof-quote">
+        <Testimonial name="Matt Barnes" role="Director, Photographer" quoteMotion="lines">We hire him and his animals regularly for commercial, editorial, and entertainment photo and video shoots. … Seth’s energy and positivity on set makes him one of the most captivating beings in the room… perhaps second only to the animals!</Testimonial>
+        <a class="btn btn-on-dark" href="#book">Start an on-set inquiry <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Three ways to book, a photo each [C-009] [C-015] -->
+  <section class="section wrap" aria-labelledby="ways-title">
+    <div class="os-ways-head">
       <h2 id="ways-title" class="h2" data-motion="lines">Three ways to book.</h2>
+      <p class="caption">One inquiry, whichever your shoot needs.</p>
     </div>
-    <div class="cols three">
-      <div class="col"><h3 class="h3">As the wrangler</h3><p>I bring the animal and work with it on your set.</p></div>
-      <div class="col"><h3 class="h3">As the talent</h3><p>I’m the one in the shot, with the animal.</p></div>
-      <div class="col"><h3 class="h3">As both</h3><p>One inquiry covers the person on camera and the person beside the animal.</p></div>
+
+    <article class="os-way draw-top" aria-labelledby="way-wrangler">
+      <div class="os-way-copy">
+        <h3 id="way-wrangler" class="os-way-title">As the wrangler</h3>
+        <p>I bring the animal and work with it on your set, beside the camera, so your crew can keep shooting.</p>
+        <p class="os-fit"><strong>Good for</strong> film, TV, music videos, commercials</p>
+      </div>
+      <div class="os-way-media wide" data-motion="grow">
+        <Pic id="247" widths={[800, 1200]} w={1200} h={1600} pos="50% 18%" sizes="(max-width: 899px) 92vw, 55vw"
+          alt="Behind the scenes: Seth on a small set, a bird perched above him as a camera operator frames the shot" />
+      </div>
+    </article>
+
+    <article class="os-way flip draw-top" aria-labelledby="way-talent">
+      <div class="os-way-copy">
+        <h3 id="way-talent" class="os-way-title">As the talent</h3>
+        <p>I’m the one in the shot, with the animal. Styled for your concept, with the animal in my hands.</p>
+        <p class="os-fit"><strong>Good for</strong> fashion, editorial, campaigns</p>
+      </div>
+      <div class="os-way-pair" data-motion="grow">
+        <Pic id="040" widths={[600, 900]} w={900} h={1600} pos="50% 30%" sizes="(max-width: 899px) 46vw, 27vw"
+          alt="Seth with a milk snake looped across his face" />
+        <Pic id="041" widths={[600, 900]} w={900} h={1600} pos="50% 30%" sizes="(max-width: 899px) 46vw, 27vw"
+          alt="Seth holding a monitor lizard against his cheek" />
+      </div>
+    </article>
+
+    <article class="os-way draw-top" aria-labelledby="way-both">
+      <div class="os-way-copy">
+        <h3 id="way-both" class="os-way-title">As both</h3>
+        <p>One inquiry covers the person on camera and the person beside the animal.</p>
+        <p class="os-fit"><strong>Good for</strong> shoots where the animal is the story</p>
+      </div>
+      <div class="os-way-media wide" data-motion="grow">
+        <Pic id="239" widths={[800, 1600]} w={1600} h={1200} pos="40% 60%" sizes="(max-width: 899px) 92vw, 55vw"
+          alt="Seth crouched in a field beside an eagle while a photographer shoots and a crew member watches" />
+      </div>
+    </article>
+  </section>
+
+  <!-- 5 The wall: nervous talent, answered by a client who was [C-067] (line new copy, approved 2026-12-10) -->
+  <Wall titleId="nervous-title" anchor="nervous-talent" photo={python} stack
+    line="Afraid of the animal? You won’t be the first."
+    turn="Tynomi Banks needed snakes and a bird for a video shoot. She’s afraid of both.">
+    <Testimonial name="Tynomi Banks" role="Television Personality, Drag Queen" small>I was terrified, but Seth was AMAZING and made me feel so comfortable. I am definitely calling again on the next project. 10/10</Testimonial>
+  </Wall>
+
+  <!-- 6 Care and range [C-016] [C-039] [C-068] [C-066] -->
+  <section class="section tinted" aria-labelledby="care-title">
+    <div class="wrap os-care">
+      <div>
+        <p class="kicker">Care on set</p>
+        <h2 id="care-title" class="h2" data-motion="lines">Trained through positive reinforcement. Cared for on the day.</h2>
+        <p class="os-care-body">My zoo is home to over 200 animals. I bring the one your script calls for, and I stay beside it from call time to wrap.</p>
+        <Testimonial role="Creative Director and Stylist, nearly 10 years of shoots" small class="draw-top os-care-quote" data-motion="ruled" data-ruled="self">The Animals are well trained and well taken care of, never had an issue. Always professional and on time.</Testimonial>
+      </div>
+      <div class="os-care-media">
+        <div class="os-care-big" data-motion="grow">
+          <Pic id="098" widths={[600, 1000]} w={1000} h={1003} sizes="(max-width: 899px) 92vw, 34vw"
+            alt="Seth laughing as a lynx nuzzles the top of his head" />
+        </div>
+        <div class="os-care-side">
+          <div class="os-care-small" data-motion="grow">
+            <Pic id="044" widths={[600, 900]} w={900} h={1600} pos="50% 35%" sizes="(max-width: 899px) 46vw, 22vw"
+              alt="Seth smiling with a spider perched on the bridge of his nose" />
+          </div>
+          <Testimonial name="Carson Kressley" role="Television Personality, Fashion Designer" small>Seth is a true animal lover! His easy way with both animals and people makes him the perfect person to entertain, inform and bring all the feels with his wonderful collection of animals ranging from fluffy bunnies to exotic cats!</Testimonial>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Care on set [C-016] [C-068] [C-122] -->
-  <section class="section flush wrap" aria-labelledby="care-title">
-    <div class="section-head">
-      <h2 id="care-title" class="h2" data-motion="lines">Care on set.</h2>
-      <p class="lead">My animals are trained through positive reinforcement, and they get the care they need on the day.</p>
+  <!-- 7 Book it: the win, the plan and a starter form [C-006] [C-010] (success line new copy, approved 2026-12-10) -->
+  <section id="book" class="section wrap os-book" aria-labelledby="book-title" data-booking-end>
+    <h2 id="book-title" class="os-book-title" data-motion="lines">Be the shoot where the animal was the easy part.</h2>
+    <div class="os-book-grid">
+      <div>
+        <p class="kicker">Three steps to your shoot</p>
+        <ol class="os-steps draw-top" data-motion="ruled">
+          <li class="draw-bottom"><span>1</span><p><strong>Send the concept, the species and the shoot date.</strong></p></li>
+          <li class="draw-bottom"><span>2</span><p><strong>Get a quote for your shoot.</strong> I review every inquiry myself.</p></li>
+          <li class="draw-bottom"><span>3</span><p><strong>I bring the animal and the calm.</strong></p></li>
+        </ol>
+        <p class="os-promise">The quote is agreed before the day.</p>
+      </div>
+      <InquiryStarter type="on-set" title="Tell me about your shoot." />
     </div>
-    <div class="tiles">
-      <figure class="feature-frame" data-motion="grow">
-        <Pic id="283" widths={[600, 1000]} w={1000} h={1000} sizes="(max-width: 899px) 50vw, 33vw"
-          alt="Seth smiling in a blue polo, supporting a pale python across his shoulders and hands" />
-      </figure>
-      <figure class="feature-frame" data-motion="grow">
-        <Pic id="098" widths={[600, 1000]} w={1000} h={1003} sizes="(max-width: 899px) 50vw, 33vw"
-          alt="Seth laughing as a lynx nuzzles the top of his head" />
-      </figure>
-      <figure class="feature-frame" data-motion="grow">
-        <Pic id="031" widths={[900]} w={900} h={1600} sizes="(max-width: 899px) 50vw, 33vw" pos="50% 30%"
-          alt="Seth backstage, laughing and holding a Patagonian cavy in his arms" />
-      </figure>
-    </div>
-    <div class="quotes two" style="margin-top: var(--s-8)">
-      <Testimonial role="Creative Director and Stylist" small>The Animals are well trained and well taken care of, never had an issue. Always professional and on time.</Testimonial>
-      <Testimonial name="Jenny Carrier" role="Google review" small>He is so calm and relaxed with the animals; it really makes the kids feel comfortable to ask questions and get involved.</Testimonial>
-    </div>
+    <div class="route-wrap"><RouteLine text={hoeRouteShoot} /></div>
   </section>
 
-  <!-- Credits (project only; role not stated) [C-052]–[C-063] -->
-  <section class="section flush wrap" aria-labelledby="credits-title">
-    <div class="section-head">
-      <h2 id="credits-title" class="h2" data-motion="lines">On film, TV and campaign sets.</h2>
-    </div>
-    <CreditList credits={setCredits} label="Film, TV and campaign credits" />
-  </section>
-
-  <!-- Proof [C-065] [C-066] -->
-  <section class="section flush wrap" aria-label="What clients say">
-    <Testimonial name="Matt Barnes" role="Director, Photographer">We hire him and his animals regularly for commercial, editorial, and entertainment photo and video shoots. … Seth’s energy and positivity on set makes him one of the most captivating beings in the room… perhaps second only to the animals!</Testimonial>
-    <div style="margin-top: var(--s-8)">
-      <Testimonial name="Carson Kressley" role="Television Personality, Fashion Designer" small>Seth is a true animal lover! His easy way with both animals and people makes him the perfect person to entertain, inform and bring all the feels with his wonderful collection of animals ranging from fluffy bunnies to exotic cats!</Testimonial>
-    </div>
-  </section>
-
-  <!-- Plan [C-010] -->
-  <section class="section flush wrap" aria-labelledby="plan-title">
-    <div class="section-head">
-      <h2 id="plan-title" class="h2" data-motion="lines">Three steps to your shoot.</h2>
-    </div>
-    <Plan steps={plan} light />
-    <div style="margin-top: var(--s-8)">
-      <RouteLine />
-    </div>
-  </section>
+  <BookingBar href="#book" label="Start an on-set inquiry" question="Shoot need an animal?" note="Wrangler, talent or both. A quote for every shoot." />
 </Site>
+
+<style>
+  /* Hero: headline, lead and ask beside the wallaby portrait, then the call sheet */
+  .os-hero { padding-top: var(--s-8); }
+  .os-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: end; }
+  .os-hero-text { padding-bottom: var(--s-2); }
+  .os-hero-title { font-size: max(clamp(2.75rem, 1.4rem + 4.6vw, 5.25rem), min(2rem + 3.2vw, 6.75rem)); line-height: 0.98; letter-spacing: -0.03em; }
+  .os-hero .lead { margin-top: var(--s-5); max-width: 28em; }
+  .os-hero .actions { margin-top: var(--s-6); }
+  .os-hero-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-sunk); }
+  .os-hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .os-sheet { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 var(--s-6); margin-top: var(--s-7); }
+  .os-sheet div { padding-top: calc(var(--s-4) + 2px); padding-bottom: var(--s-3); }
+  .os-sheet dt { font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
+  .os-sheet dd { margin: var(--s-1) 0 0; font: 700 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); }
+
+  /* Stakes */
+  .os-stakes { max-width: 1040px; }
+  .os-stakes-line { font: 400 var(--fs-quote)/1.22 var(--serif); font-size: max(clamp(2rem, 1.3rem + 2.4vw, 3.375rem), min(1.6rem + 1.8vw, 3.75rem)); text-wrap: balance; }
+  .os-stakes-turn { font-style: italic; margin-top: var(--s-6); padding-top: calc(var(--s-6) + 2px); }
+
+  /* Proof on the floor band */
+  .os-proof { padding-block: var(--section); scroll-margin-top: var(--header-h); }
+  .os-proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); align-items: start; }
+  .os-proof .kicker { color: var(--on-floor-2); }
+  .os-credits { margin-top: var(--s-7); --rule-c: var(--on-floor); }
+  .os-credits li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4); align-items: baseline; padding: var(--s-4) 0; --rule-foot-c: var(--hover-floor); }
+  .os-credits strong { display: block; font: 700 var(--fs-body)/1.3 var(--display); }
+  .os-credits li > span > span { display: block; font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--on-floor-2); }
+  .os-kind { font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--on-floor-2); white-space: nowrap; }
+  .os-proof-quote { display: grid; gap: var(--s-7); justify-items: start; padding-top: var(--s-2); }
+  .os-proof-quote :global(.testimonial) { border-left: 0; padding-left: 0; }
+  .os-proof-quote :global(.testimonial blockquote) { font-size: max(clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem), min(1.4rem + 1.2vw, 2.875rem)); line-height: 1.22; }
+  .os-proof-quote :global(.testimonial figcaption) { color: var(--on-floor-2); }
+  .os-proof-quote :global(.testimonial figcaption strong) { color: var(--on-floor); }
+
+  /* Three ways to book */
+  .os-ways-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-4) var(--s-7); margin-bottom: var(--s-7); }
+  .os-way { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-7) var(--gutter); align-items: center; padding-block: calc(var(--s-6) + 2px) var(--s-6); }
+  .os-way.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .os-way.flip .os-way-copy { order: 2; }
+  .os-way-title { font: italic 500 max(clamp(2rem, 1.5rem + 1.8vw, 3.25rem), min(1.6rem + 1.2vw, 3.5rem))/1.05 var(--serif); letter-spacing: 0; }
+  .os-way-copy > p:not(.os-fit) { margin-top: var(--s-4); font-size: var(--fs-lead); line-height: 1.45; max-width: 24em; }
+  .os-fit { margin-top: var(--s-4); font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
+  .os-fit strong { color: var(--text); }
+  .os-way-media { overflow: hidden; background: var(--surface-sunk); }
+  .os-way-media.wide { aspect-ratio: 16 / 10; }
+  .os-way-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .os-way-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+  .os-way-pair :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Care and range */
+  .os-care { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8) var(--gutter); align-items: start; }
+  .os-care-body { margin-top: var(--s-5); max-width: 26em; }
+  .os-care :global(.os-care-quote) { margin-top: var(--s-7); padding-top: calc(var(--s-5) + 2px); border-left: 0; padding-left: 0; }
+  .os-care-media { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-4); align-items: end; }
+  .os-care-big { aspect-ratio: 1; overflow: hidden; }
+  .os-care-big :global(img), .os-care-small :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .os-care-small { aspect-ratio: 3 / 4; overflow: hidden; }
+  .os-care-side :global(.testimonial) { margin-top: var(--s-5); border-left: 0; padding-left: 0; }
+  .os-care-side :global(.testimonial blockquote) { font-size: var(--fs-ui); line-height: 1.45; }
+
+  /* Book it */
+  .os-book { scroll-margin-top: var(--header-h); }
+  .os-book-title { font-size: max(clamp(2.5rem, 1.3rem + 4.4vw, 5rem), min(1.8rem + 3.2vw, 6.5rem)); line-height: 1; letter-spacing: -0.03em; max-width: 15em; }
+  .os-book-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8) var(--gutter); align-items: start; margin-top: var(--s-8); }
+  .os-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-5) 0; }
+  .os-steps span { font: 800 2rem/1 var(--display); }
+  .os-steps strong { font-family: var(--display); font-weight: 700; }
+  .os-promise { margin-top: var(--s-5); font: 700 var(--fs-ui)/1.4 var(--display); }
+
+  @media (max-width: 899px) {
+    .os-hero { padding-top: var(--s-7); }
+    .os-hero-grid, .os-proof-grid, .os-way, .os-way.flip, .os-care, .os-book-grid { grid-template-columns: 1fr; }
+    .os-hero-media { order: -1; }
+    .os-way.flip .os-way-copy { order: 0; }
+    .os-way-media, .os-way-pair { order: -1; }
+    .os-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-5); }
+    .os-book { padding-bottom: calc(var(--section) + 72px); }
+  }
+  @media (max-width: 599px) {
+    .os-care-media { grid-template-columns: 1fr 1fr; }
+  }
+</style>
