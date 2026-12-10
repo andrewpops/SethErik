@@ -8,7 +8,7 @@ import { talkOptions } from '../lib/inquiry';
 
 const rooms = [...speakingAudiences, 'Something else'];
 ---
-<form class="starter" action="/inquire/" method="get" aria-labelledby="starter-title">
+<form class="starter draw-top" data-motion="ruled" action="/inquire/" method="get" aria-labelledby="starter-title">
   <input type="hidden" name="type" value="speaking" />
   <h3 id="starter-title" class="starter-title">Start your inquiry</h3>
   <div class="starter-grid">
@@ -41,7 +41,7 @@ const rooms = [...speakingAudiences, 'Something else'];
 </form>
 
 <style>
-  .starter { border-top: 6px solid var(--rule-strong); padding-top: var(--s-5); }
+  .starter { --rule-w: 6px; padding-top: calc(var(--s-5) + 6px); }
   .starter-title { font: 800 var(--fs-talk)/1.15 var(--display); letter-spacing: -0.01em; margin-bottom: var(--s-5); }
   .starter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); }
   .starter-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }

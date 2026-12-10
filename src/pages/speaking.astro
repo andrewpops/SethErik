@@ -37,17 +37,17 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
           <a class="tertiary" href="#talks">See the talks</a>
         </div>
       </div>
-      <div class="sp-hero-media">
+      <div class="sp-hero-media" data-motion="drift">
         <Pic id="193" widths={[700, 1200]} w={1200} h={1600} eager pos="50% 22%" sizes="(max-width: 899px) 92vw, 32vw"
           alt="Seth Erik seated on a wooden stool in a navy suit, looking at the camera" />
       </div>
     </div>
     <!-- Where he's spoken and been seen, once on the page [C-116] [C-112] [C-034] [C-035] -->
-    <ul class="sp-credits" aria-label="Spoken and seen">
-      <li><strong>OACAS YouthCan Conference</strong><span>Speaker</span></li>
-      <li><strong>Toronto Public Library</strong><span>Exotic pets and conservation</span></li>
-      <li><strong>CP24 Breakfast</strong><span>On the solar eclipse and animals</span></li>
-      <li><strong>The Good Stuff with Mary Berg</strong><span>CTV, with animals</span></li>
+    <ul class="sp-credits" data-motion="ruled" aria-label="Spoken and seen">
+      <li class="draw-top"><strong>OACAS YouthCan Conference</strong><span>Speaker</span></li>
+      <li class="draw-top"><strong>Toronto Public Library</strong><span>Exotic pets and conservation</span></li>
+      <li class="draw-top"><strong>CP24 Breakfast</strong><span>On the solar eclipse and animals</span></li>
+      <li class="draw-top"><strong>The Good Stuff with Mary Berg</strong><span>CTV, with animals</span></li>
     </ul>
   </section>
 
@@ -55,13 +55,13 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   <section class="section tinted" aria-labelledby="fit-title">
     <div class="wrap sp-fit">
       <div>
-        <h2 id="fit-title" class="sp-problem">You need a speaker you can defend to your committee, and a room that leans in instead of checking phones.</h2>
+        <h2 id="fit-title" class="sp-problem" data-motion="words">You need a speaker you can defend to your committee, and a room that leans in instead of checking phones.</h2>
         <p class="sp-problem-sub">Different is the point. My talks are about bringing what makes you different into the room, told as my own life, never a lecture.</p>
       </div>
       <div>
         <p class="kicker">These talks suit</p>
-        <ul class="plain-list sp-fit-list">
-          {speakingAudiences.map((a) => <li>{a}</li>)}
+        <ul class="plain-list sp-fit-list draw-top" data-motion="ruled">
+          {speakingAudiences.map((a) => <li class="draw-bottom"><span>{a}</span></li>)}
         </ul>
       </div>
     </div>
@@ -77,7 +77,7 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
       <p class="caption">Every talk runs with or without animals. You choose.</p>
     </div>
 
-    <article class="sp-featured" id={featured.id} aria-labelledby={`${featured.id}-title`}>
+    <article class="sp-featured draw-top" data-motion="plate" id={featured.id} aria-labelledby={`${featured.id}-title`}>
       <span class="sp-plate wide" style={`--programme-paper:${paper(0)}`} aria-hidden="true">
         <svg viewBox="0 0 1448 1086" focusable="false"><use href={`/brand/talk-illustrations.svg#${featured.id}`} width="1448" height="1086" /></svg>
       </span>
@@ -92,7 +92,7 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
 
     <div class="sp-talk-grid">
       {rest.map((t, i) => (
-        <article class="sp-talk" id={t.id} aria-labelledby={`${t.id}-title`}>
+        <article class="sp-talk draw-top" data-motion="plate" id={t.id} aria-labelledby={`${t.id}-title`}>
           <span class="sp-plate" style={`--programme-paper:${paper(i + 1)}`} aria-hidden="true">
             <svg viewBox={talkPlateSquare[t.id] ?? '0 0 1448 1086'} focusable="false"><use href={`/brand/talk-illustrations.svg#${t.id}`} width="1448" height="1086" /></svg>
           </span>
@@ -111,13 +111,13 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   <!-- 4 Proof on the floor band [C-064] [C-120] -->
   <section class="floor-band sp-proof" aria-label="What people say">
     <div class="wrap sp-proof-grid">
-      <div class="sp-proof-media">
+      <div class="sp-proof-media" data-motion="grow">
         <Pic id="190" widths={[600, 1200]} w={1200} h={1499} pos="50% 18%" sizes="(max-width: 899px) 92vw, 30vw"
           alt="Seth Erik in a green ribbed sweater, smiling broadly at the camera" />
       </div>
       <div class="sp-quotes">
-        <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative">A great entertainer and story teller.</Testimonial>
-        <Testimonial name="Joel Gerson" role="Google review" small>Seth is a knowledgeable  and experienced presenter for kids and adults.</Testimonial>
+        <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative" quoteMotion="lines">A great entertainer and story teller.</Testimonial>
+        <Testimonial name="Joel Gerson" role="Google review" small class="draw-top" data-motion="ruled" data-ruled="self">Seth is a knowledgeable  and experienced presenter for kids and adults.</Testimonial>
       </div>
     </div>
   </section>
@@ -131,12 +131,14 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
       <div class="sp-screen-head">
         <div>
           <p class="kicker">When you ask</p>
-          <h2 id="screen-title" class="h2">Here’s what it looks like on CTV’s The Good Stuff with Mary Berg.</h2>
+          <h2 id="screen-title" class="h2" data-motion="lines">Here’s what it looks like on CTV’s The Good Stuff with Mary Berg.</h2>
         </div>
         <a class="tertiary" href={inquire('tv')}>Producer? Pitch a TV segment <Arrow /></a>
       </div>
-      <VideoEmbed id={speakingVideo.id} title={speakingVideo.title}
-        poster={{ id: '098', widths: [600, 1000], w: 1000, h: 1003, pos: '50% 32%' }} />
+      <div class="sp-video" data-motion="poster">
+        <VideoEmbed id={speakingVideo.id} title={speakingVideo.title}
+          poster={{ id: '098', widths: [600, 1000], w: 1000, h: 1003, pos: '50% 32%' }} />
+      </div>
     </div>
   </section>
 
@@ -146,26 +148,26 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
     <div class="sp-book-grid">
       <div>
         <p class="kicker">How it works</p>
-        <ol class="sp-steps">
-          <li><span>1</span><p><strong>Tell me about your event.</strong> Who’s in the room, how long the slot is, animals or just me.</p></li>
-          <li><span>2</span><p><strong>Get your quote.</strong> I review every inquiry myself and send a quote.</p></li>
-          <li><span>3</span><p><strong>I show up ready.</strong> Styled, on time and prepared, with the animals only if you asked.</p></li>
+        <ol class="sp-steps draw-top" data-motion="ruled">
+          <li class="draw-bottom"><span>1</span><p><strong>Tell me about your event.</strong> Who’s in the room, how long the slot is, animals or just me.</p></li>
+          <li class="draw-bottom"><span>2</span><p><strong>Get your quote.</strong> I review every inquiry myself and send a quote.</p></li>
+          <li class="draw-bottom"><span>3</span><p><strong>I show up ready.</strong> Styled, on time and prepared, with the animals only if you asked.</p></li>
         </ol>
         <p class="sp-promise">You book me directly. No animals unless you ask.</p>
       </div>
       <InquiryStarter />
     </div>
 
-    <div class="sp-kit" id="committee" aria-labelledby="kit-title">
+    <div class="sp-kit draw-top" data-motion="ruled" id="committee" aria-labelledby="kit-title">
       <div>
         <p class="kicker">For your committee</p>
         <h3 id="kit-title" class="sp-kit-title">Everything you need to forward.</h3>
       </div>
-      <dl class="sp-kit-facts">
-        <div><dt>Based in</dt><dd>Toronto</dd></div>
-        <div><dt>Available</dt><dd>Across Canada and internationally</dd></div>
-        <div><dt>Rates</dt><dd>A quote for every event</dd></div>
-        <div><dt>Animals</dt><dd>Only on request</dd></div>
+      <dl class="sp-kit-facts" data-motion="ruled">
+        <div class="draw-bottom"><dt>Based in</dt><dd>Toronto</dd></div>
+        <div class="draw-bottom"><dt>Available</dt><dd>Across Canada and internationally</dd></div>
+        <div class="draw-bottom"><dt>Rates</dt><dd>A quote for every event</dd></div>
+        <div class="draw-bottom"><dt>Animals</dt><dd>Only on request</dd></div>
       </dl>
       <div class="sp-kit-intro copy-box">
         <Pic id="191" widths={[600]} w={600} h={800} sizes="96px"
@@ -199,21 +201,25 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   .sp-hero-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-sunk); }
   .sp-hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
   .sp-credits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--s-6); margin-top: var(--s-7); }
-  .sp-credits li { display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 2px solid var(--rule-strong); font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
+  .sp-credits li { display: grid; gap: var(--s-1); padding-top: calc(var(--s-4) + 2px); font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
   .sp-credits strong { font-weight: 700; color: var(--text); }
 
   /* Problem + fit */
   .sp-fit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; }
   .sp-problem { font: italic 400 var(--fs-quote)/1.28 var(--serif); letter-spacing: 0; max-width: 22em; }
   .sp-problem-sub { margin-top: var(--s-5); max-width: var(--measure); color: var(--text-2); }
-  .sp-fit-list li { border-bottom-color: var(--brand-bottle-glass-200); }
+  .sp-fit-list { border-top: 0; }
+  .sp-fit-list li { border-bottom: 0; --rule-foot-c: var(--brand-bottle-glass-200); }
+  .sp-fit-list span { display: block; }
 
   /* Talks */
   .sp-talks-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-4) var(--s-7); margin-bottom: var(--s-7); }
   .sp-plate { display: block; overflow: hidden; background: var(--programme-paper); aspect-ratio: 1; }
   .sp-plate.wide { aspect-ratio: 4 / 3; }
-  .sp-plate svg { width: 100%; height: 100%; }
-  .sp-featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: center; padding-top: var(--s-6); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-plate svg { width: 100%; height: 100%; transition: scale 600ms var(--ease-out); }
+  /* Hover uses the scale property, apart from the transform the plate move writes, so the two never fight. */
+  .sp-featured:hover .sp-plate svg, .sp-talk:hover .sp-plate svg, .sp-featured:focus-within .sp-plate svg, .sp-talk:focus-within .sp-plate svg { scale: 1.03; }
+  .sp-featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: center; padding-top: calc(var(--s-6) + 2px); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
   .sp-talk-copy p { margin-top: var(--s-3); max-width: var(--measure); }
   .sp-talk-title { font: italic 500 var(--fs-talk)/1.18 var(--serif); letter-spacing: 0; margin-top: var(--s-2); }
   .sp-talk-title.big { font-size: max(clamp(2rem, 1.5rem + 1.8vw, 2.75rem), min(1.6rem + 1.2vw, 3.25rem)); line-height: 1.1; }
@@ -221,7 +227,7 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   .sp-fit-line strong { color: var(--text); }
   .sp-featured .btn { margin-top: var(--s-5); }
   .sp-talk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); margin-top: var(--s-8); }
-  .sp-talk { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); align-items: start; padding-top: var(--s-5); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-talk { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); align-items: start; padding-top: calc(var(--s-5) + 2px); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
   .sp-talk .sp-talk-copy p { font-size: calc(var(--fs-body) * 0.94); }
   .sp-talk .tertiary { margin-top: var(--s-2); }
 
@@ -233,7 +239,7 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   .sp-quotes { display: grid; gap: var(--s-8); }
   .sp-quotes :global(.testimonial) { border-left: 0; padding-left: 0; max-width: 26em; }
   .sp-quotes :global(.testimonial:not(.small) blockquote) { font-size: max(clamp(2.25rem, 1.4rem + 3vw, 4rem), min(1.8rem + 2vw, 4.75rem)); line-height: 1.12; }
-  .sp-quotes :global(.testimonial.small) { padding-top: var(--s-6); border-top: 1px solid var(--hover-floor); }
+  .sp-quotes :global(.testimonial.small) { padding-top: calc(var(--s-6) + 1px); --rule-w: 1px; --rule-c: var(--hover-floor); }
   .sp-quotes :global(.testimonial figcaption) { color: var(--on-floor-2); }
   .sp-quotes :global(.testimonial figcaption strong) { color: var(--on-floor); }
 
@@ -248,15 +254,14 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   .sp-book { scroll-margin-top: var(--header-h); }
   .sp-book-title { font-size: max(clamp(2.5rem, 1.3rem + 4.4vw, 5rem), min(1.8rem + 3.2vw, 6.5rem)); line-height: 1; letter-spacing: -0.03em; max-width: 16em; }
   .sp-book-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8) var(--gutter); align-items: start; margin-top: var(--s-8); }
-  .sp-steps { border-top: 2px solid var(--rule-strong); }
-  .sp-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+  .sp-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-5) 0; }
   .sp-steps span { font: 800 2rem/1 var(--display); }
   .sp-steps strong { font-family: var(--display); font-weight: 700; }
   .sp-promise { margin-top: var(--s-5); font: 700 var(--fs-ui)/1.4 var(--display); }
-  .sp-kit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; margin-top: var(--s-9); padding-top: var(--s-5); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-kit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; margin-top: var(--s-9); padding-top: calc(var(--s-5) + 2px); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
   .sp-kit-title { font: 800 var(--fs-talk)/1.15 var(--display); }
   .sp-kit-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
-  .sp-kit-facts div { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
+  .sp-kit-facts div { padding: var(--s-3) 0; }
   .sp-kit-facts dt { font: 400 calc(var(--fs-ui) * 0.875)/1.3 var(--display); color: var(--text-2); }
   .sp-kit-facts dd { margin: var(--s-1) 0 0; font: 700 var(--fs-ui)/1.3 var(--display); }
   /* The copy box, ruled not raised on this page (DESIGN.md Ruled-Not-Raised) */

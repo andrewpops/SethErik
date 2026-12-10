@@ -8,6 +8,7 @@ import { worked, doors, pattern } from './home';
 import { programme } from './programme';
 import { stakes } from './stakes';
 import { wall } from './wall';
+import { ruled, plate, drift, poster } from './speaking';
 import { storyTimeline } from './story-timeline';
 import { namecard } from './namecard';
 import './arrival';
@@ -30,6 +31,10 @@ const binders: Record<string, Binder> = {
   stakes,
   timeline: storyTimeline,
   namecard,
+  ruled,
+  plate,
+  drift,
+  poster,
 };
 
 let mm: gsap.MatchMedia | null = null;

@@ -1,9 +1,10 @@
 ---
 // Client words, word for word (BRAND.md Testimonials). Never the open quote: it opens Seth's words only.
-interface Props { name?: string; role: string; small?: boolean }
-const { name, role, small = false } = Astro.props;
+// Extra attributes (data-motion etc.) pass through to the figure; quoteMotion goes on the quote's own line.
+interface Props { name?: string; role: string; small?: boolean; class?: string; quoteMotion?: string; [attr: `data-${string}`]: string }
+const { name, role, small = false, class: className, quoteMotion, ...rest } = Astro.props;
 ---
-<figure class:list={['testimonial', { small }]}>
-  <blockquote><p>“<slot />”</p></blockquote>
+<figure class:list={['testimonial', { small }, className]} {...rest}>
+  <blockquote><p data-motion={quoteMotion}>“<slot />”</p></blockquote>
   <figcaption>{name && <strong>{name}</strong>}{name && ', '}{role}</figcaption>
 </figure>
