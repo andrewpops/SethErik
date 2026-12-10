@@ -1,15 +1,7 @@
 ---
 import Testimonial from './Testimonial.astro';
-import { talks } from '../data/site';
+import { talks, talkPlateSquare as squareCrop } from '../data/site';
 
-// Square framing for the small mobile plates: each drawing's bounds plus 7% margin a side.
-const squareCrop: Record<string, string> = {
-  'i-built-a-zoo': '272 101 891 891',
-  'finding-my-birth-mom': '299 118 880 880',
-  'black-and-queer': '274 112 880 880',
-  'good-pets-bad-pets': '66 -78 1305 1305',
-  'backyard-conservation': '251 110 858 858',
-};
 ---
 <!-- [C-114] [C-098] [C-099] [C-021] [C-113] [C-064] -->
 <section id="talks" class="programme wrap" data-motion="programme" aria-labelledby="talks-title">

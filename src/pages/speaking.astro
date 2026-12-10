@@ -1,136 +1,281 @@
 ---
-// /speaking. Copy: docs/WEBSITE.md § /speaking. One forwardable page for a programmer's committee.
+// /speaking, version E "The Stage Bill" (approved 2026-12-10 from the canvas mockups). One page that has to
+// close a programmer and hand their committee everything it needs. StoryBrand order: their want (hero), their
+// problem (tint band), the talks, proof, the animals answer (wall + video), the plan, then the ask with the kit.
+// Copy: BRAND.md Voice; claims: approved ledger rows in the comments.
 import Site from '../layouts/Site.astro';
-import OpenQuote from '../components/OpenQuote.astro';
 import Arrow from '../components/Arrow.astro';
 import Pic from '../components/Pic.astro';
 import Wall from '../components/Wall.astro';
 import Testimonial from '../components/Testimonial.astro';
 import RouteLine from '../components/RouteLine.astro';
-import CreditList from '../components/CreditList.astro';
-import { talks, screenCredits, inquire } from '../data/site';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import InquiryStarter from '../components/InquiryStarter.astro';
+import BookingBar from '../components/BookingBar.astro';
+import { talks, talkPlateSquare, speakingAudiences, speakingVideo, inquire } from '../data/site';
 
-const audiences = ['Youth conferences', 'Libraries', 'Community and culture events', 'Heritage months', 'Pride and workplace committees'];
+const askAbout = (title: string) => `${inquire('speaking')}&talk=${encodeURIComponent(title)}`;
+const [featured, ...rest] = talks;
+// Talk plates (public/brand/talk-illustrations.svg) alternate Stage Floor and Bottle Glass paper, as on home.
+const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--brand-bottle-glass)');
 ---
 <Site
   title="Speaking"
   description="Five talks from one true story: growing up different, building a zoo and finding my birth mom. With my own trained animals only if you ask."
-  cta="speaking"
+  cta={false}
+  image="/media/site/193-wide-1200.webp"
 >
-  <!-- Hero [C-098] [C-114] [C-096] -->
-  <section class="page-hero wrap" aria-labelledby="page-title">
-    <div class="page-hero-text">
-      <p class="kicker">Speaking</p>
-      <h1 id="page-title" class="h1" data-motion="lines">Five talks. One true story.</h1>
-      <p class="lead">I grew up different, built a zoo, and I tell it plainly, with my own trained animals only if you ask.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href={inquire('speaking')}>Start an inquiry <Arrow /></a>
-        <a class="tertiary" href="#on-screen">On screen <Arrow /></a>
+  <!-- 1 Hero: the programmer's want, Seth's one line, one ask [C-098] [C-114] [C-096] -->
+  <section class="sp-hero wrap" aria-labelledby="page-title">
+    <div class="sp-hero-grid">
+      <div class="sp-hero-text">
+        <p class="kicker">Speaking</p>
+        <h1 id="page-title" class="sp-hero-title" data-motion="lines">Give your room a guest it’s still talking about on the way out.</h1>
+        <p class="lead">I grew up different, built a zoo, and I tell it plainly. Five talks, with my own trained animals only if you ask.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#book" data-booking-start>Bring me to your stage <Arrow /></a>
+          <a class="tertiary" href="#talks">See the talks</a>
+        </div>
+      </div>
+      <div class="sp-hero-media">
+        <Pic id="193" widths={[700, 1200]} w={1200} h={1600} eager pos="50% 22%" sizes="(max-width: 899px) 92vw, 32vw"
+          alt="Seth Erik seated on a wooden stool in a navy suit, looking at the camera" />
       </div>
     </div>
-    <div class="page-hero-media tall">
-      <Pic id="193" widths={[700, 1200]} w={1200} h={1600} eager pos="50% 22%"
-        alt="Seth Erik seated on a wooden stool in a navy suit, looking at the camera" />
-    </div>
+    <!-- Where he's spoken and been seen, once on the page [C-116] [C-112] [C-034] [C-035] -->
+    <ul class="sp-credits" aria-label="Spoken and seen">
+      <li><strong>OACAS YouthCan Conference</strong><span>Speaker</span></li>
+      <li><strong>Toronto Public Library</strong><span>Exotic pets and conservation</span></li>
+      <li><strong>CP24 Breakfast</strong><span>On the solar eclipse and animals</span></li>
+      <li><strong>The Good Stuff with Mary Berg</strong><span>CTV, with animals</span></li>
+    </ul>
   </section>
 
-  <!-- The talks [C-114] [C-012] [C-011] [C-005] [C-039] [C-098] [C-099] [C-021] [C-113] [C-112] -->
-  <section class="section flush wrap" aria-labelledby="talks-title">
-    <div class="section-head">
-      <h2 id="talks-title" class="h2" data-motion="lines">The talks.</h2>
-    </div>
-    <ol class="rows detail">
-      {talks.map((t, i) => (
-        <li class="row" id={t.id}>
-          <span class="row-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <div>
-            <h3 class="row-title">{t.title}</h3>
-            <p class="row-body">{t.body}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </section>
-
-  <!-- Proof right after the talks [C-116] [C-112] [C-120] -->
-  <section class="section flush wrap" aria-labelledby="proof-title">
-    <div class="seths-line">
-      <OpenQuote class="hang-quote" />
-      <h2 id="proof-title" class="seths-line-text" data-motion="words" style="max-width: 22ch">I’ve spoken for the Ontario Association of Children’s Aid Societies at its YouthCan Conference.</h2>
-    </div>
-    <div class="guide-grid">
-      <p class="indent lead">I’ve also given a talk at Toronto Public Library, on exotic pets and conservation.</p>
-      <Testimonial name="Joel Gerson" role="Google review" small>Seth is a knowledgeable  and experienced presenter for kids and adults. Everyone loved his show and it totally helped “make” our event.</Testimonial>
-    </div>
-    <!-- The Pimentel [C-119] and Brousseau [C-121] reviews were cut here in the Phase 10 review: both
-         praise an animal show, on the page that has to prove the talk. Spare quotes for /animals-on-set. -->
-  </section>
-
-  <!-- With or without animals [C-096] [C-016] -->
-  <Wall titleId="animals-title" anchor="with-or-without-animals" />
-
-  <!-- Who it's for (fit, not a claim of past bookings) [C-117] -->
-  <section class="section wrap" aria-labelledby="for-title">
-    <div class="split flip" style="align-items: start">
+  <!-- 2 The problem, and who the talks suit (fit, not a claim of past bookings) [C-117] -->
+  <section class="section tinted" aria-labelledby="fit-title">
+    <div class="wrap sp-fit">
       <div>
-        <div class="section-head">
-          <h2 id="for-title" class="h2" data-motion="lines">Who it’s for.</h2>
-          <p class="lead">These talks suit rooms like these.</p>
-        </div>
-        <ul class="plain-list">
-          {audiences.map((a) => <li>{a}</li>)}
+        <h2 id="fit-title" class="sp-problem">You need a speaker you can defend to your committee, and a room that leans in instead of checking phones.</h2>
+        <p class="sp-problem-sub">Different is the point. My talks are about bringing what makes you different into the room, told as my own life, never a lecture.</p>
+      </div>
+      <div>
+        <p class="kicker">These talks suit</p>
+        <ul class="plain-list sp-fit-list">
+          {speakingAudiences.map((a) => <li>{a}</li>)}
         </ul>
       </div>
-      <Testimonial name="kezia djianto" role="Google review">Seth came in for our summer camp program for special needs kids and we LOVED it. Our kids started off nervous to meet the animals but very quickly were so excited to get to know each and every animal.</Testimonial>
     </div>
   </section>
 
-  <!-- For your committee [C-003] [C-004] [C-006] [C-010] [C-096] [C-098] [C-114] -->
-  <section class="section flush wrap" aria-labelledby="committee-title">
-    <div class="section-head">
-      <h2 id="committee-title" class="h2" data-motion="lines">For your committee.</h2>
-      <!-- "Everything on this page is written to be forwarded." returns once formats, lengths, AV and
-           travel terms are on the page (Phase 10 review). -->
-    </div>
-    <dl class="facts">
-      <div><dt>Based in</dt><dd>Toronto</dd></div>
-      <div><dt>Available</dt><dd>Across Canada and internationally</dd></div>
-      <div><dt>Rates</dt><dd>A quote for every event</dd></div>
-      <div><dt>Animals</dt><dd>Only on request</dd></div>
-    </dl>
-    <div class="committee">
-      <div class="copy-box">
-        <p class="label">Host introduction</p>
-        <blockquote><p data-copy-text>Seth Erik grew up different, built a zoo, and he’s here to tell you how.</p></blockquote>
-        <div class="actions">
-          <button type="button" class="btn btn-secondary" data-copy>Copy</button>
-          <span class="copy-status" role="status" data-copy-status></span>
-        </div>
+  <!-- 3 The talks: one featured, four in a grid, each with its plate [C-114] [C-012] [C-011] [C-005] [C-039] [C-098] [C-099] [C-021] [C-113] -->
+  <section id="talks" class="section wrap" aria-labelledby="talks-title">
+    <div class="sp-talks-head">
+      <div>
+        <p class="kicker">The programme</p>
+        <h2 id="talks-title" class="h2" data-motion="lines">Five talks. One true story.</h2>
       </div>
-      <div class="headshot">
-        <Pic id="191" widths={[600]} w={600} h={800} sizes="120px"
+      <p class="caption">Every talk runs with or without animals. You choose.</p>
+    </div>
+
+    <article class="sp-featured" id={featured.id} aria-labelledby={`${featured.id}-title`}>
+      <span class="sp-plate wide" style={`--programme-paper:${paper(0)}`} aria-hidden="true">
+        <svg viewBox="0 0 1448 1086" focusable="false"><use href={`/brand/talk-illustrations.svg#${featured.id}`} width="1448" height="1086" /></svg>
+      </span>
+      <div class="sp-talk-copy">
+        <span class="row-num">01</span>
+        <h3 id={`${featured.id}-title`} class="sp-talk-title big">{featured.title}</h3>
+        <p>{featured.body}</p>
+        <p class="sp-fit-line"><strong>Good for</strong> {featured.fit}</p>
+        <a class="btn btn-secondary" href={askAbout(featured.title)}>Ask about this talk <Arrow /></a>
+      </div>
+    </article>
+
+    <div class="sp-talk-grid">
+      {rest.map((t, i) => (
+        <article class="sp-talk" id={t.id} aria-labelledby={`${t.id}-title`}>
+          <span class="sp-plate" style={`--programme-paper:${paper(i + 1)}`} aria-hidden="true">
+            <svg viewBox={talkPlateSquare[t.id] ?? '0 0 1448 1086'} focusable="false"><use href={`/brand/talk-illustrations.svg#${t.id}`} width="1448" height="1086" /></svg>
+          </span>
+          <div class="sp-talk-copy">
+            <span class="row-num">{String(i + 2).padStart(2, '0')}</span>
+            <h3 id={`${t.id}-title`} class="sp-talk-title">{t.title}</h3>
+            <p>{t.body}</p>
+            <p class="sp-fit-line"><strong>Good for</strong> {t.fit}</p>
+            <a class="tertiary" href={askAbout(t.title)}>Ask about this talk <Arrow /></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4 Proof on the floor band [C-064] [C-120] -->
+  <section class="floor-band sp-proof" aria-label="What people say">
+    <div class="wrap sp-proof-grid">
+      <div class="sp-proof-media">
+        <Pic id="190" widths={[600, 1200]} w={1200} h={1499} pos="50% 18%" sizes="(max-width: 899px) 92vw, 30vw"
+          alt="Seth Erik in a green ribbed sweater, smiling broadly at the camera" />
+      </div>
+      <div class="sp-quotes">
+        <Testimonial name="Anastasia Adani" role="CEO, A Plus Creative">A great entertainer and story teller.</Testimonial>
+        <Testimonial name="Joel Gerson" role="Google review" small>Seth is a knowledgeable  and experienced presenter for kids and adults.</Testimonial>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 With or without animals [C-096] [C-016] -->
+  <Wall titleId="animals-title" anchor="with-or-without-animals" />
+
+  <!-- 6 The answer to the wall: what "when you ask" looks like, and the producer's route [C-035] [C-034] [C-096] -->
+  <section id="on-screen" class="floor-band sp-screen" aria-labelledby="screen-title" data-booking-hide>
+    <div class="wrap">
+      <div class="sp-screen-head">
+        <div>
+          <p class="kicker">When you ask</p>
+          <h2 id="screen-title" class="h2">Here’s what it looks like on CTV’s The Good Stuff with Mary Berg.</h2>
+        </div>
+        <a class="tertiary" href={inquire('tv')}>Producer? Pitch a TV segment <Arrow /></a>
+      </div>
+      <VideoEmbed id={speakingVideo.id} title={speakingVideo.title}
+        poster={{ id: '098', widths: [600, 1000], w: 1000, h: 1003, pos: '50% 32%' }} />
+    </div>
+  </section>
+
+  <!-- 7 + 9 Book it: the ask, the plan, a starter form, and the committee kit [C-006] [C-007] [C-096] [C-003] [C-004] [C-010] -->
+  <section id="book" class="section wrap sp-book" aria-labelledby="book-title" data-booking-end>
+    <h2 id="book-title" class="sp-book-title" data-motion="lines">Give them the story they repeat at dinner, not another keynote nobody remembers by lunch.</h2>
+    <div class="sp-book-grid">
+      <div>
+        <p class="kicker">How it works</p>
+        <ol class="sp-steps">
+          <li><span>1</span><p><strong>Tell me about your event.</strong> Who’s in the room, how long the slot is, animals or just me.</p></li>
+          <li><span>2</span><p><strong>Get your quote.</strong> I review every inquiry myself and send a quote.</p></li>
+          <li><span>3</span><p><strong>I show up ready.</strong> Styled, on time and prepared, with the animals only if you asked.</p></li>
+        </ol>
+        <p class="sp-promise">You book me directly. No animals unless you ask.</p>
+      </div>
+      <InquiryStarter />
+    </div>
+
+    <div class="sp-kit" id="committee" aria-labelledby="kit-title">
+      <div>
+        <p class="kicker">For your committee</p>
+        <h3 id="kit-title" class="sp-kit-title">Everything you need to forward.</h3>
+      </div>
+      <dl class="sp-kit-facts">
+        <div><dt>Based in</dt><dd>Toronto</dd></div>
+        <div><dt>Available</dt><dd>Across Canada and internationally</dd></div>
+        <div><dt>Rates</dt><dd>A quote for every event</dd></div>
+        <div><dt>Animals</dt><dd>Only on request</dd></div>
+      </dl>
+      <div class="sp-kit-intro copy-box">
+        <Pic id="191" widths={[600]} w={600} h={800} sizes="96px"
           alt="Seth Erik in a blue blazer and grey turtleneck, head and shoulders" />
         <div>
-          <p class="label">Headshot for programmes</p>
-          <a class="tertiary" href="/media/site/seth-erik-headshot.jpg" download data-astro-reload>Download the headshot <Arrow /></a>
+          <p class="kicker">Host introduction</p>
+          <blockquote><p data-copy-text>Seth Erik grew up different, built a zoo, and he’s here to tell you how.</p></blockquote>
+          <div class="sp-kit-actions">
+            <button type="button" class="tertiary" data-copy>Copy the intro</button>
+            <a class="tertiary" href="/media/site/seth-erik-headshot.jpg" download data-astro-reload>Download the headshot</a>
+            <span class="copy-status" role="status" data-copy-status></span>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="route-wrap"><RouteLine /></div>
   </section>
 
-  <!-- On screen [C-034] [C-035] -->
-  <section class="section flush wrap" id="on-screen" aria-labelledby="screen-title">
-    <div class="section-head">
-      <p class="kicker">On screen</p>
-      <h2 id="screen-title" class="h2" data-motion="lines">Pitch the segment. I’ll bring the energy, and the animals if you want them.</h2>
-    </div>
-    <CreditList credits={screenCredits} label="TV appearances" />
-    <div class="actions" style="margin-top: var(--s-7)">
-      <a class="btn btn-primary" href={inquire('tv')}>Pitch a TV segment <Arrow /></a>
-    </div>
-  </section>
-
-  <section class="wrap" style="padding-bottom: var(--section)" aria-label="Animal visits">
-    <RouteLine />
-  </section>
+  <BookingBar href="#book" secondary={{ href: '#committee', label: 'Committee kit' }} />
 </Site>
+
+<style>
+  /* Hero: headline, lead and ask beside the portrait, then the credit strip */
+  .sp-hero { padding-top: var(--s-8); }
+  .sp-hero-grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s-7) var(--gutter); align-items: end; }
+  .sp-hero-text { padding-bottom: var(--s-2); }
+  .sp-hero-title { font-size: max(clamp(2.75rem, 1.4rem + 5.2vw, 5.75rem), min(2rem + 3.6vw, 7.5rem)); line-height: 0.98; letter-spacing: -0.03em; }
+  .sp-hero .lead { margin-top: var(--s-5); max-width: 30em; }
+  .sp-hero .actions { margin-top: var(--s-6); }
+  .sp-hero-media { aspect-ratio: 4 / 5; overflow: hidden; background: var(--surface-sunk); }
+  .sp-hero-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sp-credits { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 var(--s-6); margin-top: var(--s-7); }
+  .sp-credits li { display: grid; gap: var(--s-1); padding-top: var(--s-4); border-top: 2px solid var(--rule-strong); font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
+  .sp-credits strong { font-weight: 700; color: var(--text); }
+
+  /* Problem + fit */
+  .sp-fit { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; }
+  .sp-problem { font: italic 400 var(--fs-quote)/1.28 var(--serif); letter-spacing: 0; max-width: 22em; }
+  .sp-problem-sub { margin-top: var(--s-5); max-width: var(--measure); color: var(--text-2); }
+  .sp-fit-list li { border-bottom-color: var(--brand-bottle-glass-200); }
+
+  /* Talks */
+  .sp-talks-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-4) var(--s-7); margin-bottom: var(--s-7); }
+  .sp-plate { display: block; overflow: hidden; background: var(--programme-paper); aspect-ratio: 1; }
+  .sp-plate.wide { aspect-ratio: 4 / 3; }
+  .sp-plate svg { width: 100%; height: 100%; }
+  .sp-featured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: center; padding-top: var(--s-6); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-talk-copy p { margin-top: var(--s-3); max-width: var(--measure); }
+  .sp-talk-title { font: italic 500 var(--fs-talk)/1.18 var(--serif); letter-spacing: 0; margin-top: var(--s-2); }
+  .sp-talk-title.big { font-size: max(clamp(2rem, 1.5rem + 1.8vw, 2.75rem), min(1.6rem + 1.2vw, 3.25rem)); line-height: 1.1; }
+  .sp-fit-line { font: 400 calc(var(--fs-ui) * 0.9375)/1.4 var(--display); color: var(--text-2); }
+  .sp-fit-line strong { color: var(--text); }
+  .sp-featured .btn { margin-top: var(--s-5); }
+  .sp-talk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--gutter); margin-top: var(--s-8); }
+  .sp-talk { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--s-5); align-items: start; padding-top: var(--s-5); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-talk .sp-talk-copy p { font-size: calc(var(--fs-body) * 0.94); }
+  .sp-talk .tertiary { margin-top: var(--s-2); }
+
+  /* Proof */
+  .sp-proof { padding-block: var(--section); }
+  .sp-proof-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8) var(--gutter); align-items: center; }
+  .sp-proof-media { aspect-ratio: 4 / 5; overflow: hidden; }
+  .sp-proof-media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .sp-quotes { display: grid; gap: var(--s-8); }
+  .sp-quotes :global(.testimonial) { border-left: 0; padding-left: 0; max-width: 26em; }
+  .sp-quotes :global(.testimonial:not(.small) blockquote) { font-size: max(clamp(2.25rem, 1.4rem + 3vw, 4rem), min(1.8rem + 2vw, 4.75rem)); line-height: 1.12; }
+  .sp-quotes :global(.testimonial.small) { padding-top: var(--s-6); border-top: 1px solid var(--hover-floor); }
+  .sp-quotes :global(.testimonial figcaption) { color: var(--on-floor-2); }
+  .sp-quotes :global(.testimonial figcaption strong) { color: var(--on-floor); }
+
+  /* On screen */
+  .sp-screen { padding-block: var(--s-9); }
+  .sp-screen-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s-4) var(--s-7); margin-bottom: var(--s-6); }
+  .sp-screen .kicker { color: var(--on-floor-2); }
+  .sp-screen .h2 { max-width: 17em; }
+  .sp-screen :global(.video) { aspect-ratio: 21 / 9; }
+
+  /* Book it */
+  .sp-book { scroll-margin-top: var(--header-h); }
+  .sp-book-title { font-size: max(clamp(2.5rem, 1.3rem + 4.4vw, 5rem), min(1.8rem + 3.2vw, 6.5rem)); line-height: 1; letter-spacing: -0.03em; max-width: 16em; }
+  .sp-book-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-8) var(--gutter); align-items: start; margin-top: var(--s-8); }
+  .sp-steps { border-top: 2px solid var(--rule-strong); }
+  .sp-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: var(--s-3); padding: var(--s-5) 0; border-bottom: 1px solid var(--rule); }
+  .sp-steps span { font: 800 2rem/1 var(--display); }
+  .sp-steps strong { font-family: var(--display); font-weight: 700; }
+  .sp-promise { margin-top: var(--s-5); font: 700 var(--fs-ui)/1.4 var(--display); }
+  .sp-kit { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; margin-top: var(--s-9); padding-top: var(--s-5); border-top: 2px solid var(--rule-strong); scroll-margin-top: calc(var(--header-h) + var(--s-4)); }
+  .sp-kit-title { font: 800 var(--fs-talk)/1.15 var(--display); }
+  .sp-kit-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); }
+  .sp-kit-facts div { padding: var(--s-3) 0; border-bottom: 1px solid var(--rule); }
+  .sp-kit-facts dt { font: 400 calc(var(--fs-ui) * 0.875)/1.3 var(--display); color: var(--text-2); }
+  .sp-kit-facts dd { margin: var(--s-1) 0 0; font: 700 var(--fs-ui)/1.3 var(--display); }
+  /* The copy box, ruled not raised on this page (DESIGN.md Ruled-Not-Raised) */
+  .sp-kit-intro.copy-box { background: none; padding: 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+  .sp-kit-intro :global(img) { width: 96px; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; }
+  .sp-kit-intro blockquote { font: italic 400 var(--fs-body)/1.4 var(--serif); }
+  .sp-kit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-5); margin-top: var(--s-2); }
+
+  @media (max-width: 899px) {
+    .sp-hero { padding-top: var(--s-7); }
+    .sp-hero-grid, .sp-fit, .sp-featured, .sp-proof-grid, .sp-book-grid, .sp-kit { grid-template-columns: 1fr; }
+    .sp-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); }
+    .sp-talk-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+    .sp-proof-media { max-width: 420px; }
+    .sp-screen :global(.video) { aspect-ratio: 4 / 3; }
+    .sp-book { padding-bottom: calc(var(--section) + 72px); }
+  }
+  @media (max-width: 599px) {
+    .sp-talk { grid-template-columns: 112px minmax(0, 1fr); gap: var(--s-4); }
+    .sp-kit-facts { grid-template-columns: 1fr; }
+  }
+</style>

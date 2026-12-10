@@ -16,13 +16,16 @@ interface Props {
   /** Which inquiry type the page's buttons preselect; false hides the final CTA band. A page may replace the band's contents with slot="final" (home does). */
   cta?: InquiryType | false;
   noindex?: boolean;
+  /** A photo for link previews when the page is shared (a path under public/). */
+  image?: string;
 }
-const { title, description, cta = 'speaking', noindex = false } = Astro.props;
+const { title, description, cta = 'speaking', noindex = false, image } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 const type: InquiryType = cta || 'speaking';
 const fullTitle = path === '/' ? title : `${title} · Seth Erik`;
 const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
+const ogImage = image && Astro.site ? new URL(image, Astro.site).href : undefined;
 ---
 <!doctype html>
 <html lang="en-CA" transition:animate="none">
@@ -36,6 +39,8 @@ const canonical = Astro.site ? new URL(path, Astro.site).href : undefined;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta name="twitter:card" content="summary_large_image" />}
     <meta name="theme-color" content="#F4EEE1" />
     <link rel="icon" href="/brand/icon.svg" type="image/svg+xml" />
     <link rel="preload" as="font" href="/fonts/CabinetGrotesk-Variable.woff2" type="font/woff2" crossorigin="anonymous" />

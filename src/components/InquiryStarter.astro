@@ -1,0 +1,49 @@
+---
+// The first four answers of a speaking inquiry, asked on /speaking. It sends nothing itself: a plain GET to
+// /inquire/ carries the answers in the address, and the inquiry form fills them in (inquire/index.astro), so
+// the reader carries on from where they stopped. Works without scripts. Field names match src/lib/inquiry.ts.
+import Arrow from './Arrow.astro';
+import { speakingAudiences } from '../data/site';
+import { talkOptions } from '../lib/inquiry';
+
+const rooms = [...speakingAudiences, 'Something else'];
+---
+<form class="starter" action="/inquire/" method="get" aria-labelledby="starter-title">
+  <input type="hidden" name="type" value="speaking" />
+  <h3 id="starter-title" class="starter-title">Start your inquiry</h3>
+  <div class="starter-grid">
+    <div class="field">
+      <label for="s-organisation">Your event</label>
+      <input id="s-organisation" name="organisation" type="text" autocomplete="organization" placeholder="Name of the event" />
+    </div>
+    <div class="field">
+      <label for="s-date">Date</label>
+      <input id="s-date" name="date" type="text" placeholder="Month, day, year" />
+    </div>
+    <div class="field">
+      <label for="s-audience">Who’s in the room</label>
+      <select id="s-audience" name="audience">
+        <option value="">Choose one</option>
+        {rooms.map((r) => <option>{r}</option>)}
+      </select>
+    </div>
+    <div class="field">
+      <label for="s-talk">Which talk</label>
+      <select id="s-talk" name="talk">
+        {talkOptions.map((t) => <option selected={t === 'Not sure yet'}>{t}</option>)}
+      </select>
+    </div>
+  </div>
+  <div class="starter-foot">
+    <button class="btn btn-primary" type="submit">Continue my inquiry <Arrow /></button>
+    <p class="caption">Next, your name and email. I review every inquiry and reply with a quote.</p>
+  </div>
+</form>
+
+<style>
+  .starter { border-top: 6px solid var(--rule-strong); padding-top: var(--s-5); }
+  .starter-title { font: 800 var(--fs-talk)/1.15 var(--display); letter-spacing: -0.01em; margin-bottom: var(--s-5); }
+  .starter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); }
+  .starter-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-5); margin-top: var(--s-6); }
+  @media (max-width: 599px) { .starter-grid { grid-template-columns: 1fr; } }
+</style>

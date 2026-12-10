@@ -1,0 +1,67 @@
+---
+// A YouTube video that loads only when played: a poster from our own photos and a play button, swapped for
+// the player on click. The player comes from youtube-nocookie.com with rel=0, so nothing from YouTube loads
+// (and no cookies are set) until someone asks for it, and the end screen keeps to the same channel.
+// Without scripts the poster is a plain link to the video on YouTube.
+// The caption is ours: YouTube's own title for the speaking video names him "Seth Falk" (BRAND.md Naming).
+interface Props {
+  /** YouTube video id. */
+  id: string;
+  /** Accessible name for the play button and the player's title. */
+  title: string;
+  /** A photo in public/media/site, as Pic takes it. */
+  poster: { id: string; widths: number[]; w: number; h: number; pos?: string };
+}
+const { id, title, poster } = Astro.props;
+const sorted = [...poster.widths].sort((a, b) => a - b);
+const src = `/media/site/${poster.id}-${sorted.at(-1)}.webp`;
+const srcset = sorted.map((x) => `/media/site/${poster.id}-${x}.webp ${x}w`).join(', ');
+const watch = `https://www.youtube.com/watch?v=${id}`;
+---
+<div class="video" data-video={id} data-video-title={title}>
+  <a class="video-poster" href={watch} rel="noopener" aria-label={`Play: ${title}`} data-astro-reload>
+    <img src={src} srcset={srcset} sizes="(max-width: 899px) 100vw, 90vw" width={poster.w} height={poster.h}
+      alt="" loading="lazy" decoding="async" style={poster.pos ? `object-position:${poster.pos}` : undefined} />
+    <span class="video-play">
+      <span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 30 34" focusable="false"><path d="M0 0L30 17L0 34Z" fill="currentColor" /></svg></span>
+      <span class="video-play-label">Watch the segment</span>
+    </span>
+  </a>
+</div>
+
+<script>
+  // One delegated listener for every video on the site; survives page swaps.
+  document.addEventListener('click', (event) => {
+    const poster = (event.target as Element | null)?.closest<HTMLAnchorElement>('[data-video] .video-poster');
+    if (!poster || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const box = poster.closest<HTMLElement>('[data-video]')!;
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    const params = new URLSearchParams({ autoplay: '1', rel: '0', playsinline: '1' });
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(box.dataset.video ?? '')}?${params}`;
+    frame.title = box.dataset.videoTitle ?? 'Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('is-playing');
+    frame.focus();
+  });
+</script>
+
+<style>
+  .video { position: relative; aspect-ratio: 16 / 9; background: var(--brand-stage-floor-900); overflow: hidden; }
+  .video-poster { position: absolute; inset: 0; display: block; color: var(--text); }
+  .video-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 600ms var(--ease-out); }
+  .video-poster:hover img { transform: scale(1.02); }
+  .video-play { position: absolute; left: var(--s-6); bottom: var(--s-6); display: inline-flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-5) var(--s-3) var(--s-3); background: var(--surface); font: 700 var(--fs-ui)/1.25 var(--display); }
+  .video-play-icon { display: grid; place-items: center; width: 56px; height: 56px; background: var(--text); color: var(--surface); transition: background-color 180ms var(--ease-out); }
+  .video-play-icon svg { width: 20px; height: 22px; margin-left: 3px; }
+  .video-poster:hover .video-play-icon, .video-poster:focus-visible .video-play-icon { background: var(--hover-floor); }
+  .video-poster:focus-visible { outline: 3px solid var(--on-floor); outline-offset: 3px; }
+  .video :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  @media (max-width: 599px) {
+    .video-play { left: var(--s-4); bottom: var(--s-4); }
+    .video-play-icon { width: 44px; height: 44px; }
+  }
+</style>

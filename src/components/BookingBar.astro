@@ -1,0 +1,74 @@
+---
+// A slim floor band pinned to the foot of the window, so the booking button is always one tap away on a long
+// page. It stays hidden while the hero's own button is on screen ([data-booking-start]) and again once the
+// booking section is ([data-booking-end]), so it never doubles a button the reader can already see. It also
+// steps aside while anything marked [data-booking-hide] is on screen (the video, whose controls sit at its foot).
+// Without scripts it never shows: the page's own buttons do the work.
+import Arrow from './Arrow.astro';
+
+interface Props {
+  /** Where the button goes. */
+  href: string;
+  /** The second, quieter link (e.g. the committee kit). */
+  secondary?: { href: string; label: string };
+  label?: string;
+}
+const { href, secondary, label = 'Bring me to your stage' } = Astro.props;
+---
+<aside class="booking-bar" data-booking-bar aria-label="Book Seth" hidden>
+  <div class="booking-bar-in wrap">
+    <p class="booking-bar-text"><strong>Booking a speaker?</strong> <span>Toronto, available across Canada and internationally.</span></p>
+    {secondary && <a class="tertiary booking-bar-link" href={secondary.href}>{secondary.label}</a>}
+    <a class="btn btn-on-dark" href={href}>{label} <Arrow /></a>
+  </div>
+</aside>
+
+<script>
+  function setUp() {
+    const bar = document.querySelector<HTMLElement>('main:not([data-interlude] *) [data-booking-bar]');
+    const start = document.querySelector('main:not([data-interlude] *) [data-booking-start]');
+    const end = document.querySelector('main:not([data-interlude] *) [data-booking-end]');
+    if (!bar || !start || bar.dataset.bound) return;
+    bar.dataset.bound = 'true';
+    bar.hidden = false;
+    let pastStart = false;
+    let atEnd = false;
+    const covering = new Set<Element>();
+    const hides = [...document.querySelectorAll('main:not([data-interlude] *) [data-booking-hide]')];
+    const update = () => bar.classList.toggle('is-on', pastStart && !atEnd && covering.size === 0);
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        // The start button counts as passed once it has scrolled up out of view, not while it's still below.
+        if (entry.target === start) pastStart = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        // Hidden from the booking section on down, footer included.
+        if (entry.target === end) atEnd = entry.isIntersecting || entry.boundingClientRect.top < 0;
+        if (hides.includes(entry.target)) {
+          if (entry.isIntersecting) covering.add(entry.target);
+          else covering.delete(entry.target);
+        }
+      }
+      update();
+    });
+    io.observe(start);
+    if (end) io.observe(end);
+    hides.forEach((el) => io.observe(el));
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  }
+  document.addEventListener('astro:page-load', setUp);
+</script>
+
+<style>
+  .booking-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; background: var(--brand-stage-floor); color: var(--on-floor); transform: translateY(100%); visibility: hidden; transition: transform 420ms var(--ease-out), visibility 0s linear 420ms; }
+  .booking-bar.is-on { transform: none; visibility: visible; transition: transform 420ms var(--ease-out), visibility 0s; }
+  .booking-bar :focus-visible { outline-color: var(--on-floor); }
+  .booking-bar-in { display: flex; align-items: center; gap: var(--s-3) var(--s-5); min-height: 72px; padding-block: var(--s-3); }
+  .booking-bar-text { margin-right: auto; font: 700 var(--fs-ui)/1.3 var(--display); }
+  .booking-bar-text span { font-weight: 400; color: var(--on-floor-2); }
+  .booking-bar-link { color: var(--on-floor); }
+  @media (max-width: 899px) {
+    .booking-bar-text, .booking-bar-link { display: none; }
+    .booking-bar-in { min-height: 0; }
+    .booking-bar .btn { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .booking-bar, .booking-bar.is-on { transition: none; } }
+</style>

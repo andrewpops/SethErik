@@ -31,30 +31,36 @@ export const talks = [
     body: 'How a kid who spent all his time learning about animals adopted Zoe the Macaw at 19 and started Hands On Exotics in 2011. Today the zoo is home to over 200 animals. A talk about following your passions.',
     // Home rows: the body's own words, cut short.
     short: 'A talk about following your passions.',
+    // Speaking page "Good for": fit, not a claim of past bookings (same rooms as the page's audience list).
+    fit: 'youth conferences, libraries',
   },
   {
     id: 'finding-my-birth-mom',
     title: 'Finding my birth mom',
     body: 'Adoption, growing up different, and the story of finding my birth mom. A talk about celebrating differences, yours included.',
     short: 'A talk about celebrating differences, yours included.',
+    fit: 'youth conferences, community events',
   },
   {
     id: 'black-and-queer',
     title: 'Black and queer, told personally',
     body: 'Black entrepreneurship, the Black experience and trans-racial adoption, from my own life rather than a platform.',
     short: 'Black entrepreneurship, the Black experience and trans-racial adoption.',
+    fit: 'heritage months, Pride and workplace committees',
   },
   {
     id: 'good-pets-bad-pets',
     title: 'Good pets, bad pets',
     body: 'Exotic pets 101: which animals belong in a home, which don’t, and how to tell.',
     short: 'Which animals belong in a home, which don’t, and how to tell.',
+    fit: 'libraries, community events',
   },
   {
     id: 'backyard-conservation',
     title: 'Backyard conservation',
     body: 'Endangered species and the wild next door, and what anyone can do about them.',
     short: 'Endangered species and the wild next door.',
+    fit: 'libraries, youth programmes',
   },
 ];
 
@@ -126,6 +132,26 @@ export const modelingCredits: Credit[] = [
 ];
 
 // [C-034] [C-035]
+// Talk plates (public/brand/talk-illustrations.svg): square framing for small plates (home on phones, /speaking grid): each drawing's bounds plus 7% margin a side.
+export const talkPlateSquare: Record<string, string> = {
+  'i-built-a-zoo': '272 101 891 891',
+  'finding-my-birth-mom': '299 118 880 880',
+  'black-and-queer': '274 112 880 880',
+  'good-pets-bad-pets': '66 -78 1305 1305',
+  'backyard-conservation': '251 110 858 858',
+};
+
+// Rooms the talks suit (fit, not a claim of past bookings) [C-117]. /speaking lists them and its
+// inquiry starter offers them as "Who's in the room".
+export const speakingAudiences = ['Youth conferences', 'Libraries', 'Community and culture events', 'Heritage months', 'Pride and workplace committees'];
+
+// The Good Stuff with Mary Berg segment [C-035], played on /speaking (VideoEmbed.astro). YouTube's own
+// title names him "Seth Falk", so the page sets its own caption and the player is loaded without one.
+export const speakingVideo = {
+  id: 'j0Vm2pd7gmQ',
+  title: 'Seth Erik with his animals on CTV’s The Good Stuff with Mary Berg',
+};
+
 export const screenCredits: Credit[] = [
   { project: 'CP24 Breakfast', client: 'On the solar eclipse and animals' },
   { project: 'The Good Stuff with Mary Berg', client: 'CTV, with animals' },
