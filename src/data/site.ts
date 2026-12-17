@@ -13,10 +13,11 @@ export const nav = [
   { href: '/about/', label: 'About' },
 ];
 
-export type InquiryType = 'speaking' | 'tv' | 'on-set' | 'modeling';
+export type InquiryType = 'speaking' | 'hosting' | 'tv' | 'on-set' | 'modeling';
 
 export const inquiryTypes: { value: InquiryType; label: string }[] = [
   { value: 'speaking', label: 'Speaking' },
+  { value: 'hosting', label: 'Hosting' },
   { value: 'tv', label: 'TV segment' },
   { value: 'on-set', label: 'On set' },
   { value: 'modeling', label: 'Modeling' },
@@ -74,24 +75,32 @@ export const talks = [
 export interface WorkedCredit { client: string; project: string; logo?: string[]; short?: string }
 export interface WorkedGroup { id: string; label: string; span: number; credits: WorkedCredit[] }
 
+// Order (BRAND.md Decision Log, 2026-12-17): the screen work leads, Canada's Drag Race first, and the campaigns
+// open with Telus, PetSmart and Pet Valu, ahead of film. Roles are stated where the ledger now approves them.
 export const workedGroups: WorkedGroup[] = [
-  { id: 'stage', label: 'On stage', span: 2, credits: [
-    { client: 'Ontario Association of Children’s Aid Societies', short: 'OACAS', project: 'YouthCan Conference' }, // [C-116]
-    { client: 'Toronto Public Library', project: 'Exotic pets and conservation' }, // [C-112]
-  ] },
-  { id: 'screen', label: 'On screen', span: 2, credits: [
-    { client: 'CP24 Breakfast', logo: ['cp24'], project: 'The solar eclipse and animals' }, // [C-034]
+  { id: 'screen', label: 'On screen and on air', span: 4, credits: [
+    { client: 'Canada’s Drag Race', project: 'Pit crew, since season one' }, // [C-182]
+    { client: 'Breakfast Television', project: 'Live animal segments' }, // [C-193]
+    { client: 'CP24 Breakfast', logo: ['cp24'], project: 'Live animal segments' }, // [C-193] [C-034]
+    { client: 'SiriusXM', project: 'Guest' }, // [C-199]
+    { client: 'Canada’s Got Talent', project: 'Comedy animal act, live shows' }, // [C-190]
     { client: 'CTV', logo: ['ctv'], project: 'The Good Stuff with Mary Berg' }, // [C-035]
   ] },
   { id: 'campaigns', label: 'Campaigns', span: 8, credits: [
+    { client: 'Telus Mobile', logo: ['telus'], project: 'Basilisk Photo Shoot' }, // [C-061]
+    { client: 'PetSmart', logo: ['petsmart'], project: 'Anything for Pets' }, // [C-053]
+    { client: 'Pet Valu', project: 'National campaign' }, // [C-217]
     { client: 'Roots', logo: ['roots'], project: 'Shop with Seth' }, // [C-026]
     { client: 'Via Rail Canada', logo: ['via'], project: 'Love the Way' }, // [C-050]
     { client: 'Indigo', logo: ['indigo'], project: 'Jingle All Your Way' }, // [C-051]
     { client: 'McDonald’s Canada', logo: ['mcdonalds'], project: 'McHappy Day Drop' }, // [C-049]
+    { client: 'Hard Rock Hotel', project: 'Campaign' }, // [C-218]
     { client: 'Saintly Wine', project: 'Saintly Collective' }, // [C-048]
-    { client: 'PetSmart', logo: ['petsmart'], project: 'Anything for Pets' }, // [C-053]
     { client: 'Bell Canada / LG', logo: ['bell', 'lg'], project: 'The LG Velvet 5G Commercial' }, // [C-055]
-    { client: 'Telus Mobile', logo: ['telus'], project: 'Basilisk Photo Shoot' }, // [C-061]
+  ] },
+  { id: 'stage', label: 'On stage', span: 2, credits: [
+    { client: 'Ontario Association of Children’s Aid Societies', short: 'OACAS', project: 'YouthCan Conference' }, // [C-116]
+    { client: 'Toronto Public Library', project: 'Exotic pets and conservation' }, // [C-112]
   ] },
   { id: 'film', label: 'Film and music', span: 3, credits: [
     { client: 'Columbia Pictures', logo: ['columbia'], project: 'The Craft (2020)' }, // [C-052]
@@ -110,16 +119,18 @@ export interface Credit { project: string; client: string; year?: string; kind?:
 // [C-052] [C-054] [C-055] [C-053] [C-061] [C-063]. Role not stated until Seth confirms which was which.
 // kind is the ledger's own word for the job (Film, Commercial…), shown on /animals-on-set.
 export const setCredits: Credit[] = [
+  { project: 'Basilisk', client: 'Telus Mobile', kind: 'Shoot' },
+  { project: 'Anything for Pets', client: 'PetSmart', kind: 'Campaign' },
+  { project: 'National campaign', client: 'Pet Valu', kind: 'Campaign' }, // [C-217]
+  { project: 'LG Velvet 5G', client: 'Bell Canada / LG', kind: 'Commercial' },
   { project: 'The Craft', client: 'Columbia Pictures', year: '2020', kind: 'Film' },
   { project: 'The Prodigy', client: 'Orion Pictures', year: '2019', kind: 'Film' },
-  { project: 'LG Velvet 5G', client: 'Bell Canada / LG', kind: 'Commercial' },
-  { project: 'Anything for Pets', client: 'PetSmart', kind: 'Campaign' },
-  { project: 'Basilisk', client: 'Telus Mobile', kind: 'Shoot' },
   { project: 'All These Parties', client: 'Johnny Orlando, Universal Music Canada', kind: 'Music video' },
 ];
 
 // [C-026] [C-050] [C-051] [C-049] [C-048] [C-059] [C-058] [C-062] [C-056] [C-060] [C-057]
 export const modelingCredits: Credit[] = [
+  { project: 'Campaign', client: 'Hard Rock Hotel' }, // [C-218]
   { project: 'Shop with Seth', client: 'Roots' },
   { project: 'Love the Way', client: 'Via Rail Canada' },
   { project: 'Jingle All Your Way', client: 'Indigo' },
@@ -172,7 +183,7 @@ export const onScreenCredits: Credit[] = [
 ];
 
 export const hoeRoute =
-  'Looking for an animal visit at a party, school or corporate event, rather than a talk?'; // [C-008]
+  'Looking for an animal visit at a party, school or corporate event, rather than a talk or a host?'; // [C-008] [C-214]
 // The same route, worded for a page whose alternative is a shoot, not a talk (/animals-on-set). [C-008]
 export const hoeRouteShoot =
   'Need an animal visit for a party, school or corporate event instead?';

@@ -417,7 +417,7 @@ a.row .row-title, a.row .row-body { display: block; }
 .check, .radio { display: flex; align-items: center; gap: var(--s-3); min-height: var(--tap-min); font: 400 calc(var(--fs-ui) * 1.0625)/1.4 var(--serif); cursor: pointer; }
 .check input, .radio input { width: 20px; height: 20px; margin: 0; accent-color: var(--text); flex: none; }
 .radios { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
-.type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-2); }
+.type-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--s-2); }
 .type-grid label { position: relative; display: grid; place-items: center; min-height: 56px; padding: var(--s-3); text-align: center; font: 700 var(--fs-ui)/1.25 var(--display); border: 2px solid var(--text); cursor: pointer; transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out); }
 .type-grid input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .type-grid label:hover { background: var(--surface-sunk); }
@@ -491,6 +491,7 @@ a.row .row-title, a.row .row-body { display: block; }
   .foot-grid > :first-child { grid-column: 1 / -1; }
   .inquire-aside { position: static; grid-template-columns: 96px 1fr; align-items: center; }
   .type-grid { grid-template-columns: repeat(2, 1fr); }
+  .type-grid label:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .row { grid-template-columns: 2.5rem 1fr auto; gap: var(--s-4); }
   .rows.detail .row { grid-template-columns: 2.5rem 1fr; }
   .doors { grid-template-columns: 1fr; gap: 0; border-top: 2px solid var(--rule-strong); }

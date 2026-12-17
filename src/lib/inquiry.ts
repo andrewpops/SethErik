@@ -2,9 +2,10 @@
 // validate the same way. Error copy: docs/DESIGN.md § Form copy.
 import { talks, type InquiryType } from '../data/site';
 
-export const TYPES: InquiryType[] = ['speaking', 'tv', 'on-set', 'modeling'];
+export const TYPES: InquiryType[] = ['speaking', 'hosting', 'tv', 'on-set', 'modeling'];
 export const typeLabel: Record<InquiryType, string> = {
   speaking: 'Speaking',
+  hosting: 'Hosting',
   tv: 'TV segment',
   'on-set': 'On set',
   modeling: 'Modeling',
@@ -27,6 +28,11 @@ export const byType: Record<InquiryType, [string, string][]> = {
     ['slot', 'Slot length'],
     ['talk', 'Talk of interest'],
     ['animals', 'Should the animals come'],
+  ],
+  hosting: [
+    ['evening', 'How long is the event'],
+    ['guests', 'Guests or tables'],
+    ['host_animals', 'Should the animals come'],
   ],
   tv: [
     ['show', 'Show'],
