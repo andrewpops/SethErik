@@ -1,0 +1,145 @@
+---
+// /on-screen (BRAND.md Decision Log, 2026-12-17). For a TV producer: where they have seen him, led by Canada's
+// Drag Race, then the ask. Television is shown with the broadcaster's own embedded clip under one of Seth's
+// photographs, never a still from a show (BRAND.md Rules for AI Tools › Generating images). A section without a
+// cleared clip is set in type. Claims: approved ledger rows in the comments.
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import Pic from '../components/Pic.astro';
+import CreditList from '../components/CreditList.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import RouteLine from '../components/RouteLine.astro';
+import { onScreenCredits, speakingVideo, inquire, hoeRouteShoot } from '../data/site';
+---
+<Site
+  title="On screen"
+  description="Seth Erik on screen: the Canada’s Drag Race pit crew since season one, Canada’s Got Talent, and live animal segments on Breakfast Television and CP24. Pitch a segment."
+  cta="tv"
+  image="/media/site/239-1600.webp"
+>
+  <!-- 1 Hero: the producer's ask, and where they know him from [C-096] [C-182] [C-193] -->
+  <section class="page-hero wrap" aria-labelledby="page-title">
+    <div class="page-hero-text">
+      <p class="kicker">On screen</p>
+      <h1 id="page-title" class="h1" data-motion="lines">Pitch the segment. I’ll bring the energy.</h1>
+      <p class="lead">And the animals, if you want them. You may know me from the Canada’s Drag Race pit crew, or from live animal segments on Breakfast Television and CP24.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={inquire('tv')}>Pitch me a segment <Arrow /></a>
+        <a class="tertiary" href="#credits">See the credits</a>
+      </div>
+    </div>
+    <div class="page-hero-media wide">
+      <Pic id="239" widths={[800, 1600]} w={1600} h={1200} eager pos="40% 60%"
+        alt="Seth seated on the grass beside a bird of prey, a film crew working behind him" />
+    </div>
+  </section>
+
+  <!-- 2 Canada's Drag Race, the lead feature [C-182] [C-181] [C-138] [C-186] -->
+  <section id="drag-race" class="floor-band os-feature" aria-labelledby="drag-race-title">
+    <div class="wrap">
+      <p class="kicker">Canada’s Drag Race</p>
+      <h2 id="drag-race-title" class="os-statement" data-motion="lines">On the pit crew since season one.</h2>
+      <div class="os-feature-grid">
+        <div class="os-feature-copy">
+          <p class="lead">I went to the open casting call as a superfan and was cast for season one. On my first day on set, they gave me a handler. The wrangler got wrangled.</p>
+          <p class="lead">I’m still on the show. Along the way I’ve toured with the queens, worked DragCon and danced backup on stage.</p>
+        </div>
+        <ul class="os-facts" data-motion="ruled">
+          <li class="draw-top"><strong>Season one</strong><span>Cast from an open call</span></li>
+          <li class="draw-top"><strong>Still on the show</strong><span>On the pit crew ever since</span></li>
+          <li class="draw-top"><strong>On tour</strong><span>With the queens, and at DragCon</span></li>
+        </ul>
+      </div>
+
+      <!-- The story the show gave him [C-028] [C-135] [C-177] [C-136] -->
+      <div class="os-story draw-top" data-motion="ruled">
+        <figure class="os-story-photo" data-motion="grow">
+          <Pic id="birth-mom" widths={[600, 1124]} w={1124} h={1456} sizes="(max-width: 899px) 92vw, 30vw"
+            alt="Seth and his birth mom resting their heads together" />
+        </figure>
+        <div>
+          <h3 class="os-story-title">I found my birth mom through the show.</h3>
+          <p class="lead">A DNA test matched us, and I sent her the Drag Race trailer. She wrote back that it was her favourite show in the entire world. We met for the first time on camera, and now we go to drag shows together.</p>
+          <a class="tertiary" href="/about/#rest">Read the whole story <Arrow /></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Canada's Got Talent [C-190] [C-179] -->
+  <section id="got-talent" class="section tinted" aria-labelledby="talent-title">
+    <div class="wrap os-talent">
+      <div>
+        <p class="kicker">Canada’s Got Talent</p>
+        <h2 id="talent-title" class="h2" data-motion="lines">A comedy animal act, all the way to the live shows.</h2>
+      </div>
+      <div>
+        <p class="lead">I cut my one-hour stage show down to an act for Canada’s Got Talent, and it reached the live shows.</p>
+        <p class="lead">When I walked out, the producers had my mom stand up in the audience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Live television, with the one cleared clip [C-193] [C-194] [C-034] [C-035] -->
+  <section id="live" class="floor-band os-live" aria-labelledby="live-title" data-booking-hide>
+    <div class="wrap">
+      <div class="os-live-head">
+        <div>
+          <p class="kicker">Live television</p>
+          <h2 id="live-title" class="h2" data-motion="lines">Live animal segments on Breakfast Television and CP24.</h2>
+        </div>
+        <p class="lead">I’ve been doing them since the early years of the zoo. People still stop me at the airport: “You’re the Breakfast Television guy.”</p>
+      </div>
+      <div class="os-video" data-motion="poster">
+        <VideoEmbed id={speakingVideo.id} title={speakingVideo.title}
+          poster={{ id: '098', widths: [600, 1000], w: 1000, h: 1003, pos: '50% 32%' }} />
+      </div>
+      <p class="caption os-caption">With my animals on CTV’s The Good Stuff with Mary Berg.</p>
+    </div>
+  </section>
+
+  <!-- 5 Every screen credit once [C-182] [C-190] [C-193] [C-034] [C-035] [C-195] [C-199] [C-196] -->
+  <section id="credits" class="section wrap" aria-labelledby="credits-title">
+    <div class="section-head">
+      <h2 id="credits-title" class="h2" data-motion="lines">Television and radio.</h2>
+      <p class="lead">Filming now: a new kids’ TV series.</p>
+    </div>
+    <CreditList credits={onScreenCredits} label="Screen and radio credits" />
+    <div class="route-wrap"><RouteLine text={hoeRouteShoot} /></div>
+  </section>
+
+  <!-- The close, on the floor band [C-006] [C-096] -->
+  <section slot="final" class="final wrap" aria-labelledby="final-title">
+    <h2 id="final-title" class="h1" data-motion="lines">Pitch me a segment.</h2>
+    <a class="btn btn-on-dark" href={inquire('tv')}>Start an inquiry <Arrow /></a>
+  </section>
+</Site>
+
+<style>
+  .os-feature { padding-block: var(--section); }
+  .os-feature .kicker, .os-live .kicker { color: var(--on-floor-2); }
+  .os-statement { font: 800 clamp(3.25rem, 1.2rem + 8.4vw, 11rem)/.9 var(--display); letter-spacing: -.042em; max-width: 9em; text-wrap: balance; }
+  .os-feature-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: start; margin-top: var(--s-8); }
+  .os-feature-copy p + p { margin-top: var(--s-4); }
+  .os-facts li { display: grid; gap: var(--s-1); padding-block: calc(var(--s-4) + 2px) var(--s-4); font: 400 var(--fs-ui)/1.4 var(--display); color: var(--on-floor-2); --rule-c: var(--on-floor-2); --rule-w: 1px; }
+  .os-facts strong { font: 800 var(--fs-talk)/1.15 var(--display); color: var(--on-floor); }
+  .os-story { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-7) var(--gutter); align-items: center; margin-top: var(--section); padding-top: var(--section); --rule-c: var(--on-floor-2); --rule-w: 1px; }
+  .os-story-photo { aspect-ratio: 1124 / 1456; overflow: hidden; max-width: 460px; }
+  .os-story-photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .os-story-title { font: italic 400 clamp(2.25rem, 1.2rem + 3.6vw, 5rem)/1.06 var(--serif); letter-spacing: -.02em; max-width: 12em; text-wrap: balance; }
+  .os-story .lead { margin-top: var(--s-5); }
+  .os-story .tertiary { margin-top: var(--s-5); color: var(--on-floor); }
+
+  .os-talent { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-7) var(--gutter); align-items: end; }
+  .os-talent p + p { margin-top: var(--s-4); }
+
+  .os-live { padding-block: var(--s-9); }
+  .os-live-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-5) var(--gutter); align-items: end; margin-bottom: var(--s-7); }
+  .os-live :global(.video) { aspect-ratio: 21 / 9; }
+  .os-caption { margin-top: var(--s-4); color: var(--on-floor-2); }
+
+  @media (max-width: 899px) {
+    .os-feature-grid, .os-story, .os-talent, .os-live-head { grid-template-columns: 1fr; }
+    .os-live :global(.video) { aspect-ratio: 4 / 3; }
+  }
+</style>

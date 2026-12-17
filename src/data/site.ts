@@ -7,6 +7,7 @@ export const handsOnExotics = 'https://www.handsonexotics.com/';
 
 export const nav = [
   { href: '/speaking/', label: 'Speaking' },
+  { href: '/on-screen/', label: 'On screen' },
   { href: '/animals-on-set/', label: 'Animals on set' },
   { href: '/modeling/', label: 'Modeling' },
   { href: '/about/', label: 'About' },
@@ -156,6 +157,18 @@ export const speakingVideo = {
 export const screenCredits: Credit[] = [
   { project: 'CP24 Breakfast', client: 'On the solar eclipse and animals' },
   { project: 'The Good Stuff with Mary Berg', client: 'CTV, with animals' },
+];
+
+// /on-screen: every screen and radio credit once, Canada's Drag Race first (BRAND.md Decision Log, 2026-12-17).
+// [C-182] [C-190] [C-193] [C-034] [C-035] [C-195] [C-199]
+export const onScreenCredits: Credit[] = [
+  { project: 'Canada’s Drag Race', client: 'Pit crew, since season one' },
+  { project: 'Canada’s Got Talent', client: 'Comedy animal act, live shows' },
+  { project: 'Breakfast Television', client: 'Live animal segments' },
+  { project: 'CP24 Breakfast', client: 'Live animal segments, and the solar eclipse and animals' },
+  { project: 'The Good Stuff with Mary Berg', client: 'CTV, with animals' },
+  { project: 'TVOKids, Treehouse and YTV', client: 'On camera and animal wrangler, kids’ shows' },
+  { project: 'SiriusXM', client: 'Guest' },
 ];
 
 export const hoeRoute =
