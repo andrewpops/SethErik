@@ -1,4 +1,4 @@
-/* The chapter links start at the foot of the portrait and stay with the three chapters. */
+/* The chapter links start at the foot of the portrait and stay with the five chapters. */
 .biography {
   --index-h: clamp(72px, 9svh, 104px);
   /* The global mast grows with its button text on very wide displays. */
@@ -58,8 +58,8 @@
 .story-index { position: sticky; z-index: 3; top: calc(var(--header-h) + var(--mast-extra)); background: var(--surface); }
 .story-index .wrap {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: var(--gutter);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 40px);
 }
 .story-index a {
   position: relative;
@@ -67,9 +67,10 @@
   align-items: center;
   gap: .65em;
   height: var(--index-h);
-  font: 700 clamp(1.25rem, 2vw, 2.25rem)/1 var(--display);
+  font: 700 clamp(1rem, 1.42vw, 1.75rem)/1 var(--display);
   letter-spacing: -.022em;
   text-decoration: none;
+  white-space: nowrap;
 }
 .story-index i { font: italic 400 .8em/1 var(--serif); color: var(--text-2); }
 .story-index .arrow { margin-left: auto; rotate: 90deg; }
@@ -190,7 +191,10 @@
 .letter h3, .stage-intro h2, .finale-line { font-size: clamp(3rem, 5.9vw, 7.5rem); line-height: .96; }
 .letter h3 { margin-bottom: var(--s-6); }
 .letter p { font-size: var(--fs-lead); line-height: 1.5; }
-.reply p + p { margin-top: 1em; font: italic 400 var(--fs-quote)/1.2 var(--serif); }
+.reply .beat + .beat, .reply .afterword { margin-top: var(--space); }
+.letter .beat h3 { margin-bottom: var(--s-5); font-size: clamp(2.45rem, 4.25vw, 5.5rem); line-height: .99; }
+.reply .afterword { font: italic 400 var(--fs-quote)/1.2 var(--serif); }
+.passage.duet + .passage.duet { padding-top: var(--section); }
 .finale { align-items: center; }
 .finale-line span, .finale-line em { display: block; }
 .finale-line em { font: italic 400 .92em/1.05 var(--serif); margin-top: .3em; }
@@ -220,8 +224,11 @@
 }
 @media (max-width: 899px) {
   .biography { --index-h: 58px; --mast-extra: 4px; }
-  .story-index .wrap { gap: var(--s-3); grid-template-columns: 1fr 1.8fr 1.4fr; }
-  .story-index a { font-size: clamp(1rem, 3.2vw, 1.375rem); gap: .3em; justify-content: center; }
+  /* Five links do not fit a phone: the strip scrolls sideways and the script keeps the current one in view. */
+  .story-index .wrap { display: flex; gap: var(--s-5); overflow-x: auto; scrollbar-width: none; }
+  .story-index .wrap::-webkit-scrollbar { display: none; }
+  .story-index a { flex: none; font-size: clamp(1rem, 3.2vw, 1.375rem); gap: .3em; }
+  .reading-track { inset-inline: 0; }
   .index-line, .story-index .arrow { display: none; }
   .index-short { display: block; }
   .spread, .letter, .finale, .principles { display: block; }
@@ -237,7 +244,7 @@
   .zoe-copy { width: 100%; padding: var(--space) var(--gutter); }
   .duet p { margin-top: var(--s-5); }
   .passage p, .letter p, .principles p { max-width: 31em; }
-  .passage h3, .passage .story-aside { font-size: clamp(2.25rem, 7.5vw, 3.75rem); }
+  .passage h3, .passage .story-aside, .letter .beat h3 { font-size: clamp(2.25rem, 7.5vw, 3.75rem); }
   .letter .family { margin-block: var(--s-6); }
   .story-counts { gap: var(--s-4); }
 }

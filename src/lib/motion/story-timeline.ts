@@ -41,6 +41,7 @@ export function storyTimeline(el: HTMLElement): () => void {
     reveal('#roots .story-photo', 'inset(0% 0% 38% 16%)');
     reveal('.night .spread .story-photo', 'inset(0% 65% 0% 0%)');
     reveal('.finale .story-photo', 'inset(0% 36% 0% 36%)');
+    reveal('#afield .story-photo', 'inset(0% 0% 38% 16%)');
 
     // The second picture lands as the business opens. On phones both precede the figures.
     gsap.from(select('.python'), {
@@ -126,7 +127,12 @@ export function storyTimeline(el: HTMLElement): () => void {
       scrollTrigger: {
         trigger: chapter, start: 'top 45%', end: 'bottom 45%', scrub: true,
         onToggle: ({ isActive }) => {
-          if (isActive) link.setAttribute('aria-current', 'location');
+          if (isActive) {
+            link.setAttribute('aria-current', 'location');
+            // On phones the five links scroll sideways: bring the current one into view.
+            const strip = link.parentElement!;
+            if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: link.offsetLeft - strip.offsetLeft - 16 });
+          }
           else link.removeAttribute('aria-current');
         },
       },

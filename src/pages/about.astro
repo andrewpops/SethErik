@@ -8,10 +8,13 @@ import Arrow from '../components/Arrow.astro';
 import '../styles/about.css';
 
 // First-person story approved for Seth’s review. Keep the original chapter and scene URLs.
+// Five chapters since the round 2 interview (BRAND.md Decision Log, 2026-12-17; copy: docs/ABOUT-STORY-R2.md).
 const chapters = [
-  { anchor: 'roots', title: 'Roots', line: 'Grew up different.' }, // [C-098]
-  { anchor: 'zoo', title: 'Building the zoo', line: 'Built a zoo.' }, // [C-114]
-  { anchor: 'rest', title: 'Tail feathers', line: 'Found my birth mom.' }, // [C-135] [C-137]
+  { anchor: 'roots', title: 'Roots', short: 'Roots', line: 'Grew up different.' }, // [C-098]
+  { anchor: 'zoo', title: 'Building the zoo', short: 'The zoo', line: 'Built a zoo.' }, // [C-114]
+  { anchor: 'drag-race', title: 'Drag Race', short: 'Drag Race', line: 'Got wrangled.' }, // [C-138]
+  { anchor: 'rest', title: 'Tail feathers', short: 'Tail feathers', line: 'Found my birth mom.' }, // [C-135] [C-137]
+  { anchor: 'afield', title: 'Further afield', short: 'Afield', line: 'Saw the wild.' }, // [C-200] [C-203]
 ];
 
 const values = [
@@ -20,7 +23,7 @@ const values = [
   { title: 'Everyone at ease', body: 'People who are nervous around animals are put at ease on my sets.' }, // [C-067]
   { title: 'Show up fully', body: 'I bring the full personality, styled and switched on, to every room, from a conference talk to a CP24 Breakfast segment.' }, // [C-116] [C-034]
 ];
-const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, started Hands On Exotics in 2011, and sent his birth mom the Canada’s Drag Race trailer. The story behind the talks.'; // [C-098] [C-011] [C-005] [C-135]
+const description = 'Seth Erik grew up different, built a zoo, joined the Canada’s Drag Race pit crew and found his birth mom through the show. The story behind the talks.'; // [C-098] [C-114] [C-182] [C-028]
 ---
 <Site title="About" description={description} image="/media/site/233-1200.webp">
   <div class="biography" data-motion="timeline">
@@ -49,12 +52,12 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
     <div class="story">
       <nav class="story-index" aria-label="Story chapters">
         <div class="wrap">
-          {chapters.map(({ anchor, title, line }, i) => (
+          {chapters.map(({ anchor, short, line }, i) => (
             <a href={`#${anchor}`}>
               <span class="reading-track" aria-hidden="true"><span></span></span>
               <i aria-hidden="true">0{i + 1}</i>
               <span class="index-line">{line}</span>
-              <span class="index-short">{title}</span>
+              <span class="index-short">{short}</span>
               <Arrow />
             </a>
           ))}
@@ -69,13 +72,29 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
               alt="Seth holding a Patagonian cavy against his cheek" />
           </figure>
           <div class="passage">
-            <div id="s-animals">
-              <h3>I grew up in rural Ontario, surrounded by animals.</h3> <!-- [C-125] -->
-              <p>Cats, a dog, rats and a duck. I joined a kids’ nature club that spent hours with a naturalist several times a week, and before I turned 12 I was taking night classes at the University of Guelph. That’s when I knew I’d work with animals for the rest of my life.</p> <!-- [C-125] [C-126] [C-127] [C-012] -->
-            </div>
             <div id="s-different">
-              <h3>I grew up different.</h3> <!-- [C-098] -->
-              <p>I was adopted, and I was the only Black kid in my entire community. Kids wrote KKK on my books. My family is conservative and religious. I love them to death, but there’s a big part of my life I’ve never been able to share with them.</p> <!-- [C-132] [C-133] -->
+              <h3>I was adopted as a baby in Cambridge, Ontario.</h3> <!-- [C-145] -->
+              <p>My parents are white, and I was the only Black kid in my entire community. Kids wrote KKK on my books. My family is conservative and religious. I love them to death, but there’s a big part of my life I’ve never been able to share with them.</p> <!-- [C-145] [C-132] [C-133] -->
+            </div>
+            <div id="s-animals">
+              <h3>The animals didn’t bully me.</h3> <!-- [C-125] -->
+              <p>At home there were cats, a dog, rats and a duck. I joined a kids’ nature club that spent hours with a naturalist several times a week, went on every park walk I could and helped with the local bird counts. I was in the kids’ science club at the Royal Ontario Museum, and at about eight I was taking a native wildlife course at the University of Guelph, in a room full of adults. That’s when I knew I’d work with animals for the rest of my life.</p> <!-- [C-125] [C-126] [C-150] [C-148] [C-151] [C-012] -->
+            </div>
+            <div id="s-dance">
+              <h3>Then I found somewhere to put the energy.</h3> <!-- [C-147] -->
+              <p>I started dancing at about five, and at about 10 I got into the National Ballet School of Canada. Ballet was too rigid for me, so I moved to figure skating, then figure roller skating, and won nationals at my level in my first year.</p> <!-- [C-147] [C-152] -->
+            </div>
+            <div id="s-titles">
+              <h3><Odometer value="5" /> Canadian titles in a row.</h3> <!-- [C-153] -->
+              <p>I skated for Canada at the World Championships in Germany and trained at the Olympic Training Center in Colorado Springs, next to Olympic athletes. I skated until I was 18.</p> <!-- [C-153] [C-154] [C-155] [C-156] -->
+            </div>
+            <div id="s-classroom">
+              <h3>High school put me in the special needs classroom.</h3> <!-- [C-157] -->
+              <p>The school couldn’t keep me safe in class. So for four years I had one teacher, one room and the kids in the special needs programme. I loved it there. They were my people, and years later, people like them became my first clients.</p> <!-- [C-157] -->
+            </div>
+            <div id="s-safari">
+              <h3>At 16, I was working with elephants.</h3> <!-- [C-158] -->
+              <p>African Lion Safari hired me, and I worked with elephants, camels, llamas and bears. At 18 I moved to Toronto.</p> <!-- [C-158] [C-160] -->
             </div>
           </div>
         </div>
@@ -88,6 +107,10 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
             <h3 data-motion="lines">At 19, I adopted my first parrot, Zoe the Macaw.</h3> <!-- [C-011] -->
             <p>Zoe needed to meet people, so I started taking her to visit the seniors at my local long-term care home. Those visits made their day, and Zoe’s, and they steered the rest of my life.</p> <!-- [C-128] -->
           </div>
+        </div>
+        <div class="passage duet wrap" id="s-home">
+          <h3>The animals kept coming home with me.</h3> <!-- [C-162] -->
+          <p>I worked full time at a veterinary hospital, and I started adopting the birds and lizards people couldn’t keep. Later I sold real estate, and on my days off I took the animals to nursing homes as a volunteer.</p> <!-- [C-162] [C-163] -->
         </div>
         <div class="passage duet wrap" id="s-nudge">
           <h3 class="story-aside">“You know, we pay people like you.”</h3> <!-- [C-129] -->
@@ -111,7 +134,7 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
           <div class="passage">
             <div id="s-plan">
               <h3 data-motion="lines">I wrote the business plan in Allan Gardens.</h3> <!-- [C-090] -->
-              <p>I took small business night courses and shadowed people doing this work in other countries, so I had a road map before I jumped.</p> <!-- [C-144] -->
+              <p>I took small business night courses, trained as a life skills coach and shadowed people doing this work in other countries, so I had a road map before I jumped.</p> <!-- [C-144] [C-165] -->
             </div>
             <div id="s-start">
               <h3><Odometer value="2011" /> I started Hands On Exotics.</h3> <!-- [C-005] -->
@@ -119,6 +142,14 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
                 <p><Odometer value="200" /> nursing and retirement homes visited across Ontario within the year.</p> <!-- [C-130] -->
                 <p><Odometer value="200+" /> animals call the zoo home today.</p> <!-- [C-039] -->
               </div>
+            </div>
+            <div id="s-rooms">
+              <h3>I built it for the rooms I already knew.</h3> <!-- [C-166] -->
+              <p>Seniors’ homes, dementia care, group homes, a camp for the blind and special needs programmes. I talk to every client before a show, so it fits the room, and again afterwards to hear how it went.</p> <!-- [C-166] [C-168] -->
+            </div>
+            <div id="s-tv">
+              <h3>Then Breakfast Television called.</h3> <!-- [C-193] -->
+              <p>I’ve been doing live animal segments on Breakfast Television and CP24 since the early years. People still stop me at the airport: “You’re the Breakfast Television guy.” I’ve also been on camera and wrangled animals on kids’ shows for TVOKids, Treehouse and YTV.</p> <!-- [C-193] [C-194] [C-195] -->
             </div>
           </div>
         </div>
@@ -141,37 +172,74 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
         </div>
       </section>
 
-      <section class="chapter night" id="rest" aria-labelledby="rest-title">
+      <section class="chapter night" id="drag-race" aria-labelledby="drag-race-title">
         <div class="spread wrap">
-          <h2 class="chapter-title" id="rest-title"><em>Part three</em><span>{chapters[2].title}</span></h2>
+          <h2 class="chapter-title" id="drag-race-title"><em>Part three</em><span>{chapters[2].title}</span></h2>
           <figure class="story-photo">
             <Pic id="163" widths={[600, 1200]} w={1200} h={1801} pos="50% 10%"
               alt="Seth in a flower crown and a patterned skirt, a hornbill resting on his arm" />
           </figure>
           <div class="passage">
+            <div id="s-casting">
+              <h3>I went to an open casting call.</h3> <!-- [C-181] -->
+              <p>I’m a Canada’s Drag Race superfan. When the show held an open call for its pit crew, I was there, and I was cast for season one.</p> <!-- [C-138] [C-181] -->
+            </div>
             <div id="s-wrangled">
               <h3 data-motion="lines">The wrangler got wrangled.</h3> <!-- [C-138] -->
-              <p>I’m a Canada’s Drag Race superfan, so joining the pit crew for season one felt unreal. On my first day on set, they gave me a handler.</p> <!-- [C-027] [C-138] -->
+              <p>On my first day on set, they gave me a handler.</p> <!-- [C-138] -->
+            </div>
+            <div id="s-crew">
+              <h3>I’ve been on the pit crew ever since.</h3> <!-- [C-182] -->
+              <p>Since season one, I’ve toured with the queens, worked DragCon and danced backup on stage. Modeling work for Canadian and international brands followed.</p> <!-- [C-182] [C-186] [C-187] -->
             </div>
             <div id="s-hardest">
               <h3>Then came one of the hardest times of my life.</h3> <!-- [C-134] -->
               <p>After filming, the pandemic stopped my care home visits, so I was spending my savings to look after the animals. And I couldn’t share the biggest thing in my life with the people closest to me.</p> <!-- [C-134] -->
             </div>
+            <div id="s-talent">
+              <h3>So I took the animals to Canada’s Got Talent.</h3> <!-- [C-190] -->
+              <p>I cut my one-hour stage show down to a comedy animal act, and it went all the way to the live shows.</p> <!-- [C-190] -->
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section class="chapter night" id="rest" aria-labelledby="rest-title">
+        <div class="wrap">
+          <h2 class="chapter-title" id="rest-title"><em>Part four</em><span>{chapters[3].title}</span></h2>
+        </div>
+        <div class="passage duet wrap" id="s-search">
+          <h3>I’d looked for her before.</h3> <!-- [C-169] -->
+          <p>As a teenager I phoned strangers out of the phone book. Later I tried the adoption registry. Nothing came back.</p> <!-- [C-169] -->
         </div>
 
         <div class="letter wrap" id="s-trailer">
           <div class="letter-start">
-            <h3>I found my birth mom and sent her the trailer.</h3> <!-- [C-135] -->
-            <p>A DNA site matched us. I didn’t know anything about her.</p> <!-- [C-135] -->
+            <h3>Then a DNA test matched us.</h3> <!-- [C-135] -->
+            <p>I took it out of curiosity, not to find anyone. I wrote two words: “Hi, Mom.” She answered the same night. She’d thought about me every day.</p> <!-- [C-172] [C-135] [C-173] -->
           </div>
           <figure class="story-photo family">
             <Pic id="birth-mom" widths={[600, 1124]} w={1124} h={1456}
               alt="Seth and his birth mom resting their heads together" />
           </figure>
           <div class="reply">
-            <p>She could have been religious and conservative too, so I just sent her the Drag Race trailer. She wrote back that it was her favourite show in the entire world, with a photo of her holding RuPaul’s book.</p> <!-- [C-135] -->
-            <p>We watched the season together, laughing and crying. Now she’s my best friend, and we go to drag shows together.</p> <!-- [C-136] -->
+            <div class="beat" id="s-horses">
+              <h3>I sent her a photo of me as a kid on a horse, flat out.</h3> <!-- [C-174] -->
+              <p>She sent one back of herself at the same age, on a horse, flat out. She used to save her lunch money for riding lessons. And before she knew who I was, she’d been watching my morning TV segments.</p> <!-- [C-174] [C-175] [C-178] -->
+            </div>
+            <div class="beat" id="s-call">
+              <h3>Our first phone call was from my hospital bed.</h3> <!-- [C-176] -->
+              <p>I had COVID, and I called her. She read me the letter she wrote me when I was a baby.</p> <!-- [C-176] -->
+            </div>
+            <div class="beat" id="s-sent">
+              <h3>Then I sent her the trailer.</h3> <!-- [C-135] -->
+              <p>She could have been religious and conservative too, so I just sent her the Drag Race trailer. She wrote back that it was her favourite show in the entire world, with a photo of her holding RuPaul’s book.</p> <!-- [C-135] -->
+            </div>
+            <div class="beat" id="s-met">
+              <h3>We met for the first time on camera.</h3> <!-- [C-177] -->
+              <p>It was filmed for Canada’s Drag Race. We watched the season together, laughing and crying. When I walked out for my act on Canada’s Got Talent, the producers had her stand up in the audience.</p> <!-- [C-177] [C-136] [C-179] -->
+            </div>
+            <p class="afterword">Now she’s my best friend, and we go to drag shows together.</p> <!-- [C-136] -->
           </div>
         </div>
 
@@ -186,12 +254,40 @@ const description = 'Seth Erik grew up different, adopted Zoe the Macaw at 19, s
           </div>
         </div>
       </section>
+
+      <section class="chapter reverse" id="afield" aria-labelledby="afield-title">
+        <div class="spread wrap">
+          <h2 class="chapter-title" id="afield-title"><em>Part five</em><span>{chapters[4].title}</span></h2>
+          <figure class="story-photo">
+            <Pic id="101" widths={[600, 1200]} w={1200} h={1200} pos="50% 30%"
+              alt="Seth in a patterned knit hoodie, leaning on a vintage car on a palm-lined seafront" />
+          </figure>
+          <div class="passage">
+            <div id="s-kruger">
+              <h3 data-motion="lines">The guide handed me the binoculars.</h3> <!-- [C-200] -->
+              <p>I grew up on books about animals I’d never seen. On my first safari, in Kruger National Park, the guide let me do his job.</p> <!-- [C-012] [C-200] -->
+            </div>
+            <div id="s-cape-town">
+              <h3>Now I spend three months of every year in Cape Town.</h3> <!-- [C-201] -->
+              <p>I go for the modeling season. I helped start a voguing team there, and its weekly event still runs.</p> <!-- [C-201] [C-202] -->
+            </div>
+            <div id="s-wild">
+              <h3>I went to see the wild for myself.</h3> <!-- [C-203] -->
+              <p>I’ve travelled in Kenya, Tanzania and Namibia, and spent time with the Maasai in the Maasai Mara and with anti-poaching trackers. In Nairobi I lived in Kibera and volunteered at an orphanage and in schools.</p> <!-- [C-203] [C-204] -->
+            </div>
+            <div id="s-charity">
+              <h3>At home, the animals come to the fundraiser.</h3> <!-- [C-208] -->
+              <p>Charities have asked for me and the animals since the day I started. Make-A-Wish was one of the first, and I’ve hosted the Cowboys and Angels Cutathon for several years.</p> <!-- [C-208] [C-209] -->
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
 
     <section class="encore wrap" id="s-now" aria-labelledby="stage-title">
       <div class="stage-intro">
         <h2 id="stage-title" data-motion="lines">I bring the whole story to the stage.</h2> <!-- [C-098] [C-099] -->
-        <p>These days I’m a speaker, on-camera personality and model, and a member of The Royal House of LaBeija. I tell this story on stage, and when the event asks, the animals come too.</p> <!-- [C-116] [C-034] [C-026] [C-024] [C-096] -->
+        <p>These days I’m a speaker, host, on-camera personality and model, and a member of The Royal House of LaBeija. I tell this story on stage, and when the event asks, the animals come too.</p> <!-- [C-116] [C-212] [C-034] [C-026] [C-024] [C-096] -->
         <a class="tertiary" href="/speaking/#talks">See the talks <Arrow /></a>
       </div>
       <div class="principles">
