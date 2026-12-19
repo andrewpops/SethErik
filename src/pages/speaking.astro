@@ -141,6 +141,11 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
       <li class="draw-top"><strong>At every table</strong><span>Between the moments on stage I’m in the room, at each table, for a word and a photo.</span></li>
       <li class="draw-top"><strong>Animals or just me</strong><span>They come if you ask. If you don’t, I host on my own.</span></li>
     </ol>
+    <!-- The organiser's word [C-221] [C-223]: excerpted from Doug Pearson's letter, never shown as a scan. The letter says main stage entertainment, so the line never says hosted. -->
+    <div class="sp-host-proof draw-top" data-motion="ruled" data-ruled="self">
+      <h3 class="sp-host-proof-title" data-motion="lines">Kinmount Fair’s main stage show cancelled at the last minute. I stepped in.</h3>
+      <Testimonial name="Doug Pearson" role="Entertainment Committee Chair, Kinmount Fair">He is able to engage any size audience, from a few guests to a large number of patrons… Seth is great to work with. He is energetic and spontaneous. He worked well with our entertainment committee.</Testimonial>
+    </div>
   </section>
 
   <!-- 5 With or without animals [C-096] [C-016] -->
@@ -271,6 +276,9 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
   .sp-host-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin-top: var(--s-8); }
   .sp-host-points li { display: grid; gap: var(--s-2); align-content: start; padding-top: calc(var(--s-4) + 2px); color: var(--text-2); }
   .sp-host-points strong { font: 800 var(--fs-talk)/1.15 var(--display); color: var(--text); }
+  .sp-host-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); align-items: start; margin-top: var(--s-8); padding-top: calc(var(--s-6) + 2px); }
+  .sp-host-proof-title { font: 800 var(--fs-h2)/1.02 var(--display); letter-spacing: -.025em; text-wrap: balance; max-width: 11em; }
+  .sp-host-proof :global(.testimonial) { grid-column: span 2; border-left: 0; padding-left: 0; max-width: 34em; }
 
   /* On screen */
   .sp-screen { padding-block: var(--s-9); }
@@ -301,7 +309,8 @@ const paper = (i: number) => (i % 2 === 0 ? 'var(--brand-stage-floor)' : 'var(--
 
   @media (max-width: 899px) {
     .sp-hero { padding-top: var(--s-7); }
-    .sp-hero-grid, .sp-fit, .sp-featured, .sp-proof-grid, .sp-book-grid, .sp-kit, .sp-host-head, .sp-host-points { grid-template-columns: 1fr; }
+    .sp-hero-grid, .sp-fit, .sp-featured, .sp-proof-grid, .sp-book-grid, .sp-kit, .sp-host-head, .sp-host-points, .sp-host-proof { grid-template-columns: 1fr; }
+    .sp-host-proof :global(.testimonial) { grid-column: auto; }
     .sp-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-5); }
     .sp-talk-grid { grid-template-columns: 1fr; gap: var(--s-7); }
     .sp-proof-media { max-width: 420px; }
